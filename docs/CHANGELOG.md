@@ -19,6 +19,12 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Changed
 
+- The copies of Nogat follow its `develop` at `920603b`: `schemas/nogat/commands-1.schema.json`
+  and `schemas/nogat/error_registry.json` (standard 1.4; the meanings of `not_found`,
+  `conflict` and `forbidden` name their job and credential reasons, and `src/retman/_errors.py`
+  is regenerated from it), and `.github/workflows/ci.yml` and `live.yml` from the templates:
+  Windows runs without blocking (ECO-097), setup-uv v10.4.0, and the gate list names Latarnik.
+
 - The `tools` group, README and USAGE pin Obserwator's `develop` commit `3816b3c6` (was
   `0394af7c`), which has the datasets of Obserwator ADR-022 and ADR-023; its version is
   still `3.0.0.dev0`.
