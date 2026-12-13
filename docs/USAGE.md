@@ -3,8 +3,8 @@
 A user guide: how to set up Retman, how to issue commands, answer questions, approve plans and
 find results — in the terminal and from Python.
 
-**Status:** before v0.1.0. Ten Kartograf 0.8.0 operations, 19 Obserwator 3.0.0 (formerly IMGWTools)
-operations and nine Hydrolog 0.8.0 operations, 38 in all, work (section 9) with a decision model
+**Status:** before v0.1.0. Ten Kartograf, 20 Obserwator (formerly IMGWTools)
+and nine Hydrolog operations, 39 in all, work (section 9) with a decision model
 compatible with the OpenAI API (e.g. LM Studio); the basal backend does not exist yet.
 
 > **About the examples.** The runs below were recorded on Retman 0.1.0.dev0 with Kartograf 0.8.0
@@ -40,11 +40,13 @@ in **one** environment, a running model server, settings and the tools' data sto
 
 ### 1.1. Installation
 
-Installation is described in ARCHITECTURE 9.4. Until v0.1.0 is released there is no release tag, and
-the Kartograf `v0.8.0` and Obserwator `v3.0.0` tags have not been pushed yet, so you install Retman from
-the `develop` branch and the tools from pinned commits (the same ones the tests use, the `tools` group
-in `pyproject.toml`; they are the members of the Nogat release set `candidate-4`, all on GitHub, and
-`docs/PROGRESS.md` names them):
+Retman has no release tag yet and is not part of Nogat release set `v0.9.0`.
+Install its `develop` branch and the tools from the pinned commits in
+`pyproject.toml`'s `tools` group. Those commits report Kartograf `0.8.0.dev0`,
+Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are older development
+versions, not the current releases of their projects. Do not substitute newer
+release-set members: Retman supports Kartograf `>=0.8.0.dev0,<0.9`,
+Obserwator `>=3.0.0.dev0,<4` and Hydrolog `>=0.8.0.dev0,<0.9`.
 
 ```bash
 uv tool install "git+https://github.com/Daldek/Retman@develop" \
@@ -53,10 +55,11 @@ uv tool install "git+https://github.com/Daldek/Retman@develop" \
     --with "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c"
 ```
 
-The Obserwator `store` extra installs `pyarrow` (time series are Parquet files). Once the tags are
-released, the command will get the versions `@v0.8.0` and `@v3.0.0`. A tool installed in a different
-environment is invisible to Retman; `retman doctor check` (section 11) then gives the command that
-will add it.
+The Obserwator `store` extra installs `pyarrow` (time series are Parquet files). A tool
+installed in a different environment is invisible to Retman; `retman doctor check`
+(section 11) then gives the command that will add it. Check the installed CLI with
+`retman --version` and inspect its offline command catalog with `retman commands list`
+or `retman commands schema --command "plan run"`.
 
 ### 1.2. Model server
 
@@ -79,7 +82,7 @@ variable overrides the file. A value comes from the first of these places:
 5. the `[nogat]` table of the file — shared keys only;
 6. the default value.
 
-All variables are listed in the README and `.env.example`. What Retman sees and where it comes from
+The variables are listed in `.env.example` and below. What Retman sees and where it comes from
 is shown by
 
 ```bash
@@ -199,7 +202,7 @@ backend = "openai_compatible"
 url = "http://127.0.0.1:1234/v1"   # LM Studio server address
 model = "<model-name>"             # model name on the server
 timeout_s = 30
-confidence = "auto"                # logprobs, or answer consistency when the server does not provide them
+confidence = "none"                # "auto" | "logprobs" | "consistency" | "none"
 consistency_runs = 3
 
 [retman.decision.thresholds]
@@ -207,10 +210,38 @@ operation = 0.90                   # confidence thresholds tuned for the model (
 parameter = 0.90
 ```
 
-The `"auto"` thresholds work only with basal; with another backend you have to enter numbers. Without the
+The `"auto"` confidence method uses logprobs or answer consistency when available.
+`"auto"` thresholds work only with basal; with another backend you have to enter numbers. Without
 model settings, a command with text to recognise ends with a `validation_error` error (reason
 `invalid_config`, code 2) listing the missing keys, while `retman results list`, `retman journal show`, `retman config show` and `retman config init` work without them.
 All settings are described in ARCHITECTURE 9.1 and ADR-021.
+
+The settings variables (the first applicable source in the precedence above wins):
+
+| Variable | Meaning |
+|---|---|
+| `NOGAT_CONFIG` | the settings file `nogat.toml` (default: in the user configuration folder) |
+| `RETMAN_LANG`, `NOGAT_LANG` | language of the texts for people (questions, plan, messages, reports, `--help`): `pl` (default) or `en`; the texts inside `--json` documents are always English |
+| `RETMAN_LOG_LEVEL`, `NOGAT_LOG_LEVEL` | level of the technical log on stderr: `debug`, `info`, `warning` (default), `error` |
+| `RETMAN_DATA_DIR`, `NOGAT_DATA_DIR` | folder of the data stores and of the command collection (default: the user data folder of nogat) |
+| `RETMAN_CACHE_DIR`, `NOGAT_CACHE_DIR` | folder of the caches (default: the user cache folder of nogat) |
+| `RETMAN_DECISION_BACKEND` | `basal` or `openai_compatible` |
+| `RETMAN_DECISION_URL`, `RETMAN_DECISION_MODEL` | address of the model server and the name of the model |
+| `RETMAN_DECISION_TIMEOUT_S` | how many seconds to wait for the model server |
+| `RETMAN_DECISION_API_KEY_ENV` | the NAME of the variable that holds the key of an external model provider |
+| `RETMAN_DECISION_CONFIDENCE`, `RETMAN_DECISION_CONSISTENCY_RUNS` | confidence method and number of queries (backend `openai_compatible`) |
+| `RETMAN_DECISION_THRESHOLDS_OPERATION`, `RETMAN_DECISION_THRESHOLDS_PARAMETER` | confidence thresholds: a number in (0, 1], or `auto` (basal only) |
+| `RETMAN_TEXT_BACKEND` | the text model (`none` for now) |
+| `RETMAN_OUTPUT_RESULTS_DIR` | results folder inside the project folder (default `retman-output`) |
+| `RETMAN_ADAPTERS_ENABLED` | the tools to enable, separated by commas (default: every installed one) |
+| `RETMAN_TOOLS_KARTOGRAF_STORE_DIR` | the Kartograf store (default `<data_dir>/kartograf`) |
+| `RETMAN_TOOLS_KARTOGRAF_CACHE_FILE` | the metadata cache of Kartograf (default `<cache_dir>/kartograf/metadata.db`) |
+| `RETMAN_TOOLS_KARTOGRAF_WORKERS`, `RETMAN_TOOLS_KARTOGRAF_UPDATE` | parallel transfers; update mode `local`, `upgrade` or `force` |
+| `RETMAN_TOOLS_OBSERWATOR_STORE_DIR` | the data root of Obserwator: series, station catalogs, analyses (default `<data_dir>/obserwator`) |
+| `RETMAN_TOOLS_OBSERWATOR_RAW_STORE_DIR` | the raw root of Obserwator: downloaded archives, station sources, PMAXTP cells (default `<data_dir>/obserwator-raw`) |
+| `RETMAN_TOOLS_OBSERWATOR_REFERENCE_DATA_DIR` | the reference data of Obserwator (default `<cache_dir>/obserwator/reference`) |
+| `RETMAN_LOG_JOURNAL_COMMANDS` | whether the project journal records the text of commands and answers (default `true`) |
+| `RETMAN_PRIVACY_COLLECT_COMMANDS`, `RETMAN_PRIVACY_COLLECT_PATH` | collection of commands from all projects, with consent only (default off), and its file |
 
 ### 1.4. Check
 
