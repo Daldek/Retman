@@ -19,7 +19,7 @@ neither the PMAXTP terms nor the hydro.imgw.pl terms.
 
 | Option | Verdict |
 |---|---|
-| A. Pass on the tools' `attribution` and `terms_notice` verbatim: `Result` fields, warnings, trailing CSV columns | Chosen: ADR-024 (the tool's texts as they are), DEV-20.6 |
+| A. Pass on the tools' `attribution` and `terms_notice` verbatim: `Result` fields, warnings, trailing CSV columns | Chosen: [ADR-024](0024-imgwtools-data-output.md) (the tool's texts as they are), DEV-20.6 |
 | B. Retman words the lines itself, by operation | Rejected: a second copy of the texts, and Retman cannot know which lines a tool's data need (hydro.imgw.pl coordinates in a store, ČHMÚ processing) |
 | C. Only the saved tool documents carry them | Rejected: the tables Retman writes and the result the user reads are products too |
 

@@ -1,8 +1,8 @@
 # ADR-024: IMGWTools data output: plain files or a store, called as the tool defines them
 
 **Date:** 2026-10-25
-**Status:** accepted; amends ADR-012 (2026-10-25, the IMGWTools pin is a commit that is not
-pushed); amended by ADR-025 (2026-10-25, the Kartograf pin) and ADR-034 (2026-11-14, the raw and
+**Status:** accepted; amends [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) (2026-10-25, the IMGWTools pin is a commit that is not
+pushed); amended by [ADR-025](0025-kartograf-data-output.md) (2026-10-25, the Kartograf pin) and [ADR-034](0034-obserwator-raw-and-data-roots.md) (2026-11-14, the raw and
 data roots: `root` by the kind of the command, `raw_root`)
 
 ## Context
@@ -32,7 +32,7 @@ What stands in for `output_dir` while a plan is built, when there is no results 
 - A) nothing: the tool then writes the store and refuses a dataset the store does not hold, and
   `retman scaffold check` reports that dataset as a dead option (X3);
 - B) a temporary directory: an effect on the file system before the user has confirmed anything
-  (PRD N-12);
+  ([PRD](../PRD.md) N-12);
 - C) the project folder, which the tool only validates and never writes to (chosen).
 
 The texts of the tool, which are English strings in its documents:
@@ -46,10 +46,10 @@ The texts of the tool, which are English strings in its documents:
 ## Decision
 
 1. **Pin.** The `tools` group pins IMGWTools `08f1a7b`, the head of its branch
-   `feature/data-output`. The commit is not pushed, which departs from ADR-012 ("pin pushed
+   `feature/data-output`. The commit is not pushed, which departs from [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) ("pin pushed
    commits"): `uv lock` and `uv sync` resolve it only on a machine whose uv git cache holds it,
    the author pushes IMGWTools first, and until then a pushed Retman has no green CI. Kartograf
-   stays at `b8971fd` until its own `feature/data-output` is pushed (PROGRESS Next 2).
+   stays at `b8971fd` until its own `feature/data-output` is pushed ([PROGRESS](../PROGRESS.md) Next 2).
 2. **Calls.** The client reads the `exclusive` groups of the catalog of the tool and adds `root`
    (from `store_dir`) only to a call that names no option of a group that holds `root`. The two
    download operations pass the results folder as `output_dir`, with the project folder as the
@@ -58,7 +58,7 @@ The texts of the tool, which are English strings in its documents:
    plain mode of `store sync` or `pmaxtp sync`. The reference data folder reaches the tool as
    `IMGW_REFERENCE_DIR`. Retman sets neither `IMGW_ROOT` nor `IMGW_STORE_ROOT` and uses no `imgw_*`
    operation id of the MCP and REST servers of the tool: it calls the command layer by command
-   name (ADR-013, ADR-018).
+   name ([ADR-013](../DECISIONS.md#adr-013-tools-called-through-the-command-layer), [ADR-018](../DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03)).
 3. **Results.** The files of an export and of a download are the `files[]` that the tool reports,
    with the checksum it computed while writing. The statuses are those of the tool: `new`,
    `unchanged`, `relabeled`, `failed`; the synchronisation counts `new_versions` and `new_series`.
@@ -68,8 +68,8 @@ The texts of the tool, which are English strings in its documents:
 4. **Texts.** Option B above: Retman does not translate the texts of the tool. A Polish message
    can quote an English detail, and the licence notice of an IMGW result is the provider's
    attribution (Polish, in the wording of the terms of use) followed by the English notice of the
-   tool. The saved documents keep the originals, and the user documents say so (USAGE 5.2, 13;
-   ARCHITECTURE 3.2.4).
+   tool. The saved documents keep the originals, and the user documents say so ([USAGE 5.2](../USAGE.md#52-execution-t), 13;
+   [ARCHITECTURE 3.2.4](../ARCHITECTURE.md#324-calls-handler-preview-and-check)).
 5. **Store folders.** `retman.stores.imgw_store_state` follows the rules of `store init` without
    importing the tool. A folder with the layout of a store (`archives/`, `series/`, `stations/` or
    `pmaxtp/`) and no marker is `no_marker`: `doctor check` reports a blocking `store_unavailable`
@@ -84,13 +84,13 @@ The texts of the tool, which are English strings in its documents:
 - **Breaking** for the readers of `result.json`: in the results of the synchronisation
   `values.created` and `values.series_created` are `values.new_versions` and `values.new_series`;
   in `values.series`, `values.archives` and the `status` of `values.store_versions` the statuses
-  `created` and `reused` are `new` and `unchanged`. The CHANGELOG carries the migration.
-- ARCHITECTURE 3.2.4 (messages), 3.2.7 and 9.3 (the pin), 3.2.11 (store, output, `not published`,
-  excluded commands), 7.2 (store checks); USAGE 1.1, 5.2, 11 and 13; README; PRD 10.
+  `created` and `reused` are `new` and `unchanged`. The [CHANGELOG](../CHANGELOG.md) carries the migration.
+- [ARCHITECTURE 3.2.4](../ARCHITECTURE.md#324-calls-handler-preview-and-check) (messages), 3.2.7 and 9.3 (the pin), 3.2.11 (store, output, `not published`,
+  excluded commands), 7.2 (store checks); [USAGE 1.1](../USAGE.md#11-installation), 5.2, 11 and 13; README; [PRD 10](../PRD.md#10-assumptions-and-risks).
 - The IMGW tests run the real tool offline: a plain download with replayed HTTP, the check plan of
   an export target, and `store init` and `project init` on the store folders of item 5.
 - Kartograf follows the same convention in its own `feature/data-output`; its calls
-  (`output_dir=` becomes `root=`) and its error codes wait for it (PROGRESS Next 2). The pins
+  (`output_dir=` becomes `root=`) and its error codes wait for it ([PROGRESS](../PROGRESS.md) Next 2). The pins
   become tags once they exist (PROGRESS Next 3).
 - Polish output can show English text of the tool (item 4); a machine document is English anyway.
 
@@ -107,12 +107,12 @@ release change that replaces the commits by tags narrows the ranges to `>=0.8.0,
 `>=3.0.0,<4`. The mypy ignore of `imgwtools` is removed (the tool ships `py.typed`), and the tests
 that need a ready IMGW store use `imgwtools.testing` (DEV-10.6).
 
-**Erratum 2 (2026-10-25, Kartograf data output, ADR-025):** item 1 says that Kartograf stays at
+**Erratum 2 (2026-10-25, Kartograf data output, [ADR-025](0025-kartograf-data-output.md)):** item 1 says that Kartograf stays at
 `b8971fd` until its own `feature/data-output` is pushed, and a consequence says that its
 calls and error codes wait for the tool. Neither holds any longer: the `tools` group pins
 Kartograf `d6c0ca69`, the head of that branch, which is not pushed either, and the Kartograf
 calls (`root` in place of `output_dir`) and error codes (the registry) are migrated (ADR-025).
-Both pins wait for the author's push (PROGRESS Next 2).
+Both pins wait for the author's push ([PROGRESS](../PROGRESS.md) Next 2).
 
 **Erratum 3 (2026-10-25, IMGWTools `b0ef83c`):** the pin of item 1 is now IMGWTools
 `b0ef83cf77a3ac23aac8ec81177826197af28d9f`, the head of the same branch, which is on GitHub.
@@ -175,14 +175,14 @@ Obserwator `f9f4ee7927ba520d3e82d3e289872090ae24e2ec`, its member of the release
 `1ee5457` of `candidate-1`; the repository is `github.com/Daldek/Obserwator` (renamed from
 `Daldek/IMGWTools`). Since `1ee5457` the documents of the tool follow the Nogat standard 1.0 (the
 tool's ADR-010): Retman reads the items of a list command from `result`, the text of a notice
-from `message`, and passes the tool's `hint` with its errors (CHANGELOG, Changed).
+from `message`, and passes the tool's `hint` with its errors ([CHANGELOG](../CHANGELOG.md), Changed).
 
 **Erratum 9 (2026-11-14, Nogat release set `candidate-4`, Nogat ECO-059):** the pin is now
 Obserwator `0394af7c66b60cccb88f14b6118893b78443dc21`, its member of the release set
 `candidate-4`, which is on GitHub. The tool keeps two roots (its ADR-017): the store of this ADR
 is the raw root (marker `obserwator-store.json`, `archives/`, `pmaxtp/`), and the series, the
 station catalogs and the analyses live in a data root (marker `obserwator-data.json`). Item 2 no
-longer passes `store_dir` to every command: ADR-034 routes `root` by the kind of the command and
+longer passes `store_dir` to every command: [ADR-034](0034-obserwator-raw-and-data-roots.md) routes `root` by the kind of the command and
 adds `raw_root`; the rule about plain files stands. Item 5 holds for each root with its own
 layout trees, plus the state `wrong_root`. `store sync` no longer builds series (Retman runs
-`series build` after it), and the documents carry the providers' attribution of ADR-033.
+`series build` after it), and the documents carry the providers' attribution of [ADR-033](0033-provider-attribution-passed-on.md).

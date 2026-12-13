@@ -65,7 +65,7 @@ or `retman commands schema --command "plan run"`.
 ### 1.2. Model server
 
 For now Retman talks to a server compatible with the OpenAI API, e.g. LM Studio with a loaded
-model (tested: Bielik 11B, `docs/research/2026-10-11-lm-studio-openai-compatible.md`).
+model (tested: Bielik 11B, [`docs/research/2026-10-11-lm-studio-openai-compatible.md`](research/2026-10-11-lm-studio-openai-compatible.md)).
 The server is started separately, before working with Retman.
 
 ### 1.3. Settings and data stores
@@ -100,7 +100,7 @@ Obserwator reference data in `<cache_dir>/obserwator/reference`, the command set
 `<data_dir>/retman/collected.jsonl` (`data_dir` and `cache_dir` are the nogat user's data and cache
 folders; on Linux `~/.local/share/nogat` and `~/.cache/nogat`). Obserwator keeps what the providers
 publish (downloaded archives, the station sources of the catalogs, PMAXTP cells) in its raw root and
-what it builds from them (series, station catalogs, analyses) in its data root (ADR-034).
+what it builds from them (series, station catalogs, analyses) in its data root ([ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)).
 
 ```bash
 retman config init   # appends the [retman] tables to nogat.toml and creates the tool store folders
@@ -215,7 +215,7 @@ The `"auto"` confidence method uses logprobs or answer consistency when availabl
 `"auto"` thresholds work only with basal; with another backend you have to enter numbers. Without
 model settings, a command with text to recognise ends with a `validation_error` error (reason
 `invalid_config`, code 2) listing the missing keys, while `retman results list`, `retman journal show`, `retman config show` and `retman config init` work without them.
-All settings are described in ARCHITECTURE 9.1 and ADR-021.
+All settings are described in [ARCHITECTURE 9.1](ARCHITECTURE.md#91-settings-the-retman-tables-of-the-nogattoml-file-n-11-adr-021) and [ADR-021](decisions/0021-user-environment.md).
 
 The settings variables (the first applicable source in the precedence above wins):
 
@@ -308,10 +308,10 @@ What happened:
    coordinates are not guessed by the model; the resolution the model only picked from the
    operation's list of resolutions.
 3. The command did not give the vertical datum, so Retman **asked** instead of assuming a default value
-   (Kartograf operations have no default values, ADR-006).
+   (Kartograf operations have no default values, [ADR-006](DECISIONS.md#adr-006-kartograf-operations-without-default-values)).
 4. The plan shows every value. The row marked `← podgląd, bez sieci` was filled in by the **tool**:
    Kartograf checked the plan offline (whether it accepts such a request) and counted the map sheets. Up to
-   this point Retman did not use the tool's network access (PRD N-12).
+   this point Retman did not use the tool's network access ([PRD](PRD.md) N-12).
 5. Nothing was executed without `t`.
 
 The more complete the command, the fewer questions:
@@ -535,11 +535,11 @@ based on the tool's stable error code, and the tool's text is only a quotation (
 Szczegóły: …" — the data source has no data for the given area and selected product parameters.
 Details: …).
 The tools write their texts in English and Retman shows them as they come, so a Polish message can
-quote an English detail (section 4.2; ADR-024). The licence lines are the tool's too: when its
+quote an English detail (section 4.2; [ADR-024](decisions/0024-imgwtools-data-output.md)). The licence lines are the tool's too: when its
 document carries the lines the provider's terms require (Nogat DEV §20: `attribution` and
 `terms_notice`), Retman shows each of them verbatim as a warning, keeps them in `result.json`
 (section 6.2) and adds them as the trailing columns `attribution` and `terms_notice` to the CSV
-tables it writes itself (stations, current data, warnings, water states, PMAXTP; ADR-033). For an
+tables it writes itself (stations, current data, warnings, water states, PMAXTP; [ADR-033](decisions/0033-provider-attribution-passed-on.md)). For an
 Obserwator that gives no such lines, like the one pinned now (section 1.1), the licence notice is the
 text built from the tool's provider registry: the provider's attribution (Polish, in the wording
 IMGW-PIB requires) followed by the English notice of the tool, as in the example above.
@@ -774,7 +774,7 @@ Błąd: Polecenie nie dotyczy dostępnych operacji: Opad i odpływ (Hydrolog), A
 ```
 
 With two-stage recognition Retman lists the **groups** of operations instead of forcing a match to the
-nearest operation (PRD W-03).
+nearest operation ([PRD](PRD.md) W-03).
 
 ---
 
@@ -851,7 +851,7 @@ Ways of writing the area:
 
 ### 9.2. Obserwator 3.0.0 — IMGW-PIB and ČHMÚ data (ADR-017)
 
-20 operations in five groups. Obserwator keeps two folders (section 1.3, ADR-034): the raw folder
+20 operations in five groups. Obserwator keeps two folders (section 1.3, [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)): the raw folder
 (`raw_store_dir`) with what it downloads into the store (archives, the station sources of the
 catalogs, PMAXTP cells) and the data folder (`store_dir`) with what it builds from them (series,
 station catalogs). The operations that read or write them (station search in the store, the station
@@ -987,7 +987,7 @@ for warning in result.warnings:          # tool notes (data quality, license): a
 - A command outside the scope raises `retman.exceptions.OutOfScopeError` with the list of available
   operations (or their groups) in `operations`.
 
-Full API description: ARCHITECTURE 7.1 and 7.3.
+Full API description: [ARCHITECTURE 7.1](ARCHITECTURE.md#71-python-library--cli-v01-w-11) and 7.3.
 
 ---
 
@@ -1099,7 +1099,7 @@ recommended thresholds itself — you enter them in `[retman.decision.thresholds
 completed, 10 — a W-03 violation occurred (run completed; 11 when every command to be refused was
 planned), 2 — invalid arguments,
 3 — the specified settings file does not exist, 5 — the model does not respond, 130 — interrupted; full
-list in section 8. Options and metrics: `docs/specs/2026-10-11-retman-eval.md`.
+list in section 8. Options and metrics: [`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md).
 
 ---
 

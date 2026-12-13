@@ -2,7 +2,7 @@
 
 **Status:** przyjęta przez autora (2026-10-12)
 **Data:** 2026-10-11
-**Podstawa:** PRD W-01, W-02, W-03, N-05, N-07, rozdz. 8; ARCHITECTURE 3.4, 6.2, 8.1–8.3, 9.2;
+**Podstawa:** [PRD](../PRD.md) W-01, W-02, W-03, N-05, N-07, rozdz. 8; [ARCHITECTURE 3.4](../ARCHITECTURE.md#34-limitations-of-basal-that-the-architecture-must-account-for), 6.2, 8.1–8.3, 9.2;
 CLAUDE.md (środowisko i komendy, testy), ARCHITECTURE 13.1
 
 ## 1. Cel
@@ -14,19 +14,19 @@ Wynik służy do:
 1. sprawdzenia wymagań W-01 (trafność rozpoznania), W-02 (≤ 1% błędów wśród decyzji
    podjętych bez dopytywania) i W-03 (polecenia spoza zakresu niczego nie uruchamiają),
 2. **dostrojenia progów pewności** dla konkretnego modelu — obowiązkowego dla backendów innych
-   niż basal (ARCHITECTURE 6.2),
-3. strojenia opisów operacji i opcji w `pl.toml` (ARCHITECTURE 4.2, 12 pkt 5),
-4. porównania modeli i backendów na tym samym zbiorze (ARCHITECTURE 8.2, 12 pkt 11),
-5. zebrania czasów od polecenia do planu (PRD N-07, ARCHITECTURE 9.2).
+   niż basal ([ARCHITECTURE 6.2](../ARCHITECTURE.md#62-confidence-thresholds-n-05)),
+3. strojenia opisów operacji i opcji w `pl.toml` ([ARCHITECTURE 4.2](../ARCHITECTURE.md#42-texts-for-the-user-and-the-model-translation-files), 12 pkt 5),
+4. porównania modeli i backendów na tym samym zbiorze ([ARCHITECTURE 8.2](../ARCHITECTURE.md#82-quality-metrics), 12 pkt 11),
+5. zebrania czasów od polecenia do planu ([PRD](../PRD.md) N-07, [ARCHITECTURE 9.2](../ARCHITECTURE.md#92-systems-and-hardware-n-06-n-09)).
 
 **Poza zakresem:** wykonywanie operacji (eval nigdy nie wywołuje handlerów ani narzędzi,
-ARCHITECTURE 6.3), ocena opisów wyników (`TextBackend`, v0.2), łańcuchy (v0.2).
+[ARCHITECTURE 6.3](../ARCHITECTURE.md#63-confirmation-w-04-w-05)), ocena opisów wyników (`TextBackend`, v0.2), łańcuchy (v0.2).
 
 ## 2. Zbiór poleceń testowych
 
 ### 2.1. Plik i format
 
-`retman/eval/commands.jsonl` — dane pakietu, instalowane z Retmanem (ARCHITECTURE 8.1),
+`retman/eval/commands.jsonl` — dane pakietu, instalowane z Retmanem ([ARCHITECTURE 8.1](../ARCHITECTURE.md#81-test-command-set)),
 UTF-8, LF, jeden obiekt JSON w linii. Polecenia po polsku, identyfikatory po angielsku.
 
 | Pole | Wymagane | Znaczenie |
@@ -43,7 +43,7 @@ Każdy parametr operacji, który ma zastosowanie (z uwzględnieniem `depends_on`
 **dokładnie w jednym** z pól `params` albo `expect_clarify` — zbiór nie zostawia parametrów
 bez oczekiwania. Dla parametru niepodanego w poleceniu poprawną decyzją modelu jest
 `unspecified`, a Retman musi o niego zapytać. Operacje Kartografa nie mają wartości
-domyślnych (ADR-006). Gdyby inna operacja miała `default`, parametr niepodany w poleceniu
+domyślnych ([ADR-006](../DECISIONS.md#adr-006-kartograf-operations-without-default-values)). Gdyby inna operacja miała `default`, parametr niepodany w poleceniu
 nie trafia do `expect_clarify`, a pytanie o niego liczy się jako zbędne (p. 5.2).
 
 Przykłady:
@@ -89,9 +89,9 @@ zainstalowanych.
 - Każda forma obszaru przyjmowana przez operację (`accepts`) pojawia się w co najmniej dwóch
   poleceniach.
 - Po udostępnieniu testerom: dopisywanie prawdziwych poleceń za zgodą użytkowników
-  (rozdz. 10 ARCHITECTURE); nowe wpisy dostają nowe `id`, istniejące się nie zmieniają.
+  (rozdz. 10 [ARCHITECTURE](../ARCHITECTURE.md)); nowe wpisy dostają nowe `id`, istniejące się nie zmieniają.
 
-Na start: cztery operacje Kartografa (ADR-001) → co najmniej 60 poleceń + 15 spoza zakresu
+Na start: cztery operacje Kartografa ([ADR-001](../DECISIONS.md#adr-001-first-v01-operations-from-kartograf)) → co najmniej 60 poleceń + 15 spoza zakresu
 i bliskich zakresowi.
 
 ## 3. Uruchomienie
@@ -122,7 +122,7 @@ Raporty z przebiegów na modelach zapisuje się w planie, do którego należą (
 | `3` | przerwane przez użytkownika |
 | `4` | przebieg zakończony, ale wystąpiło **naruszenie W-03** (p. 5.2) — jedyne kryterium oceniane zawsze, bo wymaganie jest bezwzględne („0”) i nie zależy od szumu |
 
-Progi dla pozostałych miar nie są wpisane w kod. Gdy PRD ustali wartości docelowe, można
+Progi dla pozostałych miar nie są wpisane w kod. Gdy [PRD](../PRD.md) ustali wartości docelowe, można
 dodać opcję z wartościami podanymi wprost (np. `--require operation=0.95,error=0.01`);
 domyślnie dalej `0`, bo eval wymaga działającego modelu, nie wchodzi do bramki offline,
 a wyniki na kilkudziesięciu poleceniach są zaszumione.
@@ -170,7 +170,7 @@ Jedna linia na przebieg polecenia (przy `--repeat` — na każde powtórzenie):
 ```
 
 Rekord **nie zawiera adresu serwera modelu** ani ścieżek lokalnych — raporty trafiają do
-repozytorium (p. 3), a o adresie decyduje użytkownik (ARCHITECTURE rozdz. 10).
+repozytorium (p. 3), a o adresie decyduje użytkownik ([ARCHITECTURE rozdz. 10](../ARCHITECTURE.md#10-security-and-privacy-n-04-w-05)).
 
 ## 5. Miary
 
@@ -222,7 +222,7 @@ z planów, w których operacja wymagała pytania, pochodzą z kroku 4.2.3 (odpow
 użytkownik), więc są dostępne niezależnie od progu operacji.
 
 Zalecane progi nie są zapisywane automatycznie: użytkownik wpisuje je do `retman.toml`
-(brak ukrytych wartości, PRD N-11).
+(brak ukrytych wartości, [PRD](../PRD.md) N-11).
 
 ## 6. Raport
 
@@ -237,8 +237,8 @@ są w `retman/i18n/pl.toml` (sekcja `[eval]`), jak wszystkie teksty dla użytkow
 | --- | --- | --- |
 | `OutOfScopeError(RetmanError)` z atrybutem `operations` | `retman/exceptions.py`, `core/pipeline.py`, `cli.py` | eval musi odróżnić „spoza zakresu” od błędu; CLI może wtedy pominąć prefiks „Błąd:” |
 | liczba zapytań do modelu na plan | licznik w pipeline albo opakowanie backendu w eval | miara czasu (p. 5.2) |
-| `retman eval run` w `[project.scripts]` | `pyproject.toml` | ARCHITECTURE 9.3: pakiet podstawowy, bez dodatkowych zależności |
-| moduły `retman/eval/{runner,metrics,report}.py`, dane `retman/eval/commands.jsonl` | ARCHITECTURE 3.1 | — |
+| `retman eval run` w `[project.scripts]` | `pyproject.toml` | [ARCHITECTURE 9.3](../ARCHITECTURE.md#93-package-n-08): pakiet podstawowy, bez dodatkowych zależności |
+| moduły `retman/eval/{runner,metrics,report}.py`, dane `retman/eval/commands.jsonl` | [ARCHITECTURE 3.1](../ARCHITECTURE.md#31-modules) | — |
 
 ## 8. Testy (offline, `FakeDecisionBackend`)
 
@@ -261,12 +261,12 @@ Test `live` (świadomie, `-m live`): jeden przebieg kilku poleceń na serwerze z
 2. Raport z przebiegu Bielik 11B (`logprobs`) trafia do `docs/research/`, z zaleceniem progów
    dla `--target-error 0.01`.
 3. Testy z p. 8 przechodzą offline; bramka (`scripts/gate.sh`) przechodzi.
-4. Specyfikacja i PROGRESS opisują stan; ARCHITECTURE 8.1–8.2 zostaje bez zmian do decyzji
+4. Specyfikacja i [PROGRESS](../PROGRESS.md) opisują stan; [ARCHITECTURE 8.1](../ARCHITECTURE.md#81-test-command-set)–8.2 zostaje bez zmian do decyzji
    z p. 10.1.
 
 ## 10. Decyzje autora
 
-1. **Wywołanie i backend** (2026-10-11): ARCHITECTURE 8.2 (`--backend basal`) na razie bez
+1. **Wywołanie i backend** (2026-10-11): [ARCHITECTURE 8.2](../ARCHITECTURE.md#82-quality-metrics) (`--backend basal`) na razie bez
    zmian. basal-serve nie jest jeszcze dostępny, więc eval powstaje i działa na tym, co jest
    (`openai_compatible`, LM Studio) przez `--config PATH`; sposób wywołania do ponownego
    rozpatrzenia, gdy powstanie backend `basal`.
@@ -274,5 +274,5 @@ Test `live` (świadomie, `-m live`): jeden przebieg kilku poleceń na serwerze z
    przegląda przed pierwszym przebiegiem.
 3. **Kod wyjścia** (2026-10-11): wg rekomendacji — `0` niezależnie od miar, `4` przy
    naruszeniu W-03 (p. 3); progi pozostałych miar ewentualnie później, jawną opcją.
-4. **Wartości domyślne** (2026-10-11, ADR-006): operacje Kartografa nie mają wartości
+4. **Wartości domyślne** (2026-10-11, [ADR-006](../DECISIONS.md#adr-006-kartograf-operations-without-default-values)): operacje Kartografa nie mają wartości
    domyślnych; Retman ma dopytywać o szczegóły niepodane w poleceniu (p. 2.1, 5.1).

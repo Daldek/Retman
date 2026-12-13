@@ -63,7 +63,7 @@ Odwzorowanie decyzji autora: 2 (pytać o nowe wartości) → buildery nigdy nie 
 podgląd pyta ponownie po odrzuceniu przez narzędzie; 3 (wszystkie rozdzielczości) → niezmiennik
 pokrycia D6; 4 (brak sieci przed potwierdzeniem) → D2; 5 (całe IMGWTools) → dodatek B + wymóg
 rozpoznawania dwuetapowego (p. 6); 6 (magazyny) → D5; 7 (MCP) → API w procesie, zob.
-`2026-10-19-mcp.md`; 8 → adnotacja w ADR o delegacji.
+[`2026-10-19-mcp.md`](2026-10-19-mcp.md); 8 → adnotacja w ADR o delegacji.
 
 ---
 
@@ -78,7 +78,7 @@ rozpoznawania dwuetapowego (p. 6); 6 (magazyny) → D5; 7 (MCP) → API w proces
 | **D5** | **Magazyny i konfiguracja.** Jeden katalog magazynu na narzędzie, poza folderami wyników, deklarowany w `retman.toml` `[tools.kartograf]` / `[tools.imgwtools]` (decyzja autora 6, N-11). Argumenty środowiskowe (`output_dir`/`root`, `workers`, `cache`, `update`) pochodzą wyłącznie z tej tabeli, nigdy z domyślnych wartości narzędzia ani zmiennych środowiskowych. Wyniki wskazują pliki magazynu przez ścieżkę bezwzględną + SHA-256 (nic nie jest kopiowane); pliki, które Retman lub narzędzie *eksportuje*, trafiają do `output_dir`. |
 | **D6** | **Manifesty zostają statyczne i recenzowane; opcje nigdy nie są wyprowadzane z zainstalowanego katalogu w czasie ładowania** (Q3). Dochodzi pięć opcjonalnych kluczy manifestu: `calls`, `commands`, `tool_values`, `option_meta` (nieprzezroczyste dane per opcja, tylko dla builderów), `excluded`; klucze opcji nie zawierają kropek (`0_5m`). „WSZYSTKIE rozdzielczości” wymusza *niezmiennik pokrycia* w kontroli dryfu, a nie listy dynamiczne. Tabeli `combinations` (poprawne pary) w v0.1 NIE dodajemy. |
 | **D7** | **`retman-scaffold` czyta maszynowe katalogi narzędzi** (`get_catalog`, `command_schema`, `list_sources`, `datasets`), a nie docstringi: `list` / `draft` / `--check`. Bez `griffe` i bez nowej zależności w v0.1. Kontrola dryfu to *zgodność przez wykonanie*: uruchamia prawdziwe buildery wywołań na siatce wyborów z manifestu przez offline'owe `validate_command` narzędzia, plus sondę pokrycia uwzględniającą zakres. Działa w pytest, w CI i (lekko) w `retman doctor`. |
-| **D8** | **Wersje.** Kartograf `>=0.8.0,<0.9` (minory 0.x mogą łamać). IMGWTools `>=3.0.0,<4` (semver + addytywne kontrakty IMGW-13; autor może wybrać `<3.1`), **ale 3.0.0 jako otagowany (`12cd530`) zapisuje magazyn tylko na Linuksie**: `store/writer.py:93-98` rzuca `IMGWStoreConflictError` na każdej innej platformie (sprawdzone), więc na Windows/macOS (PRD N-09) dolną granicą musi być wydanie z przenośnym zapisem — w chwili badania niewydana praca na `fix/archiwista-compat` (ImgwScope) [WNIOSEK: wydanie 3.0.x]. **Decyzja końcowa 3: autor włoży tę poprawkę do v3.0.0.** Bez statycznej flagi platformy: `retman doctor` sonduje przez `imgwtools.testing.build_fixture_store` w katalogu tymczasowym (p. 1.6). CI uruchamia zgodność na najstarszej/najnowszej wersji z zakresu oraz nocnie na gałęziach integracyjnych narzędzi. |
+| **D8** | **Wersje.** Kartograf `>=0.8.0,<0.9` (minory 0.x mogą łamać). IMGWTools `>=3.0.0,<4` (semver + addytywne kontrakty IMGW-13; autor może wybrać `<3.1`), **ale 3.0.0 jako otagowany (`12cd530`) zapisuje magazyn tylko na Linuksie**: `store/writer.py:93-98` rzuca `IMGWStoreConflictError` na każdej innej platformie (sprawdzone), więc na Windows/macOS ([PRD](../PRD.md) N-09) dolną granicą musi być wydanie z przenośnym zapisem — w chwili badania niewydana praca na `fix/archiwista-compat` (ImgwScope) [WNIOSEK: wydanie 3.0.x]. **Decyzja końcowa 3: autor włoży tę poprawkę do v3.0.0.** Bez statycznej flagi platformy: `retman doctor` sonduje przez `imgwtools.testing.build_fixture_store` w katalogu tymczasowym (p. 1.6). CI uruchamia zgodność na najstarszej/najnowszej wersji z zakresu oraz nocnie na gałęziach integracyjnych narzędzi. |
 | **D9** | **Testy.** `FakeToolClient` w `retman/testing.py` + nagrane dokumenty JSON zastępują 8 testów z monkeypatchem; testy IMGWTools używają jego oficjalnego magazynu fikcyjnego offline; prawdziwych narzędzi dotykają tylko testy zgodności (offline) i testy `live`. |
 | **D10** | **[ZASTĄPIONE decyzją końcową 1]** Luka do rozstrzygnięcia z autorem: `color` ortofotomapy (RGB/CIR/B/W) istnieje tylko w klasie providera (`GugikOrtoProvider(color=)`); `imagery download` nie ma opcji `color` (sprawdzone: `nieznana opcja 'color'`). Pierwotna rekomendacja: ortofotomapa przez warstwę komend = RGB, wpisane w etykiecie operacji, bez pytania; CIR/B-W czeka na ogólne `--color` w Kartografie (autor jest właścicielem obu repozytoriów). **Rozstrzygnięcie autora: Retman pyta o kolor, własny handler na providerze.** |
 
@@ -103,7 +103,7 @@ pokrywa niepoprawne pary).
 | Stabilność między wersjami | Kartograf 0.7.2 → 0.8.0 złamał 4/4 operacje i 8/8 testów offline (raport wpływu p. 1); złamana powierzchnia to `DownloadManager` (bez `resolution`, `last_result`), konstruktory providerów (nowe wymagane argumenty), sygnatura `download_pl_cutout`, usunięty `LandCoverManager`. IMGWTools 3.0.0 usunął API 2.x bez aliasów (IMGWTools `docs/DECISIONS.md` ADR-002 D14). | Katalog jest deklarowanym jedynym źródłem prawdy: Kartograf Z9 (`docs/DEVELOPMENT_STANDARDS.md:507`) i ADR-046 D4 (`docs/DECISIONS.md:4136+`); testy kontraktowe porównują katalog z sygnaturami funkcji i przepuszczają każdy przykład z katalogu przez `validate_command` (standardy Kartografa 17.2 pkt 6). IMGWTools ADR-002 D1/D2 (`docs/DECISIONS.md:110-111`): nazwa opcji = nazwa parametru Pythona. Dokumenty są addytywne w obrębie `/1` (Kartograf Z11 `:519`, IMGWTools IMGW-13 `docs/ARCHITECTURE.md:226+`); kody błędów są kontraktem (Kartograf Z4/Z10 `:513`, `:843`; IMGWTools D5 `:114`). Zewnętrzni konsumenci od tego zależą (Archiwista KB-2..5; trwałe nazwy opcji zadań projektu). | katalog |
 | Walidacja przed potwierdzeniem | brak (wywołanie = wykonanie) | `validate_command`: offline, bez zapisu, te same reguły co przebieg; błędy niosą `option`/`options`/`allowed` (sprawdzone, p. 2.5) | katalog |
 | Reguły między parametrami | tylko w kodzie | wymusza je `validate_command`; `constraints` katalogu są dokumentacją („zrodlem zachowania zostaje biblioteka”, Kartograf USAGE 9.4) | katalog |
-| Maszynowo czytelne wybory | sygnatury Kartografa to `str \| None` dla `product`, `resolution`, `vertical_crs`, `format`, `country` (sprawdzone `inspect`), tylko `update` jest `Literal`. ARCHITECTURE 3.2.3 zakładał `Literal`: to nieprawda. IMGWTools nie ma `py.typed` (sprawdzone: brak pliku mimo klasyfikatora). | `allowed` katalogu / `enum` JSON-Schema | katalog |
+| Maszynowo czytelne wybory | sygnatury Kartografa to `str \| None` dla `product`, `resolution`, `vertical_crs`, `format`, `country` (sprawdzone `inspect`), tylko `update` jest `Literal`. [ARCHITECTURE 3.2.3](../ARCHITECTURE.md#323-role-of-catalogs-and-tool-documentation) zakładał `Literal`: to nieprawda. IMGWTools nie ma `py.typed` (sprawdzone: brak pliku mimo klasyfikatora). | `allowed` katalogu / `enum` JSON-Schema | katalog |
 | Skutki przed uruchomieniem | nieznane | Kartograf `CommandInfo.effects` (`network`, `store_write`, …); IMGWTools `DataCommand.network/writes` = `x-imgw.network/writes` (`store/types.py:1018+`) | katalog |
 | Typowane wyniki | bogate dataclassy | te same obiekty w procesie oraz stabilne dokumenty JSON z wiodącym kluczem `schema` (`to_dict()`/`to_json()`) | konsumować dokumenty JSON |
 | Model błędów | wyjątki z `code`, `hint`, `details` | identyczny (`run_command` je rzuca) | remis |
@@ -288,7 +288,7 @@ class HandlerOutput: tool: NotRequired[ToolAudit]               # {"tool", "vers
 po `.`): `options."0.5m".label` jest nieosiągalne (sprawdzone), więc NMT `0.15m`/`0.5m`/`0.6m`
 stają się `0_15m`/`0_5m`/`0_6m` z `tool_values`. (`tool_values` celowo nie nazywa się
 `values`/`option_values`: `values` oznacza już krótkie wyniki w `HandlerOutput`/`Result`,
-`option_values` mapuje opcję → wartość ekstraktora dla wyborów czytanych kodem, ADR-009.)
+`option_values` mapuje opcję → wartość ekstraktora dla wyborów czytanych kodem, [ADR-009](../DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code).)
 
 ### 1.4 Przebieg
 
@@ -305,7 +305,7 @@ plan.confirm() -> execute(): ToolContext(client=RunClient) -> run_calls / custom
 Koszt podglądu: import narzędzia w czasie planowania tylko dla narzędzia wybranej operacji:
 `import kartograf` ~0,45 s ciepły / 1,15 s zimny, `import imgwtools` ~0,23 s ciepły
 (sprawdzone); `validate_command` ~0,2–0,6 ms na wywołanie (sprawdzone). Mediana czasu planu to
-10,6 s (PROGRESS), start pozostaje bez importów (ARCHITECTURE 3.2.5).
+10,6 s ([PROGRESS](../PROGRESS.md)), start pozostaje bez importów ([ARCHITECTURE 3.2.5](../ARCHITECTURE.md#325-what-the-common-adapter-does)).
 
 Reguła kierowania: `ToolError` staje się pytaniem do użytkownika tylko gdy nazywa parametry
 Retmana (przez `call.params`, `option` lub `options`). Gdy nie da się nazwać żadnego parametru
@@ -369,7 +369,7 @@ Fakty: `output_dir` Kartografa TO magazyn wersjonowany (niezmienne wersje + side
 standardowa = twardy link do `version_path`, ADR-036); `root` IMGWTools to trwały magazyn między
 komendami, a jego roczne archiwa są ogólnopolskie (`AGENTS.md` reguła 7), bez twardych linków
 (IMGWTools ADR-001 D1). Magazyn per wynik (dzisiejszy `output_dir`) pobierałby wszystko od nowa i
-odbierał sens `update`; notatka w PROGRESS o CIFS „database is locked” dla cache metadanych w
+odbierał sens `update`; notatka w [PROGRESS](../PROGRESS.md) o CIFS „database is locked” dla cache metadanych w
 folderze wyniku jest tego objawem.
 
 ```toml
@@ -420,8 +420,8 @@ reference_data_dir = '/data/retman/imgwtools-reference' # exported as IMGW_DATA_
   → bramka nie zależy od zainstalowanych narzędzi; zachować override dla `kartograf`, dodać `imgwtools`.
 * Haki: v0.1 nie przekazuje `on_progress` (brak kanału UI; handlery nie mogą drukować) ani
   `on_notice` (uwagi są w zwracanym dokumencie); `cancel` (tylko IMGWTools) = brak: Ctrl-C rzuca
-  `KeyboardInterrupt`, kod wyjścia 3 (ARCHITECTURE 6.4). Bezpiecznie: wersje Kartografa są
-  zatwierdzane atomowo (USAGE 9.3, kod 130), IMGWTools nigdy nie publikuje częściowej wersji
+  `KeyboardInterrupt`, kod wyjścia 3 ([ARCHITECTURE 6.4](../ARCHITECTURE.md#64-conversation-in-the-terminal-w-02-w-05-w-11)). Bezpiecznie: wersje Kartografa są
+  zatwierdzane atomowo ([USAGE 9.3](../USAGE.md#93-hydrolog-080--catchment-hydrology-computed-offline), kod 130), IMGWTools nigdy nie publikuje częściowej wersji
   (`docs/ARCHITECTURE.md:224`). Zarezerwować `ToolContext` na późniejsze `on_progress`. Ryzyko:
   `KeyboardInterrupt` omija `except Exception` w `execute_operation`, więc dla przerwanego
   przebiegu nie powstaje `result.json` (W-15 tego chce); poza zakresem.
@@ -456,7 +456,7 @@ reference_data_dir = '/data/retman/imgwtools-reference' # exported as IMGW_DATA_
 | `description` (angielski) | IMGWTools `lang="en"`; Kartograf ma tylko polski ASCII → `TODO` + polski tekst jako komentarz | częściowo |
 | rodzaje `outputs` | nazwy produktów → rodzaje kandydujące | tylko wskazówka |
 | kolejność pytań, klucz `unspecified` | kolejność w manifeście | klucz generowany, tekst ręcznie |
-| **`pl.toml`** `label`, `question`, `model_question`, `label`/`description` opcji (synonimy, nazwy angielskie), `example`, `help`, teksty `[errors]`/`[warnings]` | polska proza ASCII z katalogu jako komentarze `#` | **tylko szkielet kluczy, wartości `TODO`; polski z diakrytykami i synonimami ręcznie** (ARCHITECTURE 3.2.3 tabela, ADR-007/008). Test odrzuca każdy znacznik `TODO` w zatwierdzonym `pl.toml`. |
+| **`pl.toml`** `label`, `question`, `model_question`, `label`/`description` opcji (synonimy, nazwy angielskie), `example`, `help`, teksty `[errors]`/`[warnings]` | polska proza ASCII z katalogu jako komentarze `#` | **tylko szkielet kluczy, wartości `TODO`; polski z diakrytykami i synonimami ręcznie** ([ARCHITECTURE 3.2.3](../ARCHITECTURE.md#323-role-of-catalogs-and-tool-documentation) tabela, [ADR-007](../DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model)/008). Test odrzuca każdy znacznik `TODO` w zatwierdzonym `pl.toml`. |
 | ekstraktory, logika semantyczna builderów, handlery przetwarzające, komendy eval, które operacje wystawić | — | ręcznie |
 
 Nigdy nie nadpisuje zrecenzowanych plików: domyślnie stdout, `--write` tworzy
@@ -499,7 +499,7 @@ Działa per zainstalowane narzędzie, którego wersja jest w `supported_versions
 | X3 | martwa opcja: opcja manifestu akceptowana w żadnym punkcie siatki | błąd |
 | X4 | **pokrycie:** dla każdej związanej opcji każda wartość `allowed` katalogu NIEoferowana i spoza `excluded` jest sondowana przez nadpisanie tej opcji w każdym wywołaniu siatki; zaakceptowana w którymkolwiek punkcie = luka pokrycia. Uwzględnia zakres z konstrukcji (np. `resolution=2m` jest odrzucane dla PL NMT, `format=GML` wymaga `year`, którego operacja nie wystawia) | błąd |
 | X5 | przestarzały wpis `excluded` (wartości nie ma już w katalogu / nie jest akceptowana nigdzie) | ostrzeżenie |
-| X6 | opcja wymagana w katalogu vs `required` w manifeście; `default` w manifeście na opcji wymaganej w katalogu (ADR-006) | ostrzeżenie |
+| X6 | opcja wymagana w katalogu vs `required` w manifeście; `default` w manifeście na opcji wymaganej w katalogu ([ADR-006](../DECISIONS.md#adr-006-kartograf-operations-without-default-values)) | ostrzeżenie |
 | X7 | skutki: komendy używane przez `lookup` są wolne od skutków (`network False`, `writes none`) albo na jawnej liście dozwolonych klienta dla opcji warunkowych (weryfikowane offline testami pod nagrywającą blokadą sieci); komendy z `network` wymagają zadeklarowanego `check` (TwoStepCheck) albo jawnej notatki | błąd |
 | X8 | kody błędów narzędzia bez tekstu `[errors]` w `pl.toml`; `schema` dokumentu spoza znanego zbioru (`/2`) | błąd |
 | X9 | komendy danych katalogu, do których nie odwołuje się żadna operacja (raport „jeszcze niewystawione”, odpowiedź na „WSZYSTKO z IMGWTools”) | info |
@@ -508,7 +508,7 @@ Działa per zainstalowane narzędzie, którego wersja jest w `supported_versions
 Istniejące `validate_manifest` już pokrywa tłumaczenia, liczbę opcji ≤ 9 (`manifest.py:141-144`) i
 liczbę operacji (`loader.py:94`). Miejsca uruchamiania: moduł pytest
 (`tests/tools/test_conformance.py`, parametryzowany narzędzie/operacja, `importorskip`), macierz
-CI (najstarsza/najnowsza w zakresie + nocnie na `develop`/`slave` narzędzi; ARCHITECTURE 3.2.7)
+CI (najstarsza/najnowsza w zakresie + nocnie na `develop`/`slave` narzędzi; [ARCHITECTURE 3.2.7](../ARCHITECTURE.md#327-versions-and-conformance))
 oraz lekka linia w `retman doctor` (X1, X4 bez siatki), żeby użytkownik z nowszym narzędziem w
 zakresie zobaczył „luka pokrycia: kartograf 0.8.1 oferuje 0.3m”.
 
@@ -546,22 +546,22 @@ Powody (każdy z dowodem):
 1. **Każda opcja potrzebuje polskich tekstów, inaczej całe narzędzie się nie załaduje.**
    `validate_manifest` wymaga `label` (+ `description` dla wyborów decydowanych przez model, +
    `unspecified`) per opcja (`manifest.py:192-198`); wyprowadzona opcja ich nie ma, a tekst polski
-   pisany maszynowo naruszyłby ARCHITECTURE 1.3 i ADR-007 (synonimy i nazwy angielskie pochodzą od autora).
+   pisany maszynowo naruszyłby [ARCHITECTURE 1.3](../ARCHITECTURE.md#13-language) i [ADR-007](../DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model) (synonimy i nazwy angielskie pochodzą od autora).
 2. **Katalog nie ma kształtu opcji Retmana.** `allowed` dla `resolution` to suma 14 wartości po
    PL/CZ/archiwach (sprawdzone) wobec limitu basala 9 opcji łącznie z `unspecified`
-   (`manifest.py:141-144`, ARCHITECTURE 3.4 pkt 1); poprawne wartości zależą od produktu i układu
+   (`manifest.py:141-144`, [ARCHITECTURE 3.4](../ARCHITECTURE.md#34-limitations-of-basal-that-the-architecture-must-account-for) pkt 1); poprawne wartości zależą od produktu i układu
    wysokościowego i istnieją tylko jako `list_sources`/zachowanie walidatora. Realne listy per
    produkt to 7 (NMT) i 3 (NMPT): statyczne listy per operacja się mieszczą, suma nie.
 3. **Powtarzalność i zbiór eval.** `retman/eval/dataset.py:validate_commands` sprawdza oczekiwane
-   parametry względem dostarczonych manifestów; basal jest wrażliwy na kolejność (ARCHITECTURE 3.4
+   parametry względem dostarczonych manifestów; basal jest wrażliwy na kolejność ([ARCHITECTURE 3.4](../ARCHITECTURE.md#34-limitations-of-basal-that-the-architecture-must-account-for)
    pkt 3); kolejność i zawartość katalogu zmieniają się między wersjami narzędzi. Opcje dynamiczne
    uzależniłyby metryki i decyzje od instalacji i złamały ARCHITECTURE 3.2.3 pkt 3 („opisy zmieniaja
    sie tylko swiadomie”).
 4. **Ładowanie offline i bez importów.** Loader waliduje manifesty/tłumaczenia bez importowania
-   narzędzi i pomija niezainstalowane (`loader.py:71-93`, ARCHITECTURE 3.2.5);
+   narzędzi i pomija niezainstalowane (`loader.py:71-93`, [ARCHITECTURE 3.2.5](../ARCHITECTURE.md#325-what-the-common-adapter-does));
    wyprowadzanie importowałoby każde zainstalowane narzędzie w każdym procesie (0,45 s Kartograf,
    0,23 s IMGWTools ciepły) i pozwoliło zepsutemu narzędziu zatruć ładowanie manifestów.
-5. **N-11 nie przemawia za listami dynamicznymi.** ARCHITECTURE 9.1: manifesty i tłumaczenia to
+5. **N-11 nie przemawia za listami dynamicznymi.** [ARCHITECTURE 9.1](../ARCHITECTURE.md#91-settings-the-retman-tables-of-the-nogattoml-file-n-11-adr-021): manifesty i tłumaczenia to
    kod, nie konfiguracja; N-11 zabrania ukrytych *ustawień/wartości domyślnych*, którymi tu są
    `workers`, `cache`, `update`, ścieżki magazynów (wszystkie w `[tools.*]`). Lista brana po cichu
    z dowolnie zainstalowanego narzędzia jest gorzej recenzowalnym wyborem.
@@ -594,7 +594,7 @@ Konsekwencje dla manifestu:
   sprawdzić, że pierwszy wiersz ma 3 liczby), albo wpisać `100m` do `excluded` z tym powodem do
   czasu wdrożenia. Decyzja autora 3 mówi: wszystkie; rekomendacja = włączyć (rozszerzyć rodzaj);
   decyzja końcowa 7: rodzaj `dem_archive` dla NMT 100 m.
-* Zbiór eval: dodać polecenia dla nowych rozdzielczości (ARCHITECTURE 13.1 pkt 10); scaffold wypisuje,
+* Zbiór eval: dodać polecenia dla nowych rozdzielczości ([ARCHITECTURE 13.1](../ARCHITECTURE.md#131-a-new-operation-of-a-tool) pkt 10); scaffold wypisuje,
   które opcje nie mają polecenia eval.
 
 ### 3.2 Niezmiennik pokrycia
@@ -646,7 +646,7 @@ Użytkownicy z nowszym narzędziem w zakresie zobaczą lukę w `retman doctor` z
 
 ## 5. Dokumenty do zmiany (dokumenty po polsku, ten raport także)
 
-* **ARCHITECTURE:** 1.2 (katalog czytany tylko przez narzędzia deweloperskie i walidację offline);
+* **[ARCHITECTURE](../ARCHITECTURE.md):** 1.2 (katalog czytany tylko przez narzędzia deweloperskie i walidację offline);
   3.1 lista modułów (`adapters/catalog.py`, `devtools/readers`, katalogi narzędzi dostają
   `client.py`, `calls.py`); 3.2.2 drzewo/tabela; **3.2.3 przepisać** (czytniki katalogu; generowane
   vs ręczne; semantyka dryfu; czytnik sygnatur/`griffe` odłożony do pierwszego narzędzia bez
@@ -660,24 +660,24 @@ Użytkownicy z nowszym narzędziem w zakresie zobaczą lukę w `retman doctor` z
   (scaffold nie wymaga nowej zależności); 9.4 (`--with "imgwtools[store] @ ..."`); 10 (magazyny poza
   projektem); 11 (wiersz v0.1); **12 pkt 1 zamknięty** (sprawdzone: funkcje Kartografa nie są typowane
   `Literal`, IMGWTools nie ma `py.typed`; wybory pochodzą z katalogów).
-* **PRD:** 7.2 (lista operacji wg decyzji autora); bez nowych W/N; sformułowanie W-09 („wyniki to
+* **[PRD](../PRD.md):** 7.2 (lista operacji wg decyzji autora); bez nowych W/N; sformułowanie W-09 („wyniki to
   pliki w folderze wyników” → pliki w magazynach narzędzi wskazywane z folderu wyników).
-* **DECISIONS:** ADR „Handlery przez katalog komend narzędzi” (D1–D5, D8) i ADR „Manifesty
+* **[DECISIONS](../DECISIONS.md):** ADR „Handlery przez katalog komend narzędzi” (D1–D5, D8) i ADR „Manifesty
   statyczne; `retman-scaffold` z katalogów” (D6–D7, D9), oba z adnotacją o delegacji wg decyzji autora
-  8 i sprawdzonych faktach powyżej; erratum do ADR-003 (zakresy, grupa tools) i ADR-006 (nowe
-  wartości pytane; bez wartości domyślnych). Numery ADR: raport MCP proponuje ADR-012; resztę
+  8 i sprawdzonych faktach powyżej; erratum do [ADR-003](../DECISIONS.md#adr-003-supported-kartograf-versions-and-developer-installation) (zakresy, grupa tools) i [ADR-006](../DECISIONS.md#adr-006-kartograf-operations-without-default-values) (nowe
+  wartości pytane; bez wartości domyślnych). Numery ADR: raport MCP proponuje [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300); resztę
   przydziela Main.
-* **Dawne STANDARDS** (usunięte, dziś `CLAUDE.md` i ARCHITECTURE 13): 6.1 (grupa tools), 10.4 (testy handlerów: fałszywy klient, nagrane dokumenty,
+* **Dawne STANDARDS** (usunięte, dziś `CLAUDE.md` i [ARCHITECTURE 13](../ARCHITECTURE.md#13-checklists-for-typical-tasks)): 6.1 (grupa tools), 10.4 (testy handlerów: fałszywy klient, nagrane dokumenty,
   magazyn fikcyjny, zgodność), 17.1 (szkic z katalogu; zgodność), 18 (lista kontrolna).
   **CLAUDE.md:** linia bramki `retman-scaffold --check` bez zmian, dodać „narzędzia wołamy przez ich
-  katalog komend”. USAGE, CHANGELOG, PROGRESS.
+  katalog komend”. [USAGE](../USAGE.md), [CHANGELOG](../CHANGELOG.md), [PROGRESS](../PROGRESS.md).
 
 ## 6. Ryzyka, otwarte kwestie, [WNIOSEK]
 
 1. **Więcej niż 9 operacji.** `loader.py:94` rzuca powyżej 9 operacji (`len(operations) + 1 > 10`,
    `out_of_scope` wliczone): 4 operacje Kartografa + 5–6 IMGWTools (dodatek B) = 9–10 już leży na
    limicie lub nad nim, a cokolwiek więcej (HSG, gleby, produkty pokrycia terenu, Hydrolog) go
-   przekracza. Rozpoznawanie dwuetapowe wg `category` (ARCHITECTURE 3.4 pkt 1) jest warunkiem
+   przekracza. Rozpoznawanie dwuetapowe wg `category` ([ARCHITECTURE 3.4](../ARCHITECTURE.md#34-limitations-of-basal-that-the-architecture-must-account-for) pkt 1) jest warunkiem
    wstępnym decyzji autora 5 i nie jest jeszcze zaimplementowane (decyzja końcowa 7: kategoria → operacja).
 2. **`color` ortofotomapy** (D10): nieosiągalny przez warstwę komend; droga przez klasę providera
    przywraca niestabilną powierzchnię — **rozstrzygnięte** decyzją końcową 1 (pytanie o kolor + własny
@@ -695,10 +695,10 @@ Użytkownicy z nowszym narzędziem w zakresie zobaczą lukę w `retman doctor` z
    `pl.imgw.meteo_climate_daily` vs `pl.imgw.meteo_precip_daily` dla stacji), może wyjść jako
    3.0.x/3.1 [WNIOSEK: niewydane]; po wydaniu powtórzyć zgodność na otagowanej wersji
    (decyzja końcowa 3: poprawka przenośnego zapisu ma wejść do v3.0.0).
-6. **Wspólne magazyny poza projektem:** `retman-output` nie zawiera już danych (sformułowanie PRD
+6. **Wspólne magazyny poza projektem:** `retman-output` nie zawiera już danych (sformułowanie [PRD](../PRD.md)
    W-09; dokumentacja); twarde linki Kartografa (ADR-036) mogą zawodzić na CIFS/exFAT i wymagają
    semantyki tego samego wolumenu [WNIOSEK dla Windows]; `cache_file` na dysku lokalnym;
-   `store_dir` na udziale sieciowym wymaga testu dymnego (PROGRESS 2026-10-11 „database is locked”).
+   `store_dir` na udziale sieciowym wymaga testu dymnego ([PROGRESS](../PROGRESS.md) 2026-10-11 „database is locked”).
 7. **Serie IMGWTools wymagają `pyarrow`** (`imgwtools[store]`; `import imgwtools` go nie ładuje,
    sprawdzone): `missing_dependency` (kod wyjścia 6) → kontrola doctora + wskazówka instalacji.
 8. **Inicjalizacja magazynu IMGWTools to zapis:** robić w `retman init` (za zgodą), raportować w
@@ -714,7 +714,7 @@ Użytkownicy z nowszym narzędziem w zakresie zobaczą lukę w `retman doctor` z
 13. **Sformułowanie N-03.** Dokumentacja IMGWTools wymienia Retmana jako konsumenta
     (`docs/ARCHITECTURE.md:245`, `README.md:678`, `CLAUDE.md:587`, spec 2026-10-19 p. 8), a jego
     `docs/PROGRESS.md:281` wymienia `imgwtools.testing` „dla Archiwisty i Retmana” (sam moduł to
-    ogólny budowniczy fikstur, docstring: „consumers”; kodu Retmana brak). PRD N-03 mówi, że
+    ogólny budowniczy fikstur, docstring: „consumers”; kodu Retmana brak). [PRD](../PRD.md) N-03 mówi, że
     narzędzia nie zawierają „niczego związanego z Retmanem”: autor powinien potwierdzić, że wzmianki
     w dokumentacji o ogólnym konsumencie są dopuszczalne (spec IMGWTools sam mówi „no code for
     Retman in IMGWTools”). Kartograf wspomina Retmana tylko w notatkach badawczych.
@@ -765,7 +765,7 @@ Użytkownicy z nowszym narzędziem w zakresie zobaczą lukę w `retman doctor` z
 | `download_dem_sheet` | `elevation download {product: nmt, sheet: <code>, resolution, vertical_crs}` rodzaj `dem` | OK dla 1m/EVRF2007, 0.5m/KRON86 (nowe), `100m` bez vertical_crs; grubszy arkusz sam rozwija się do arkuszy 1:10000 |
 | `download_sheet_hierarchy` | `dem` → `elevation download {product: nmt, ...}`; `dsm` → `elevation download {product: nmpt, resolution, vertical_crs}`; `orthophoto` → `imagery download {product: orto}` **[wg decyzji końcowej 1: własny handler z `GugikOrtoProvider(color=…)` + `DownloadManager`; `validate_command("imagery download", …)` tylko w podglądzie, bez koloru]**; `sheet` = nadrzędny; `scale` tylko dla arkuszy nadrzędnych PL-2000 | NMPT bez `resolution` jest odrzucane (nowość w 0.8.0); `scale 1:10000` z arkuszem nadrzędnym PL-1992 jest odrzucane; `color` jest nieznaną opcją komendy |
 | `download_elevation_cutout` | `elevation download {product: nmt/nmpt, country: pl, bbox: [x0,y0,x1,y1], bbox_crs, cutout: true, horizontal_crs: <target_crs>, vertical_crs}` | `resolution` pominięte (wycinek to tylko 1 m); plik geometrii: `geometry`+`layer` zamiast `bbox` (GeometryArea) |
-| `download_bdot10k` | `landcover download {product: bdot10k, teryt / sheet / bbox+bbox_crs / geometry+layer, format: GPKG lub SHP}` rodzaj `topographic_vector` | SHP = ZIP per powiat w magazynie: własny handler rozpakowuje do `output_dir`; `format` jest dla narzędzia opcjonalny, Retman nadal pyta (ADR-006); `GML` wymaga `year` (edycje archiwalne): w `excluded` |
+| `download_bdot10k` | `landcover download {product: bdot10k, teryt / sheet / bbox+bbox_crs / geometry+layer, format: GPKG lub SHP}` rodzaj `topographic_vector` | SHP = ZIP per powiat w magazynie: własny handler rozpakowuje do `output_dir`; `format` jest dla narzędzia opcjonalny, Retman nadal pyta ([ADR-006](../DECISIONS.md#adr-006-kartograf-operations-without-default-values)); `GML` wymaga `year` (edycje archiwalne): w `excluded` |
 
 ## Dodatek B: katalog IMGWTools 3.0.0: proponowana klasyfikacja (autor potwierdza, co znaczy „WSZYSTKO z IMGWTools”)
 
@@ -793,7 +793,7 @@ Retman: `registry/loader.py:71-94`; `registry/manifest.py:141-159,178-198`;
 `adapters/manifest_adapter.py:27-36,55`; `core/pipeline.py:540-590,919-1010`; `core/plan.py:152`;
 `i18n/loader.py:60`; `tools/kartograf/handlers.py:27,75-97,117-118,141,163`;
 `tests/tools/kartograf/test_handlers.py:57-263`; `tests/conftest.py:38`;
-`eval/dataset.py:validate_commands`; `pyproject.toml:40,70`; ARCHITECTURE 3.2.3–3.2.8, 4.1–4.3, 9.1,
+`eval/dataset.py:validate_commands`; `pyproject.toml:40,70`; [ARCHITECTURE 3.2.3](../ARCHITECTURE.md#323-role-of-catalogs-and-tool-documentation)–3.2.8, 4.1–4.3, 9.1,
 9.3, 13.1; CLAUDE.md.
 Kartograf (`54b3a17b`): `commands.py:185,278,348`; `catalog/model.py:31,85,108`;
 `catalog/build.py:344,388`; `__init__.py:461-488`; `sources/registry.py:304`; `source_info.py:207`;

@@ -1,9 +1,9 @@
 # ADR-021: User environment: `[retman]` in `nogat.toml`, variables and user directories
 
 **Date:** 2026-10-24
-**Status:** accepted; amends ADR-010 (2026-10-24: the `[privacy]` table is now
-`[retman.privacy]`, its default file is below `data_dir`) and ADR-015 (2026-10-24: the settings
-file, the default store and cache paths); amended by ADR-034 (2026-11-14: the raw root of
+**Status:** accepted; amends [ADR-010](../DECISIONS.md#adr-010-command-set-from-all-projects) (2026-10-24: the `[privacy]` table is now
+`[retman.privacy]`, its default file is below `data_dir`) and [ADR-015](../DECISIONS.md#adr-015-tool-stores-outside-results-folders) (2026-10-24: the settings
+file, the default store and cache paths); amended by [ADR-034](0034-obserwator-raw-and-data-roots.md) (2026-11-14: the raw root of
 Obserwator, `tools.obserwator.raw_store_dir`, default `<data_dir>/obserwator-raw`)
 
 ## Context
@@ -14,7 +14,7 @@ a data and a cache directory per user, credentials from the environment only, an
 `<tool> config show --json`. Retman had its own `retman.toml` in a folder of its own, no
 variables for its settings (only `RETMAN_LOG_LEVEL` and `NOGAT_LOG_LEVEL`, read by the logging
 module), paths of the stores and the cache chosen by `retman init` below
-`<data>/retman`, and the requirement N-11 of the PRD: one central file, no hidden defaults. N-11
+`<data>/retman`, and the requirement N-11 of the [PRD](../PRD.md): one central file, no hidden defaults. N-11
 and DEV-18.1 differ: the standard has a default layer. The release 0.1.0 is not tagged, so the
 change needs no migration path (ECO-020).
 
@@ -57,7 +57,7 @@ change needs no migration path (ECO-020).
    `data_dir` and `cache_dir` default to `platformdirs.user_data_path("nogat")` and
    `user_cache_path("nogat")`. The stores keep meaning the store root of the tool: they stay
    siblings, absolute, without `..`. The journal and the results stay in the project folder
-   (`output.results_dir`, ARCHITECTURE 5): a deviation from DEV-18.2 listed in `CLAUDE.md`.
+   (`output.results_dir`, [ARCHITECTURE 5](../ARCHITECTURE.md#5-workspace-w-07)): a deviation from DEV-18.2 listed in `CLAUDE.md`.
 5. **Unusable settings.** A file named by `--config` or `NOGAT_CONFIG` that does not exist is
    `not_found` (`missing_config`); one that cannot be read, is not valid TOML or has a `retman`
    or `nogat` that is not a table, and every value that cannot be used (also from a variable,
@@ -93,14 +93,14 @@ change needs no migration path (ECO-020).
   longer read by `retman.logs`.
 - `retman-eval --config` is optional.
 - The tests run with the user environment isolated (`tests/conftest.py::user_environment`).
-- Next: the agent interfaces put `config show` and `config init` in the command catalog (ADR-022).
+- Next: the agent interfaces put `config show` and `config init` in the command catalog ([ADR-022](0022-agent-interfaces.md)).
 
 ## Errata
 
-**Erratum 1 (2026-10-25, English texts, ADR-022 erratum 1):** item 6 no longer holds: the
+**Erratum 1 (2026-10-25, English texts, [ADR-022](0022-agent-interfaces.md) erratum 1):** item 6 no longer holds: the
 English texts exist, so `Settings.language` is `lang` as given and `en` shows English; the
 deviation from DEV-2.2 is gone.
 
-**Erratum 2 (2026-11-14, ADR-022):** item 1 says that no setting has a command-line option yet.
+**Erratum 2 (2026-11-14, [ADR-022](0022-agent-interfaces.md)):** item 1 says that no setting has a command-line option yet.
 Since ADR-022 (item 6) the options `--lang` (`lang`) and `--verbose` or `--quiet` (`log_level`)
 are that layer, above the variables and the file (`retman.environment.cli_options`).

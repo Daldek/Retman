@@ -3,7 +3,7 @@
 > **Document status:** draft (2026-10-11, updated 2026-11-14) · **Licence:** MIT · **Document language:** English
 > **Product requirements and scope:** [PRD.md](PRD.md)
 
-This document describes **how** to implement the requirements from the PRD. Markers in square brackets,
+This document describes **how** to implement the requirements from the [PRD](PRD.md). Markers in square brackets,
 e.g. [W-02] or [N-03], point to the PRD requirements that a given part implements.
 
 ---
@@ -39,7 +39,7 @@ e.g. [W-02] or [N-03], point to the PRD requirements that a given part implement
 | --- | --- |
 | Code: identifiers, operation and parameter names, comments, docstrings | **English** |
 | Texts for the user and the model: questions for basal, option descriptions, messages, plan | **translation files** (section 4.2): Polish by default, English on request (`lang`); machine output is English (AGI-9.2) |
-| README, PRD, this document and other documents outside the code | **English** |
+| README, [PRD](PRD.md), this document and other documents outside the code | **English** |
 
 Texts for the user and the model must not be written in the code, because basal works best
 when the questions and options are in the same language as the command (section 3.4). That is why they go
@@ -198,7 +198,7 @@ src/retman/
 The tools contain no code, files or dependencies related to Retman.
 Everything Retman needs lives in the Retman repo, and it uses the tools exclusively
 through their **public Python API** — just like any other user of these libraries.
-The tools' MCP servers (`kartograf-mcp`, `obserwator mcp`, `hydrolog mcp`) are not used (ADR-018):
+The tools' MCP servers (`kartograf-mcp`, `obserwator mcp`, `hydrolog mcp`) are not used ([ADR-018](DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03)):
 they are a thin layer over the same library calls, they would add dependencies, and the W-05 and
 N-12 gates would have to be maintained in a separate process with its own write policy.
 
@@ -250,12 +250,12 @@ Rules:
 #### 3.2.3. Role of catalogs and tool documentation
 
 Command catalogs and tool documentation are the **source from which Retman generates drafts
-and checks the conformance of its descriptions**. Manifests are static (ADR-019): options are never
+and checks the conformance of its descriptions**. Manifests are static ([ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)): options are never
 derived from the installed tool at load time, and at runtime the tool clients read the catalog only
 for the effects and the run arguments of a command. Reasons:
 
 1. every option needs Polish texts and synonyms, otherwise the tool will not load,
-   and machine-written text would violate section 1.3 and ADR-007;
+   and machine-written text would violate section 1.3 and [ADR-007](DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model);
 2. the catalog does not have the shape of Retman's options: Kartograf's allowed resolutions are
    the sum of 14 values across products and countries, while basal accepts 9 options (section 3.4) —
    the correct values depend on the product and the vertical reference system;
@@ -282,7 +282,7 @@ The draft (`draft`) overwrites nothing: it writes to standard output, and with `
 not have (table below); Polish texts, category, data kinds and extractors carry a `TODO` marker
 in the draft, and a test rejects every such marker in an approved `pl.toml`. A check prints the envelope
 `retman-result/1` with `--json`; its exit code is `0` when every tool passes, `10` (`partial`) or `11` (`failed`)
-when errors were found in some or in all tools, and `2` for incorrect usage (ADR-022).
+when errors were found in some or in all tools, and `2` for incorrect usage ([ADR-022](decisions/0022-agent-interfaces.md)).
 
 **What can be read from the catalog and what has to be added by hand:**
 
@@ -290,7 +290,7 @@ when errors were found in some or in all tools, and `2` for incorrect usage (ADR
 | --- | --- |
 | parameters, their types and whether required | yes (the options of `command_schema`) |
 | allowed choices | yes (`enum`), but as a sum across products and countries — the values valid for an operation are narrowed by a trial through `validate_command`; lists longer than 9 have to be split |
-| default values | yes, but Retman does not adopt them: there are no hidden default values (ADR-006) |
+| default values | yes, but Retman does not adopt them: there are no hidden default values ([ADR-006](DECISIONS.md#adr-006-kartograf-operations-without-default-values)) |
 | value ranges | Obserwator and Hydrolog yes (`min`, `max`); Kartograf usually has to be added by hand |
 | dependencies between parameters | partially (description of constraints); they are enforced by `validate_command` |
 | description in English | yes (Kartograf, Obserwator and Hydrolog) |
@@ -299,7 +299,7 @@ when errors were found in some or in all tools, and `2` for incorrect usage (ADR
 | Polish texts and synonyms | no — have to be added by hand |
 | which commands to expose in Retman | no — the author's decision |
 
-**Conformance check** (`retman scaffold check`, ADR-019) is **conformance by execution**: for
+**Conformance check** (`retman scaffold check`, [ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)) is **conformance by execution**: for
 every installed tool within the supported version range it runs the real call builders
 on a grid of choices from the manifest, and every call is checked offline by the tool itself
 (`validate_command`, just as in the plan). The whole thing runs under a guard that records every attempt
@@ -313,7 +313,7 @@ true by construction: a new tool value does not appear unnoticed.
 | X3 | a manifest option that the tool does not accept at any point of the grid | error |
 | X4 | **coverage:** a value the tool accepts that the manifest neither offers nor lists in `excluded` | error |
 | X5 | an obsolete `excluded` entry | warning |
-| X6 | a default value on an option required by the tool, or an optional parameter after such an option (ADR-006) | warning |
+| X6 | a default value on an option required by the tool, or an optional parameter after such an option ([ADR-006](DECISIONS.md#adr-006-kartograf-operations-without-default-values)) | warning |
 | X7 | the client's `lookup` accepts a command with side effects; the offline check touched the network or wrote a file; an operation with a network and writing command without `check` and without a justified `no_check`; `no_check` on an operation none of whose commands needs it | error; warning |
 | X8 | a tool error code without a `[errors.<code>]` text; a document schema unknown to the client | error |
 | X9 | data commands of the catalog that no operation exposes (Kartograf: commands that are not read-only) | info |
@@ -331,9 +331,9 @@ two forms; an operation declares at least one of them (section 4.3):
   shared executor runs them through a *tool client* (`src/retman/adapters/catalog.py`). Reason: the
   catalog is the declared source of truth for these tools — it has offline validation with the same
   rules as a run, stable error codes and result documents — whereas the typed functions and
-  provider classes changed in Kartograf 0.8.0 in a way that broke every handler (ADR-013).
+  provider classes changed in Kartograf 0.8.0 in a way that broke every handler ([ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer)).
 - **`handler` — a custom function.** For operations whose run needs more than the shared executor
-  (Kartograf's orthophoto in a colour that only the tool's provider class offers, ADR-013) or for
+  (Kartograf's orthophoto in a colour that only the tool's provider class offers, [ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer)) or for
   tools without a catalog; post-processing a result (e.g. unpacking an archive) is the job of the
   operation's `describe` function (below). The handler may itself call the shared executor
   (`run_calls`) or the client (`ctx.runner`).
@@ -429,14 +429,14 @@ referenced in the result by absolute path and SHA-256 checksum, without copying 
 
 **Messages.** The user sees Retman's own text, selected by the tool's error code, a code of the
 shared registry (`[errors.<code>]`, section 4.2; the tool's precision is its `details.reason`, which
-stays in the `failure` of the result, ADR-025), and the tool's text only as a quotation (`{detail}`):
+stays in the `failure` of the result, [ADR-025](decisions/0025-kartograf-data-output.md)), and the tool's text only as a quotation (`{detail}`):
 the texts of Kartograf, Obserwator and Hydrolog are English, Kartograf's often with command-line
 flags. Notices about data quality and licensing are shown verbatim, because tool documents do not
 provide structured numbers for them and the legal wording is the provider's; the other `info`
 notices remain in the audit trail. Retman does not translate the tool's texts: a tool document
 carries the text, and no message key crosses the process boundary, so a Polish sentence can quote
-an English detail (ADR-024). The lines that the data providers' terms require (Nogat DEV §20) are
-passed on in the same way (ADR-033, `retman.attribution`): the `attribution` and `terms_notice` of
+an English detail ([ADR-024](decisions/0024-imgwtools-data-output.md)). The lines that the data providers' terms require (Nogat DEV §20) are
+passed on in the same way ([ADR-033](decisions/0033-provider-attribution-passed-on.md), `retman.attribution`): the `attribution` and `terms_notice` of
 the tools' documents, merged over the calls of an operation (each line once, in the order first
 seen), become the `attribution` and `terms_notice` of `HandlerOutput`, `Result` and `result.json`,
 the last warnings of the result (one per line) and, when there are such lines, the trailing columns
@@ -532,7 +532,7 @@ the same kind (e.g. DEM map sheets), so `files` assigns a list of paths to a kin
 checks the extension and the header (or the columns, or the schema), and reports a mismatch as
 `KindValidationError` with a reason (a key in `[kinds.errors]` of the translation file).
 
-Kartograf data kinds (ADR-004, ADR-016) — the format is whatever Kartograf returns:
+Kartograf data kinds ([ADR-004](DECISIONS.md#adr-004-kartograf-data-kinds-a-separate-kind-per-product), [ADR-016](DECISIONS.md#adr-016-geometry-file-as-an-area)) — the format is whatever Kartograf returns:
 
 | `kind` | Format | The validator checks, among others |
 | --- | --- | --- |
@@ -547,7 +547,7 @@ Kartograf data kinds (ADR-004, ADR-016) — the format is whatever Kartograf ret
 | `topographic_archive` | BDOO: ZIP archive of the GML files of a voivodeship (`.zip`) | ZIP signature |
 | `area_geometry` | user file with area geometry: GeoPackage or Shapefile | as `topographic_vector`; validates the area from a file in the plan (section 6.1), also reserved as the output kind of future operations (chains, v0.2) |
 
-Obserwator data kinds (ADR-017) — tabular files and JSON documents; validators read only the
+Obserwator data kinds ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)) — tabular files and JSON documents; validators read only the
 beginning of the file (header and the first few rows):
 
 | `kind` | Format | The validator checks, among others |
@@ -565,12 +565,12 @@ beginning of the file (header and the first few rows):
 | `obserwator_archive` | IMGW archive as published (`.zip`, `.json`, `.csv`, `.txt`) | ZIP signature, JSON start (`{` or `[`) or non-binary text |
 | `obserwator_plan` | Obserwator download or synchronisation plan (JSON) | document with `schema` equal to `obserwator-plan/1` |
 | `obserwator_report` | Obserwator report (JSON) | `obserwator-result/1` document — the first key is `schema` |
-| `provider_attribution` | the providers' attribution lines a tool writes beside the files of a plain download (`ATTRIBUTION.txt`, Nogat DEV-20.5; ADR-033) | UTF-8 text, not empty, no NUL byte |
+| `provider_attribution` | the providers' attribution lines a tool writes beside the files of a plain download (`ATTRIBUTION.txt`, Nogat DEV-20.5; [ADR-033](decisions/0033-provider-attribution-passed-on.md)) | UTF-8 text, not empty, no NUL byte |
 
 The CSV tables that Retman writes itself from Obserwator's results (`station_list`,
 `current_hydro`, `current_meteo`, `current_synop`, `imgw_warnings`, `hydro_states`,
 `pmaxtp_table`) end with the columns `attribution` and `terms_notice` of Nogat DEV-20.5 when the
-tool's documents carry these lines (ADR-033, section 3.2.4); the validators require only the
+tool's documents carry these lines ([ADR-033](decisions/0033-provider-attribution-passed-on.md), section 3.2.4); the validators require only the
 columns listed above.
 
 Hydrolog (section 3.2.12) reads `watershed_parameters` (`.json`, the
@@ -593,7 +593,7 @@ and Retman adapts to them:
 
 - Each tool has a **supported version range** in its manifest: Kartograf `>=0.8.0.dev0,<0.9`
   (0.x releases may break compatibility), Obserwator `>=3.0.0.dev0,<4` (semantic versioning and
-  `/1` document contracts; ADR-012), Hydrolog `>=0.8.0.dev0,<0.9`. The range corresponds to release
+  `/1` document contracts; [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300)), Hydrolog `>=0.8.0.dev0,<0.9`. The range corresponds to release
   tags in the tool's repository on GitHub; until the `v0.8.0` (Kartograf and Hydrolog) and `v3.0.0` tags are
   pushed, the `tools` dependency group pins commits (section 9.3) and the range starts at the
   development version of the pending release (`.dev0`, REL-5.6), because PEP 440 puts `0.8.0.dev0`
@@ -603,7 +603,7 @@ and Retman adapts to them:
   PEP 440 specifier set with development versions admitted
   (`retman.registry.loader.version_matches`). Retman checks the installed tool's version at
   startup (section 3.2.5); it does not install tools on its own (sections 9.3, 9.4).
-- **Retman's CI** runs the gate on Linux, macOS and Windows (ADR-023) with the tools at the
+- **Retman's CI** runs the gate on Linux, macOS and Windows ([ADR-023](decisions/0023-structure-gate-ci-and-log.md)) with the tools at the
   commits the `tools` group pins, so the handler tests and the conformance tests (`retman scaffold
   check`, section 3.2.3) check that one version of each tool. Runs on the oldest and newest
   supported version of each tool, and regularly (e.g. nightly) on the tools' current main branch so
@@ -632,13 +632,13 @@ All tool-related tests live in the Retman repo:
 | BasicHydraulics | simple hydraulic calculations | — | planned (v0.2) |
 | Hydrograf | catchment delineation, composite procedures | Hydrolog (and others) | planned (v0.2) |
 
-The concrete operations are set by the PRD (section 7.2); descriptions of the Kartograf,
+The concrete operations are set by the [PRD](PRD.md) (section 7.2); descriptions of the Kartograf,
 Obserwator and Hydrolog operations: sections 3.2.10 to 3.2.12. Third-party tools are handled the
 same way: a description, builders or handlers, and a client in `src/retman/tools/`.
 
 #### 3.2.10. Kartograf 0.8.0 operations
 
-Ten operations (ADR-001, ADR-012, ADR-016) in two categories: `spatial_data` ("GUGiK spatial
+Ten operations ([ADR-001](DECISIONS.md#adr-001-first-v01-operations-from-kartograf), [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-016](DECISIONS.md#adr-016-geometry-file-as-an-area)) in two categories: `spatial_data` ("GUGiK spatial
 data") and `soil_data` ("SoilGrids soil data"). The eight data operations go through the command
 layer (`calls`) and have an offline preview and an availability check (`check`); one writes the
 store marker and one reads the segments of the store (below the table):
@@ -647,7 +647,7 @@ store marker and one reads the segments of the store (below the table):
 | --- | --- | --- | --- | --- |
 | `download_dem_sheet` — DEM (NMT) for a map sheet or area | `elevation download` | `sheet`, `geometry` | resolution (0.15; 0.5; 0.6; 1; 5; 10 or 100 m); vertical datum (EVRF2007 or KRON86; not applicable to 100 m) | `dem`; DEM 100 m: `dem_archive` |
 | `download_sheet_hierarchy` — child map sheets: DEM (NMT), DSM (NMPT) or orthophoto | `elevation download`, `imagery download` | `sheet`, `geometry` (orthophoto only `sheet`) | product; target scale (1:10000 in PL-1992; 1:5000, 1:2000, 1:1000, 1:500 in PL-2000); DEM resolution (0.15–10 m) or DSM resolution (0.5; 0.6; 1 m); vertical datum; orthophoto color (RGB, CIR, B/W) | `dem`, `dsm`, `orthophoto` |
-| `download_elevation_cutout` — DEM or DSM 1 m cutout | `elevation download` | `bbox`, `geometry` | product; result CRS (EPSG:2180, 5514, 3045 — read by code, not the model, ADR-009); vertical datum | `dem`, `dsm` |
+| `download_elevation_cutout` — DEM or DSM 1 m cutout | `elevation download` | `bbox`, `geometry` | product; result CRS (EPSG:2180, 5514, 3045 — read by code, not the model, [ADR-009](DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code)); vertical datum | `dem`, `dsm` |
 | `download_bdot10k` — BDOT10k (current county packages) | `landcover download` | `teryt`, `bbox`, `sheet`, `geometry` | format (GeoPackage or Shapefile) | `topographic_vector` |
 | `download_orthophoto_cutout` — one orthophoto GeoTIFF of an area (WCS, EPSG:2180) | `imagery download` | `bbox`, `geometry` | product (orthophoto, true orthophoto); WCS variant of the orthophoto (standard, high); pixel (0.05; 0.1; 0.25; 0.5; 1 m; 0.05 m true orthophoto only) | `orthophoto` |
 | `download_landcover` — CORINE Land Cover or BDOO | `landcover download` | `sheet`, `bbox`, `geometry` | product (CORINE, BDOO; BDOT10k is `download_bdot10k`); CORINE edition (2018, 2012, 2006, 2000, 1990) or BDOO release (2026–2021, 2015) | CORINE: `landcover_raster`; BDOO: `topographic_archive` |
@@ -668,7 +668,7 @@ saves the document of the tool (the envelope `kartograf-result/1`, whose `result
 other call; it is the way out of the `no_marker` that `retman doctor check` and the plans report
 (the command "Utwórz magazyn Kartografa"). It declares no `check`: the plan of `store init
 --check` is offline, so an availability step would be a consent notice without a network, and
-the preview judges the folder by the same rules (ADR-025 erratum 1).
+the preview judges the folder by the same rules ([ADR-025](decisions/0025-kartograf-data-output.md) erratum 1).
 
 `inspect_kartograf_store` has no parameters either: `store overview` is a read of the store
 (read-only and offline in `command_schema`), which the command layer runs like every command,
@@ -694,15 +694,15 @@ group raster without a class (Kartograf's notice `all_nodata`) are warnings in s
 availability check reads the freshness plan: the edition SoilGrids announces, what the store
 already holds and, for the groups, whether the stored ones were computed from the current layers.
 
-Kartograf operations have no default values (ADR-006): Retman asks about resolution, vertical
+Kartograf operations have no default values ([ADR-006](DECISIONS.md#adr-006-kartograf-operations-without-default-values)): Retman asks about resolution, vertical
 datum, scale, color and format when the command does not include them. All ASC grid resolutions
-of Kartograf are supported (ADR-012); whatever the tool nevertheless does not accept is listed
+of Kartograf are supported ([ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300)); whatever the tool nevertheless does not accept is listed
 in `excluded` with a justification (e.g. DEM 100 m in child map sheets: those are voivodeship
 files). The model is offered the combined list of resolutions to choose from, and an invalid pair
 (e.g. 5 m with KRON86) is rejected by Kartograf in the preview, offline — Retman then asks again
 about both parameters, with the reason ("Kartograf rejects this choice: …", section 6.3).
 
-**Area from a geometry file** (ADR-016). Kartograf reads the file; Retman only lists GeoPackage
+**Area from a geometry file** ([ADR-016](DECISIONS.md#adr-016-geometry-file-as-an-area)). Kartograf reads the file; Retman only lists GeoPackage
 layers (asks when there are several), computes SHA-256 checksums of the files and shows the
 bounding box (EPSG:2180) in the preview and — for map sheets — the number of map sheets. What the
 file means is stated by the plan (`geometry_note`):
@@ -718,11 +718,11 @@ file means is stated by the plan (`geometry_note`):
 | orthophoto (child map sheets) | the file is not accepted — the tool's provider class takes sheet codes (godło) only | preview problem: Retman asks again for the product and the area |
 
 **Result and store.** Kartograf saves downloaded files in its store (`[retman.tools.kartograf]
-store_dir`, always passed as `root`; Retman offers no plain mode of Kartograf, ADR-025) as immutable versions; the result points to them by absolute path and SHA-256 checksum
+store_dir`, always passed as `root`; Retman offers no plain mode of Kartograf, [ADR-025](decisions/0025-kartograf-data-output.md)) as immutable versions; the result points to them by absolute path and SHA-256 checksum
 (section 5.4) and contains the tool document (`tool_<n>_<command>.json`). Exception: for BDOT10k in
 Shapefile Kartograf returns ZIP archives in the store, and the mapper unpacks all `.shp` files
 together with their companion files into the results folder (rejecting unsafe paths in the archive).
-An orthophoto in the chosen colour goes through its own handler (the tool's provider class, ADR-013),
+An orthophoto in the chosen colour goes through its own handler (the tool's provider class, [ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer)),
 into the same store. Kartograf's notices about data quality (e.g. an incomplete flight, a different
 sheet layout, no data for some of the sheets) are shown in the result either with Retman's own text
 from `[warnings]` or verbatim; a partial result is a result with a warning.
@@ -762,8 +762,8 @@ plainly.
 
 #### 3.2.11. Obserwator 3.0.0 operations
 
-All of Obserwator in v0.1 (ADR-017): 20 operations in five categories, on IMGW-PIB and ČHMÚ data.
-Obserwator keeps two roots (ADR-034, Obserwator ADR-017): the **raw root** holds what the providers
+All of Obserwator in v0.1 ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)): 20 operations in five categories, on IMGW-PIB and ČHMÚ data.
+Obserwator keeps two roots ([ADR-034](decisions/0034-obserwator-raw-and-data-roots.md), Obserwator ADR-017): the **raw root** holds what the providers
 publish (archives, the station sources of the catalogs, PMAXTP cells) and the **data root** what
 the tool builds from it (series, station catalogs, analyses); "the store" below is either root.
 Together with the categories of Kartograf (`spatial_data`, `soil_data`) and Hydrolog
@@ -800,7 +800,7 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
 
 **Rules common to Obserwator operations:**
 
-- **Roots** (section 9.1, ADR-034): `[retman.tools.obserwator] store_dir` is the data root and
+- **Roots** (section 9.1, [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)): `[retman.tools.obserwator] store_dir` is the data root and
   `raw_store_dir` the raw root, the `root` and `raw_root` of Obserwator. The client adds `root` by
   the kind of the command — the raw root for `datasets download`, `pmaxtp check|sync|read` and
   `store check|sync|export`, the root of its `kind` option for `store init`, the data root for every
@@ -813,13 +813,13 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   Obserwator store), `retman config init`), that of a layout without a marker with the first one,
   which makes the tool check the layout and write the marker (`retman config init` does not run
   again on a settings file that has its tables), and that of `wrong_root` with the split of an old
-  store (USAGE 1.3); a folder that holds only the `api_keys.json` of the tool's server counts as a
+  store ([USAGE 1.3](USAGE.md#13-settings-and-data-stores)); a folder that holds only the `api_keys.json` of the tool's server counts as a
   missing root, not as a foreign folder; no operation creates a root silently. The client exports
   `reference_data_dir` once as the `OBSERWATOR_REFERENCE_DIR` variable before the first import of the
   tool — the only exception to the "no environment variables" rule, because the tool has no option
   for the static station positions file; the value comes from the settings, not from the
   environment.
-- **Output: plain files or the store** (the data output convention ECO-051, ADR-024). Obserwator
+- **Output: plain files or the store** (the data output convention ECO-051, [ADR-024](decisions/0024-imgwtools-data-output.md)). Obserwator
   writes either plain files into a directory (`output_dir`) or a versioned store (`root`), never
   both: its catalog declares such options `exclusive`, and the client adds `root` only to a call that
   names none of the options of a group that holds it. The three download operations pass the **results
@@ -833,7 +833,7 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   `export_obserwator_archive`) pass the file as `output` (it was `path`) and take it from `files[]` in the
   same way. The store operations keep `root`. Their results use the statuses of the tool, `new`,
   `unchanged`, `relabeled` and `failed`, and the synchronisation counts `new_versions` and
-  `new_series` (they were `created`, `series_created`; CHANGELOG).
+  `new_series` (they were `created`, `series_created`; [CHANGELOG](CHANGELOG.md)).
 - **Not published.** A file that the server does not publish (a year without an archive) is an item
   of the plan with the status `unverifiable` and the error `not published`, the English text of the
   tool; Retman compares it with one constant (`plans.UNPUBLISHED`), and a test holds that constant
@@ -879,7 +879,7 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   but produces a warning, and when none occurs, the whole table is saved. Retman converts a point in
   PL-1992 itself, without geospatial libraries; a point outside the PMAXTP frame (49–55° N, 14–24.5° E)
   is rejected with a reason.
-- **Licence and attribution** (ADR-033): the tool's `license_terms` notices are shown verbatim in
+- **Licence and attribution** ([ADR-033](decisions/0033-provider-attribution-passed-on.md)): the tool's `license_terms` notices are shown verbatim in
   the result warnings; the lines of Nogat DEV §20 (`attribution`, `terms_notice`) of its documents
   follow them, one warning per line, are kept in the result and end every CSV table Retman writes
   (sections 3.2.4, 3.2.6). A `license_terms` notice that restates these lines keeps only what it
@@ -906,7 +906,7 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   (`pl.imgw.hydro_stations`, `pl.imgw.meteo_stations`, `pl.imgw.hydro_now`, `pl.imgw.meteo_now`
   and the same four of ČHMÚ, `cz.chmi.*`), so `build_obserwator_station_catalog` first synchronises
   the four of the chosen provider. `pl.imgw.hydro_details` (station pages of hydro.imgw.pl, an
-  optional input of the catalog) is not synchronised: it takes about 910 requests (ADR-034).
+  optional input of the catalog) is not synchronised: it takes about 910 requests ([ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)).
 - **Excluded catalog commands** (11 of 35, `tools/obserwator/coverage.py`, each reachable through
   the Obserwator CLI and API; a test holds them and the commands of the operations against
   `obserwator.data_commands()`): `pmaxtp url` builds a URL and returns no data (the source of a
@@ -915,7 +915,7 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   export as paged JSON (the file comes from `export_station_series`); `commands list`,
   `commands schema` and `commands guide` describe the catalog itself (Retman reads schemas only in
   `retman scaffold`); `stations export` writes the whole catalog as GeoJSON or CSV
-  (`find_obserwator_stations` covers the stations asked for; outside the release scope, PRD 7);
+  (`find_obserwator_stations` covers the stations asked for; outside the release scope, [PRD 7](PRD.md#7-scope));
   `analyses build` computes Hydrolog's analyses in batch into the data root for Obserwator's GUI
   (Retman computes with Hydrolog's own operations; outside the release scope), and
   `analyses list|read|export` read what it stores. The offline lookups `datasets files` and
@@ -1059,7 +1059,7 @@ does not return such probabilities, so the `openai_compatible` backend works lik
    Confidence thresholds for these methods must be entered as a number — `"auto"` means basal's
    calibration and is a configuration error with this backend (section 6.2).
 3. **Low confidence or disagreeing answers** — Retman asks follow-up questions, just as with low
-   basal confidence (PRD N-05). In `none` mode every value chosen by the model is marked in the
+   basal confidence ([PRD](PRD.md) N-05). In `none` mode every value chosen by the model is marked in the
    plan as **unverified**, and the mandatory plan confirmation remains the safeguard
    (section 6.3).
 
@@ -1119,7 +1119,7 @@ models, because they simplify their task.
 
 The operations of each tool are described by a manifest in `src/retman/tools/<tool>/manifest.py`:
 a plain Python dictionary, in English. The manifest is **static and reviewed by a human**:
-options are never derived from the installed tool at load time (ADR-019) — they have
+options are never derived from the installed tool at load time ([ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)) — they have
 Polish texts and synonyms, the `retman eval run` set must be repeatable, and Retman's startup does not
 import tools. A manifest draft can be generated from the tool's command catalog
 (`retman scaffold draft`, section 3.2.3), and the manifest's conformance with the installed tool is checked by
@@ -1229,7 +1229,7 @@ MANIFEST = {
 
 The `download_sheet_hierarchy` operation has a `handler` alongside `calls`: an orthophoto with a colour
 variant (RGB, CIR, B/W) goes through the tool's provider class, because the catalog command `imagery download`
-has no colour option (ADR-013). It also has `excluded` — tool values that Retman deliberately
+has no colour option ([ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer)). It also has `excluded` — tool values that Retman deliberately
 does not expose, with a justification (e.g. `"resolution": {"100m": "NMT 100 m is published as province
 files, not as sheets"}`); the coverage check (section 3.2.3) requires that every tool value is
 either offered or listed here.
@@ -1285,7 +1285,7 @@ Rules:
 - The `label` of an operation and of an option is a short name shown to the user (plan, questions, list
   of operations); `description` goes only to the decision model and may contain synonyms,
   colloquial terms and English names and abbreviations (DEM, DSM, SHP), because these help
-  match the command and the user's answer (ADR-007). The `unspecified` option is not
+  match the command and the user's answer ([ADR-007](DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model)). The `unspecified` option is not
   shown to the user, so it has only a `description`.
 - `question` is the question for the user ("Czy pobrać NMT w rozdzielczości 1 m czy 5 m?" —
   "Download the DEM at 1 m or 5 m resolution?"); a parameter chosen by the model (`choice`, `bool`)
@@ -1293,7 +1293,7 @@ Rules:
   wymienia polecenie?" — "What resolution does the command mention?"). The model receives
   it with the command and with the user's answer in their own words; a question in the form
   "X or Y?" the model reads as an unknown and more often chooses `unspecified`
-  (ADR-008).
+  ([ADR-008](DECISIONS.md#adr-008-separate-question-for-the-model-model_question)).
 - A `free` parameter also has `example` (a format example in the question), and every parameter may
   have `help` (the answer to `?`, section 6.4).
 - Option keys and categories are simple words `[a-z0-9_]+`: a dot in a key breaks translation
@@ -1341,7 +1341,7 @@ more keys.
   `{"epsg_2180": "EPSG:2180"}`. The value is then set by code: exactly one supported value
   from the command → plan; none, several or an unsupported value → question with a list of
   options. The model does not receive such a parameter, so it has no `model_question` and no
-  option descriptions for the model (ADR-009). We use this where the model confuses the role of a
+  option descriptions for the model ([ADR-009](DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code)). We use this where the model confuses the role of a
   value in the sentence — e.g. the coordinate system of the input rectangle with the coordinate
   system of the result — or where we may only ask about what the user actually said (year type).
 - `tool_values`: option key → the value the tool knows, when they differ, e.g.
@@ -1603,7 +1603,7 @@ on computations.
 Exception: with `journal_commands = false` (section 9.1) `result.json` and the journal do not contain the text of
 commands or the user's answers, and the journal also omits other texts shown to the user
 that may quote them (the plan, the reason for re-asking a question, the lines of the availability report);
-the remaining audit data is always stored (PRD W-15).
+the remaining audit data is always stored ([PRD](PRD.md) W-15).
 
 **1. Audit data in `result.json`** (with every result):
 
@@ -1617,7 +1617,7 @@ the remaining audit data is always stored (PRD W-15).
 | `ok`, `outputs`, `values`, `files`, `warnings`, `error`, `summary`, `failure` | as in `Result` (section 7.3); every output file with a SHA-256 checksum: path relative to the project, and for a file in a tool's store an absolute path and `store` (tool name) |
 | `error_code` | stable tool error code when the operation failed because of the tool (only then) |
 | `tool` | block of calls to the tool catalog (only operations through the command layer, section 3.2.4): the tool and its version, and for each call the command, options, exact command line (with environment arguments), document schema, status, files (path, SHA-256, version label, status) and the name and SHA-256 checksum of the full tool document, saved in the result folder as `tool_<n>_<command>.json` |
-| `attribution`, `terms_notice` | the lines the data providers' terms require (Nogat DEV §20, ADR-033), verbatim as the tools gave them; only when there are any |
+| `attribution`, `terms_notice` | the lines the data providers' terms require (Nogat DEV §20, [ADR-033](decisions/0033-provider-attribution-passed-on.md)), verbatim as the tools gave them; only when there are any |
 | `unset` | optional parameters the command did not provide, with a text explaining what that means (section 6.3); only when non-empty |
 | `preview` | values determined by the offline preview (e.g. area bounding box, number of map sheets); only when non-empty |
 | `checks` | reports of availability checks run for the final state of the plan (`CheckReport.to_dict()`, section 6.5); only when there were any |
@@ -1632,7 +1632,7 @@ the remaining audit data is always stored (PRD W-15).
 | question and answer | question text, user's answer (if `journal_commands = true`); for a question asked again after rejection by the tool also the reason (`reason`, if `journal_commands = true`) |
 | plan | the plan shown and its decision: **approved / rejected / changed / cancelled**; plus data: values with sources (`values`, `inputs`), open questions, model decisions with confidence (`decisions`), and on change — the name of the changed value (`changed`) |
 | out of scope | the model's decision that the command does not concern any operation (with confidence) |
-| availability check | `check` (section 6.5): consent and execution (`approved`, "executed") or refusal of consent (`rejected`, "skipped", without network use); result (`available`, `partial`, `unavailable`, `unknown`), error, tool and its version, report lines (if `journal_commands = true`) and the plan data that were sent (values with sources, inputs, model decisions); also recorded on interruption (Ctrl+C); not written to the command set (ADR-010) |
+| availability check | `check` (section 6.5): consent and execution (`approved`, "executed") or refusal of consent (`rejected`, "skipped", without network use); result (`available`, `partial`, `unavailable`, `unknown`), error, tool and its version, report lines (if `journal_commands = true`) and the plan data that were sent (values with sources, inputs, model decisions); also recorded on interruption (Ctrl+C); not written to the command set ([ADR-010](DECISIONS.md#adr-010-command-set-from-all-projects)) |
 | execution | result number or error description |
 
 The journal is **append-only** — Retman never changes or deletes entries. It also records
@@ -1669,7 +1669,7 @@ command and answer text.** Level: `--verbose` (debug) or `--quiet` (errors only)
 `RETMAN_LOG_LEVEL`, `NOGAT_LOG_LEVEL` and the `log_level` setting in `[retman]` and `[nogat]` (section 9.1); by default
 `warning`.
 
-**4. Command set** (optional, ADR-010) — a single file from **all** projects, for building
+**4. Command set** (optional, [ADR-010](DECISIONS.md#adr-010-command-set-from-all-projects)) — a single file from **all** projects, for building
 and tuning the test set (`retman eval run`). Each line is a planning result: status
 (approved with execution result, rejected, changed, cancelled, out of scope),
 command, answers, values with sources, questions, model decisions, Retman and tool
@@ -1862,7 +1862,7 @@ and executes nothing, nor does it check availability (section 6.5). It prints wh
 what the plan would be, and exits with the appropriate exit code. This is a consequence of the
 mandatory confirmation (section 6.3) and the "no network before confirmation" rule (N-12).
 
-**Modes of one command** (ADR-022): `--check` shows the plan with its open questions and exits with 0, so the
+**Modes of one command** ([ADR-022](decisions/0022-agent-interfaces.md)): `--check` shows the plan with its open questions and exits with 0, so the
 plan is the result and no open question is an error; `--yes` confirms a complete plan and runs it without a
 terminal; the two exclude each other. With `--json` the document is the envelope `retman-result/1` and nothing is
 ever asked.
@@ -1876,7 +1876,7 @@ ever asked.
 | other | Nogat registry code of the error that ended the call (ERR §2): e.g. 5 — model not responding, 14 — source has no data, 1 — error in Retman |
 
 The last line of stderr on error is a `retman-error/1` document (AGI-3.3); the full table of codes
-is in USAGE section 8. The mapping of exception classes to codes is described in ADR-020.
+is in [USAGE section 8](USAGE.md#8-exit-codes). The mapping of exception classes to codes is described in [ADR-020](decisions/0020-error-registry.md).
 
 **One logic, many interfaces.** The conversation in the terminal is only a display layer. Questions
 are created and answers are checked by `core/dialog.py`, also available from Python
@@ -2105,7 +2105,7 @@ The source of each value in the plan: `command` (from the command), `default` (d
 | Decision model | **server address**; whether it responds; which model is loaded; a **test question** with an obvious answer (whether the model answers sensibly); where the confidence comes from (`basal`, `logprobs`, agreement, unavailable) and the thresholds (`"auto"` with a backend other than `basal` is a configuration error, section 6.2) |
 | Text model | whether it is enabled; in v0.1 always off (`[retman.text] backend = "none"`, result descriptions by the text model come in v0.2) |
 | Tools | which are installed; whether their versions fall within the supported range; number of available operations |
-| Tool data stores | for tools in use (installed, in a supported version, not disabled): store path without symbolic links (Obserwator does not accept one: error; Kartograf: warning), the folder exists or can be created and is writable, **hard links work in every store folder** (attempted in the folder or in the nearest existing folder on the same disk); Kartograf: the `kartograf-store.json` marker and its schema (a missing or an empty folder is only not marked yet, the first write marks it; a folder with the layout of a store, that is files in a product tree such as `nmt/`, but no marker (reason `no_marker`; the hint is the command "Utwórz magazyn Kartografa", which runs `store init`), a folder with other files (`foreign_folder`), a marker that is corrupted or has another schema (`marker_unreadable`, `marker_unsupported`) and a folder that lies in, is or holds the store of another tool or place (`nested_store`) are errors), metadata cache (missing is a warning — Kartograf runs slower); Obserwator, the data root (`store_dir`) and then the raw root (`raw_store_dir`, ADR-034), each by its marker and schema (`obserwator-data.json`, `obserwator-data/1`; `obserwator-store.json`, `obserwator-store/1`): a missing root, or a folder that holds only the `api_keys.json` of the tool's server, is a warning with a hint (`retman config init`, the command "Utwórz magazyn Obserwatora", `store init --kind data\|raw`); a folder with the layout of a root of its kind but no marker (reason `no_marker`; the hint is the command "Utwórz magazyn Obserwatora", which runs `store init`), a foreign folder, a corrupted marker or a folder that holds only the marker of the other kind (reason `wrong_root`, e.g. a store written before the split; the hint is the split of USAGE 1.3 or another folder in the setting) is an error; `pyarrow` (time series), reference data folder; with `--deep` also a trial write of both Obserwator roots |
+| Tool data stores | for tools in use (installed, in a supported version, not disabled): store path without symbolic links (Obserwator does not accept one: error; Kartograf: warning), the folder exists or can be created and is writable, **hard links work in every store folder** (attempted in the folder or in the nearest existing folder on the same disk); Kartograf: the `kartograf-store.json` marker and its schema (a missing or an empty folder is only not marked yet, the first write marks it; a folder with the layout of a store, that is files in a product tree such as `nmt/`, but no marker (reason `no_marker`; the hint is the command "Utwórz magazyn Kartografa", which runs `store init`), a folder with other files (`foreign_folder`), a marker that is corrupted or has another schema (`marker_unreadable`, `marker_unsupported`) and a folder that lies in, is or holds the store of another tool or place (`nested_store`) are errors), metadata cache (missing is a warning — Kartograf runs slower); Obserwator, the data root (`store_dir`) and then the raw root (`raw_store_dir`, [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)), each by its marker and schema (`obserwator-data.json`, `obserwator-data/1`; `obserwator-store.json`, `obserwator-store/1`): a missing root, or a folder that holds only the `api_keys.json` of the tool's server, is a warning with a hint (`retman config init`, the command "Utwórz magazyn Obserwatora", `store init --kind data\|raw`); a folder with the layout of a root of its kind but no marker (reason `no_marker`; the hint is the command "Utwórz magazyn Obserwatora", which runs `store init`), a foreign folder, a corrupted marker or a folder that holds only the marker of the other kind (reason `wrong_root`, e.g. a store written before the split; the hint is the split of [USAGE 1.3](USAGE.md#13-settings-and-data-stores) or another folder in the setting) is an error; `pyarrow` (time series), reference data folder; with `--deep` also a trial write of both Obserwator roots |
 | Conformance of descriptions with tools | a light version of `retman scaffold check` (section 3.2.3) for tools in use: the commands from the manifest are in the installed tool's catalog, and the tool does not offer a value that the manifest neither offers nor disables (e.g. "kartograf 0.8.1 accepts a resolution of 0.3 m"); operations without a row in the `retman eval run` set are reported as unchecked. These lines warn but do not block work (exit code unchanged) |
 | Translations | complete set of texts for the language from the `lang` setting |
 | Workspace | results folder of the current project; number of results; whether the `result.json` files can be read |
@@ -2169,7 +2169,7 @@ Rules:
 - Every problem has a **hint on how to fix it** (a command, a setting or a link to the README).
 - Exit code: `0` when every check passes or only warns (work is possible); `10` (`partial`) when something blocks
   work (e.g. no model, no operations at all, or a store in which the tool cannot write data) and some checks passed,
-  `11` (`failed`) when none passed; the report is printed in both cases (ADR-022).
+  `11` (`failed`) when none passed; the report is printed in both cases ([ADR-022](decisions/0022-agent-interfaces.md)).
 - `retman doctor check --json` — the same report in a format to paste into a bug report.
 - `retman doctor check --deep` — additional, slower checks: a trial write of both Obserwator roots
   using the tool's built-in test data, in a temporary directory and without network access (the
@@ -2197,7 +2197,7 @@ Rules:
 | `error_code` | the tool's error code, a code of the registry (e.g. `no_data`), when the operation failed because of it; otherwise `None`; the tool's precision (e.g. `no_coverage`) is the `details.reason` of the `failure` document |
 | `tool` | audit block of the tool's catalog calls (section 5.4); `None` for operations without such calls |
 | `failure` | the `retman-error/1` document of the failure (English, registry code and exit code) when `ok = False`; otherwise `None` |
-| `attribution`, `terms_notice` | the lines the data providers' terms require with the data or with what was made from them (Nogat DEV §20, ADR-033), verbatim as the tools gave them and merged without duplicates; empty when the tools give none |
+| `attribution`, `terms_notice` | the lines the data providers' terms require with the data or with what was made from them (Nogat DEV §20, [ADR-033](decisions/0033-provider-attribution-passed-on.md)), verbatim as the tools gave them and merged without duplicates; empty when the tools give none |
 | `summary` | short description in the user's language: the operation's `summary` template (section 4.2), otherwise the core's generic text |
 
 Files go to the results folder of the current project, in a subdirectory with the result number and
@@ -2209,7 +2209,7 @@ the summary then says where the files are.
 
 ### 7.4. Integration with tool GUIs (v0.5+) [W-13]
 
-The user scenarios are described in the PRD. Here: how to realise them technically.
+The user scenarios are described in the [PRD](PRD.md). Here: how to realise them technically.
 
 **Model:** a Retman plan is a **form state** — the operation, parameter values and the source of each
 of them. Confirming the plan corresponds to the "Run" button in the GUI. The scenario "I fill in part
@@ -2234,7 +2234,7 @@ handlers use. Then field and parameter names are shared, and passing a plan to a
 | A. File exchange | Retman saves the plan to a JSON file; the GUI can load parameters from a file and watches the results directory | full — the GUI knows nothing about Retman |
 | B. Optional chat panel | When the GUI detects a running Retman server (HTTP API), it shows a chat panel and exchanges plans with it | the GUI works fully without Retman; the integration is an optional add-on |
 
-Convenient realisation of the PRD scenarios requires variant B. This is the only place where the
+Convenient realisation of the [PRD](PRD.md) scenarios requires variant B. This is the only place where the
 rule "tools know nothing about Retman" is relaxed — and only as an optional add-on.
 
 **Who runs the analysis in GUI scenarios:** recommendation — the GUI (its "Run" button), with
@@ -2245,13 +2245,13 @@ naturally. Standalone Retman (CLI, Python API) still executes operations itself.
 
 | Interface | Version | Notes |
 | --- | --- | --- |
-| MCP server | v0.3 | optional extra `retman[mcp]` (stdio): Retman plans with human confirmation in the client and an audit trail (section 7.5.1, ADR-018) |
+| MCP server | v0.3 | optional extra `retman[mcp]` (stdio): Retman plans with human confirmation in the client and an audit trail (section 7.5.1, [ADR-018](DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03)) |
 | HTTP API | v0.4 | access to Retman for a web application and GUI integration (a model on a unit's server works without this from v0.1, section 3.3.4) |
 | Chat in the browser | v0.5+ | for end users |
 
 #### 7.5.1. MCP server (v0.3) [W-16]
 
-The design is recorded in ADR-018; in v0.1 and v0.2 there is no MCP code, dependency or
+The design is recorded in [ADR-018](DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03); in v0.1 and v0.2 there is no MCP code, dependency or
 configuration. Retman talks to tools through their Python APIs (section 3.2.1), and itself becomes
 an MCP server for external AI assistants. This gives them what the tools' own MCP servers lack: a
 plan shown with the source of every value, human confirmation, an audit trail and a numbered
@@ -2310,7 +2310,7 @@ the journal records `channel = "mcp"` and refusals.
 
 ## 8. Tests and Quality Assessment
 
-Target values of the quality metrics are set by the PRD. Here: how to measure them.
+Target values of the quality metrics are set by the [PRD](PRD.md). Here: how to measure them.
 
 ### 8.1. Test Command Set
 
@@ -2343,7 +2343,7 @@ Rules for building the set:
 | Operation accuracy | % of correctly recognised operations |
 | Parameter accuracy | % of correct parameter values |
 | Automatic coverage | % of commands handled without asking follow-up questions |
-| Error at confidence | % of wrong decisions among those above the threshold; initial target ≤ 1% (PRD W-02) |
+| Error at confidence | % of wrong decisions among those above the threshold; initial target ≤ 1% ([PRD](PRD.md) W-02) |
 | Relevant follow-ups | % of cases in which Retman asked about what was actually missing |
 
 With two-stage recognition (section 3.4), `retman eval run` also records in the record the category
@@ -2430,7 +2430,7 @@ code 3); `retman config show` and `retman doctor check` report such a file inste
 - **Project-dependent things are not in the settings.** Results and the journal go to the project folder
   (chapter 5, a deviation from DEV-18.2: the settings hold only the name of the results subfolder
   `output.results_dir`).
-- **Tool stores** [ADR-015, ADR-021, ADR-034]: Kartograf and Obserwator keep downloaded data in
+- **Tool stores** [[ADR-015](DECISIONS.md#adr-015-tool-stores-outside-results-folders), [ADR-021](decisions/0021-user-environment.md), [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)]: Kartograf and Obserwator keep downloaded data in
   stores outside the results folders, shared by all projects; Obserwator keeps two roots, the data
   root (`store_dir`: series, station catalogs, analyses) and the raw root (`raw_store_dir`:
   downloaded archives, station sources, PMAXTP cells), named and placed as the tool's own `root` and
@@ -2562,16 +2562,16 @@ Target systems: **Windows, Linux and macOS**. Retman's CI runs the tests on all 
 | generative model in LM Studio / Ollama | depends on size and quantisation | e.g. Bielik for decisions or descriptions |
 | provider model via API | no local requirements | requires an API key |
 
-**Recommended hardware for local work** (PRD N-06): an NVIDIA card with about 6–8 GB of memory or
+**Recommended hardware for local work** ([PRD](PRD.md) N-06): an NVIDIA card with about 6–8 GB of memory or
 Apple Silicon with about 16 GB of memory — with headroom for the text model from v0.2.
 
 **Response time measurements (v0.1):** time from command to plan for the configurations from
 section 3.3.4 on the author's hardware (macOS, Linux) and — if possible — on a laptop without
-a GPU. The results go into the documentation as guidance for model selection (PRD, N-07).
+a GPU. The results go into the documentation as guidance for model selection ([PRD](PRD.md), N-07).
 
 ### 9.3. Package [N-08]
 
-- Python ≥ 3.12 (ADR-002: Kartograf requires that much, and the tools run in Retman's
+- Python ≥ 3.12 ([ADR-002](DECISIONS.md#adr-002-python--312): Kartograf requires that much, and the tools run in Retman's
   environment), `pyproject.toml` compliant with PEP 639, MIT licence.
 - Code, identifiers, comments and docstrings in English; user-facing texts in translation files;
   README and documentation in English (section 1.3).
@@ -2582,13 +2582,13 @@ a GPU. The results go into the documentation as guidance for model selection (PR
   libraries** (e.g. PyTorch) and no provider SDKs. The hydrology tools **are not** core
   dependencies. The MCP protocol library (`mcp`) is not a core dependency either — it is neither
   a model provider SDK nor an ML library, but it would break the rule of a minimal core — and it
-  may be added only as an optional extra `retman[mcp]` for the interface from v0.3 (ADR-018).
+  may be added only as an optional extra `retman[mcp]` for the interface from v0.3 ([ADR-018](DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03)).
   In v0.1 Retman has no MCP code, dependencies or configuration.
 - **basal (basal-serve) is not a dependency of Retman** — neither core nor optional. The `basal`
   backend is a plain HTTP request, without the client from the `basal` package (section 3.3.2).
 - **Distribution via GitHub for now.** Retman is installed from the repository, e.g.
   `uv tool install git+https://github.com/Daldek/Retman` (details: section 9.4). Publication on PyPI as
-  `nogat-retman` is phase 6 of the Nogat adoption plan and needs the author's approval (PROGRESS).
+  `nogat-retman` is phase 6 of the Nogat adoption plan and needs the author's approval ([PROGRESS](PROGRESS.md)).
 - Tool descriptions are built into Retman (`src/retman/tools/`). **Retman never installs anything
   on its own.** The user installs the tools together with Retman, in the same environment
   (section 9.4), and from the easy release also on the explicit `retman add-tool` command (with
@@ -2600,7 +2600,7 @@ a GPU. The results go into the documentation as guidance for model selection (PR
   (Obserwator) it pins commits: Kartograf `c9afdd3f` and Hydrolog `9e2cb618`, members of the Nogat
   release set `candidate-4`, and Obserwator with the `store` extra at its `develop` commit
   `3816b3c6` (the synoptic, warning-archive and actinometric datasets), all on GitHub
-  (PROGRESS Next 3); after release it switches to tags (ADR-012, ADR-024). The Obserwator `store`
+  ([PROGRESS](PROGRESS.md) Next 3); after release it switches to tags ([ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-024](decisions/0024-imgwtools-data-output.md)). The Obserwator `store`
   extra installs `pyarrow` (time series are Parquet files).
 - Retman **has no extras that install tools** (`retman[hydrograf]` etc.). Dependencies pointing
   directly to Git repositories would force fixed versions instead of ranges and would block any
@@ -2623,7 +2623,7 @@ them, so a single installation mechanism is maintained.
 | --- | --- | --- | --- |
 | 1 | Python + Retman | GitHub (releases marked with tags) | `uv` |
 | 2 | tools | GitHub (one also PyPI) | `uv`, in **the same environment** as Retman |
-| 3 | OpenAI-compatible model server, e.g. LM Studio at the template's local URL (section 3.3.2); from 0.2 also a text model server | per its own instructions | separately (PRD N-10); with an institutional server — the deployer |
+| 3 | OpenAI-compatible model server, e.g. LM Studio at the template's local URL (section 3.3.2); from 0.2 also a text model server | per its own instructions | separately ([PRD](PRD.md) N-10); with an institutional server — the deployer |
 
 **Tools must be in Retman's environment**, because the handlers import them. A tool installed
 in another environment is invisible to Retman — `retman doctor check` reports it as not installed
@@ -2682,7 +2682,7 @@ retman doctor check
    It works only for tools that Retman knows (has their descriptions in `src/retman/tools/`).
 4. **Model** — with an institutional server the user installs nothing, only enters the address
    in the wizard. Locally they receive instructions (or a separate script) for basal-serve; Retman
-   does not include a model (PRD N-10).
+   does not include a model ([PRD](PRD.md) N-10).
 
 #### Checking in CI
 
@@ -2755,7 +2755,7 @@ retman doctor check
 
 ## 11. Components in Subsequent Versions
 
-The product scope of each version is described in the PRD. Here: which technical components are built
+The product scope of each version is described in the [PRD](PRD.md). Here: which technical components are built
 in which version.
 
 | Version | Components |
@@ -2773,7 +2773,7 @@ in which version.
 1. **Types in the tools' public API** — settled for Kartograf and Obserwator: choices are not
    typed as `Literal` (Kartograf: `str | None`), and the machine-readable source of truth is the
    command catalog (`allowed`, `enum`, `validate_command`), so `retman scaffold` reads catalogs,
-   not docstrings (ADR-013, ADR-019). Hydrolog has a command catalog too, and Retman calls it
+   not docstrings ([ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer), [ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)). Hydrolog has a command catalog too, and Retman calls it
    (section 3.2.12). To check for Hydrograf and BasicHydraulics: whether they have a command
    catalog, and if not — whether choices are typed as `Literal`/`Enum` and files as `Path`.
 2. **Extraction of free parameters** — for IMGW stations, code resolves names offline, from the
@@ -2791,7 +2791,7 @@ in which version.
    checks of transitions between chain steps.
 7. **Data kinds** — the full list of `kind` names, their file formats and required attributes
    (section 3.2.6). Formats should be chosen from the start so that future GUIs can load them.
-   Settled for Kartograf (ADR-004, ADR-016) and Obserwator (ADR-017); Hydrolog, Hydrograf
+   Settled for Kartograf ([ADR-004](DECISIONS.md#adr-004-kartograf-data-kinds-a-separate-kind-per-product), [ADR-016](DECISIONS.md#adr-016-geometry-file-as-an-area)) and Obserwator ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)); Hydrolog, Hydrograf
    and BasicHydraulics open.
 8. **GUI integration** (section 7.4) — connection variant (A or B) and GUI technology, once GUIs
    are built.
@@ -2799,7 +2799,7 @@ in which version.
    responses (list of allowed values). The quality of generative model decisions depends on this
    (section 3.3.3). Checked 2026-10-11 for Bielik 11B and 4.5B (MLX): `logprobs`
    and enumeration in `json_schema` work; Qwen not tested
-   (`docs/research/2026-10-11-lm-studio-openai-compatible.md`).
+   ([`docs/research/2026-10-11-lm-studio-openai-compatible.md`](research/2026-10-11-lm-studio-openai-compatible.md)).
 10. **basal in LM Studio** (low priority — basal-serve support is not implemented yet) — basal has GGUF files, but its decisions require a special readout
     (option letter probabilities, both orderings, calibration), which basal-serve provides today.
     To check: whether this readout can be reproduced in Retman via the API with `logprobs`, so
@@ -2816,7 +2816,7 @@ in which version.
     recipes. To evaluate when a second tool brings real chains (the author's decision of
     2026-11-09); together with it, possible uses of n8n as Retman's surroundings (monitoring,
     quality control, results registry, job channels). Description: the git history of
-    `docs/PROGRESS.md` (Backlog, "Do rozważenia", "To consider"); PROGRESS Decided.
+    [`docs/PROGRESS.md`](PROGRESS.md) (Backlog, "Do rozważenia", "To consider"); PROGRESS Decided.
 15. **MCP clients and confirmation** (section 7.5.1) — which clients implement elicitation from
     the 2026-07-28 protocol release. Smoke test before v0.3; the emergency fallback applies
     regardless of the result.
@@ -2836,7 +2836,7 @@ change ships with its documentation (CLAUDE.md, Process rules).
    <tool> --command "<command>" --write` writes a draft of the call builder and of the texts
    into the git-ignored folder `src/retman/tools/<tool>/_drafts/` (section 3.2.3). The draft is
    reviewed and moved by hand. The manifest stays static: options are never derived from the
-   installed tool when it loads (ADR-019).
+   installed tool when it loads ([ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)).
 2. **Manifest** `src/retman/tools/<tool>/manifest.py`: `id` (unique in Retman), `category`,
    `inputs` and `outputs` with data kinds, `params` with the types `choice`, `free` and `bool`,
    `required`, `default`, `multiple` and `range`. Option keys have no dots (`0_5m`) and carry
@@ -2860,9 +2860,9 @@ change ships with its documentation (CLAUDE.md, Process rules).
    what its absence means (a plan row, N-11).
 7. **Texts**, in every language file of the tool (`src/retman/tools/<tool>/<lang>.toml`):
    `label` and `description` of the operation; the questions (`question` for the user,
-   `model_question`, "what does the command name", for `choice` and `bool` parameters, ADR-008);
+   `model_question`, "what does the command name", for `choice` and `bool` parameters, [ADR-008](DECISIONS.md#adr-008-separate-question-for-the-model-model_question));
    the options with `label` (for the user) and `description` with synonyms and English names
-   (for the model; section 4.2, ADR-007); a parameter that a command may omit has an option
+   (for the model; section 4.2, [ADR-007](DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model)); a parameter that a command may omit has an option
    `unspecified` with only a `description` (section 3.4). Also `[errors.<code>]` for the error
    codes of the tool, `[warnings.*]`, `[problems.*]`, `[preview.*]` and, for a new category,
    `[categories.<id>]` with `label` and `description`.
@@ -2931,4 +2931,4 @@ change ships with its documentation (CLAUDE.md, Process rules).
    `retman commands guide --format agents --output AGENTS.md --force` and
    `retman commands guide --format llms --output llms.txt --force`.
 4. A command that writes files has `--check` and `--force` and reports its targets as
-   `retman-targets/1` (ADR-022); the contract tests then cover parity of the interfaces.
+   `retman-targets/1` ([ADR-022](decisions/0022-agent-interfaces.md)); the contract tests then cover parity of the interfaces.

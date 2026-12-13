@@ -1,8 +1,8 @@
 # ADR-022: Agent interfaces: one command catalog, one `retman` executable
 
 **Date:** 2026-10-24
-**Status:** accepted; amends ADR-019 (2026-10-24: `retman-scaffold` is `retman scaffold`) and
-ADR-011 (2026-10-24: `retman-eval` is `retman eval run`)
+**Status:** accepted; amends [ADR-019](../DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs) (2026-10-24: `retman-scaffold` is `retman scaffold`) and
+[ADR-011](../DECISIONS.md#adr-011-exporting-the-command-set-and-drafting-retman-eval-entries) (2026-10-24: `retman-eval` is `retman eval run`)
 
 ## Context
 
@@ -14,7 +14,7 @@ one executable `<tool> <group> <verb>` (AGI-3.1), the result envelope `<tool>-re
 (AGI §8). Retman had three executables (`retman`, `retman-eval`, `retman-scaffold`), a
 positional Polish sentence as its main command, bare JSON documents for `config show` and
 `doctor`, and `--plan-only` for a plan without effects. The registry lists Retman with the
-interfaces CLI and Python; there is no MCP server and no REST API (ADR-018 plans MCP for
+interfaces CLI and Python; there is no MCP server and no REST API ([ADR-018](../DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03) plans MCP for
 v0.3). Release 0.1.0 is not tagged, so the change needs no migration path (ECO-020).
 
 ## Options considered
@@ -76,7 +76,7 @@ v0.3). Release 0.1.0 is not tagged, so the change needs no migration path (ECO-0
 9. **Texts.** The catalog, the guides, the error documents and the schemas are English. The
    texts inside the documents of `doctor check`, `scaffold check` and `eval run` come from
    `pl.toml`, because no English translation exists yet; `machine_texts()` switches to
-   English as soon as `en.toml` does (PROGRESS Next 8, AGI-9.2).
+   English as soon as `en.toml` does ([PROGRESS](../PROGRESS.md) Next 8, AGI-9.2).
 
 ## Consequences
 
@@ -93,7 +93,7 @@ v0.3). Release 0.1.0 is not tagged, so the change needs no migration path (ECO-0
 
 ## Errata
 
-**Erratum 1 (2026-10-25, English texts, PROGRESS Next 8):** item 9 and the last consequence no
+**Erratum 1 (2026-10-25, English texts, [PROGRESS](../PROGRESS.md) Next 8):** item 9 and the last consequence no
 longer hold. `src/retman/i18n/en.toml` and an `en.toml` next to the `pl.toml` of the Kartograf
 and the IMGWTools adapter exist, `lang = en` shows English texts, and `machine_texts()` returns
 them (`text_language` is removed). The documents of `doctor check` and `scaffold check` carry

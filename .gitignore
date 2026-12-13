@@ -52,3 +52,4 @@ retman-output/
 
 # Local Claude Code settings and temporary agent worktrees
 .claude/
+.obsidian/

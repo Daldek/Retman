@@ -2,7 +2,7 @@
 
 ## Cel i metoda
 
-Sprawdzono otwartą kwestię z `docs/ARCHITECTURE.md` rozdz. 12 pkt 9 na serwerze LM Studio w sieci lokalnej. Wywołano `GET /v1/models` oraz `POST /v1/chat/completions` dla polecenia „Pobierz NMT dla arkusza N-34-130-D-d-2-4” i trzech opcji A/B/C. Sprawdzono cztery warianty: `response_format` z `json_schema` i enumeracją odpowiedzi, `logprobs: true` z `top_logprobs: 3`, oba naraz oraz odpowiedź bez obu parametrów. Czas oznacza czas odpowiedzi HTTP, nie pomiar jakości klasyfikacji. Surowe odpowiedzi JSON znajdują się w `tests/fixtures/openai_compatible/`; pliki nie zawierają adresu serwera.
+Sprawdzono otwartą kwestię z [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) rozdz. 12 pkt 9 na serwerze LM Studio w sieci lokalnej. Wywołano `GET /v1/models` oraz `POST /v1/chat/completions` dla polecenia „Pobierz NMT dla arkusza N-34-130-D-d-2-4” i trzech opcji A/B/C. Sprawdzono cztery warianty: `response_format` z `json_schema` i enumeracją odpowiedzi, `logprobs: true` z `top_logprobs: 3`, oba naraz oraz odpowiedź bez obu parametrów. Czas oznacza czas odpowiedzi HTTP, nie pomiar jakości klasyfikacji. Surowe odpowiedzi JSON znajdują się w `tests/fixtures/openai_compatible/`; pliki nie zawierają adresu serwera.
 
 `GET /v1/models` zakończyło się HTTP 200 w 0,14 s. Na liście były `qwen/qwen3.6-35b-a3b`, `bielik-11b-v3.0-instruct-mlx` i `bielik-4.5b-v3.0-instruct-mlx` (oraz model embeddingowy). Obecność na liście nie oznacza, że model da się załadować.
 

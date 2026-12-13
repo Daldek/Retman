@@ -1,13 +1,13 @@
 # ADR-025: Kartograf data output: one store root, the registry codes, the marker states judged by Retman
 
 **Date:** 2026-10-25
-**Status:** accepted; amends ADR-012 (2026-10-25, the Kartograf pin is a commit that is not
-pushed) and ADR-024 (2026-10-25, erratum 2: the Kartograf pin)
+**Status:** accepted; amends [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) (2026-10-25, the Kartograf pin is a commit that is not
+pushed) and [ADR-024](0024-imgwtools-data-output.md) (2026-10-25, erratum 2: the Kartograf pin)
 
 ## Context
 
 The Nogat data output convention (ECO-051, DEV §19) applies to Kartograf as it does to IMGWTools
-(ADR-024). Kartograf 0.8.0 is not tagged, so its branch `feature/data-output` changed the tool
+([ADR-024](0024-imgwtools-data-output.md)). Kartograf 0.8.0 is not tagged, so its branch `feature/data-output` changed the tool
 before its first release and without a migration: the store folder is `root` (it was
 `output_dir`, `--output-dir`, `DownloadManager(output_dir=...)`), plain files go to `output_dir`,
 a run is a `kartograf-result/1` envelope (`status`, `items[]`, `notices[]`, `files[]` with
@@ -27,7 +27,7 @@ Where a download goes:
 - A) offer both ways, as for IMGWTools: plain files into the results folder (`output_dir`) or the
   store (`root`). In plain mode Kartograf takes the newest *full* flight of a sheet and skips a
   sheet that has none (a mode-dependent selection, Z3.1), so the same command would give other
-  data than the store, and the plain files would be a second copy of data that ADR-015 keeps once,
+  data than the store, and the plain files would be a second copy of data that [ADR-015](../DECISIONS.md#adr-015-tool-stores-outside-results-folders) keeps once,
   shared by all projects;
 - B) the store only, with `root` (chosen).
 
@@ -39,7 +39,7 @@ Who judges the folder of the store before a run:
   sign of it would be a run that failed sheet by sheet;
 - B) Retman judges the folder itself, before anything is counted, by the rules of
   `kartograf.marker`, without importing the tool (chosen: it is the way `retman.stores` treats the
-  IMGWTools store too, ADR-024 item 5);
+  IMGWTools store too, [ADR-024](0024-imgwtools-data-output.md) item 5);
 - C) import `kartograf.marker` into Retman: a module that is not the public interface of the tool.
 
 How the marker is written when the layout has lost it:
@@ -55,7 +55,7 @@ How the marker is written when the layout has lost it:
 1. **Calls.** The folder `[retman.tools.kartograf] store_dir` is the `root` of every call and of
    `DownloadManager(provider, root=...)`. Retman offers no operation for the plain mode of
    Kartograf (option B above) and passes no `output_dir`. The orthophoto in a chosen colour keeps
-   its handler (the colour exists only on the provider class, ADR-013) and keeps its own summary,
+   its handler (the colour exists only on the provider class, [ADR-013](../DECISIONS.md#adr-013-tools-called-through-the-command-layer)) and keeps its own summary,
    `retman-orthophoto-download/1`: the provider route has no `kartograf-result/1` document. The
    command ids are `sheet parse`, `sheet find` and `store sidecar`; `retman scaffold` reads
    `list_commands` and `command_schema`.
@@ -90,8 +90,8 @@ How the marker is written when the layout has lost it:
    (`tests/integration/tools/kartograf/kartograf_offline.py`). The stores the tests only read
    are built by `kartograf.testing` (DEV-10.6). The recorded documents of the old API are gone.
 6. **The pin.** The `tools` group pins Kartograf `d6c0ca69`, the head of its branch
-   `feature/data-output`. The commit is not pushed, which departs from ADR-012 ("pin pushed
-   commits") in the same way as the IMGWTools pin (ADR-024 item 1); both are fetched into the uv
+   `feature/data-output`. The commit is not pushed, which departs from [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) ("pin pushed
+   commits") in the same way as the IMGWTools pin ([ADR-024](0024-imgwtools-data-output.md) item 1); both are fetched into the uv
    git cache of this machine, and the author pushes both tools first.
 7. **A bug waited for.** A refused store should be one command error, with its registry code
    and reason, raised before any work (DEV-17.5: to be fixed in Kartograf; nothing was
@@ -107,11 +107,11 @@ How the marker is written when the layout has lost it:
 
 - **Breaking** for the readers of `result.json`: the `error_code` is a code of the registry
   (`no_data` was `no_coverage`, `source_unavailable` was `download_failed`, `validation_error` was
-  `invalid_input`) and the precision is in the `failure` of the result. The CHANGELOG carries the
+  `invalid_input`) and the precision is in the `failure` of the result. The [CHANGELOG](../CHANGELOG.md) carries the
   migration; the plan and the settings do not change. A new or empty folder gets the marker on
   the first write.
-- ARCHITECTURE 3.2.3 and 3.2.4 (the catalog readers, messages), 3.2.10 (the operations, the
-  store folder), 7.2 and 9.3; USAGE 1.1, 9.1, 11 and the exit codes; README; PRD 7.1, 7.2 and 10.
+- [ARCHITECTURE 3.2.3](../ARCHITECTURE.md#323-role-of-catalogs-and-tool-documentation) and 3.2.4 (the catalog readers, messages), 3.2.10 (the operations, the
+  store folder), 7.2 and 9.3; [USAGE 1.1](../USAGE.md#11-installation), 9.1, 11 and the exit codes; README; [PRD 7.1](../PRD.md#71-in-scope-for-v01), 7.2 and 10.
 - The operation count is 31 in seven categories (five from Kartograf) and the command set of
   `retman eval` has 630 commands (16 rows for the store, `kartograf-init-store-001` to `-016`).
   The sentence "Utwórz magazyn" now fits two tools: the rows `imgw-init-store-014` and `-015`
@@ -124,13 +124,13 @@ How the marker is written when the layout has lost it:
   `init_kartograf_store` leaves the handler: its call is a catalog call like the others, run by
   the generic executor, with the preview, the `check` and the audit of the other operations, and
   `handlers.init_kartograf_store` goes. Until then the handler path stands.
-- The pins become tags once they exist (PROGRESS Next 3).
+- The pins become tags once they exist ([PROGRESS](../PROGRESS.md) Next 3).
 
 ## Errata
 
 **Erratum 1 (2026-10-25, Kartograf `e3c0ab3a`):** the pin of item 6 is now Kartograf
 `e3c0ab3a7f448df7430d475950e5be366a3a227c`, the head of `feature/data-output`, which is on
-GitHub (the departure from ADR-012 ends for Kartograf). It has what items 4 and 7 waited for.
+GitHub (the departure from [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) ends for Kartograf). It has what items 4 and 7 waited for.
 (a) A refused store is one error of the command with its registry code and reason, before any
 request: the test `test_a_run_into_a_store_kartograf_refuses_is_an_error_with_its_registry_code`
 lost its `xfail` and says as well that the index of the sheets is not asked and nothing is
@@ -186,7 +186,7 @@ of the tool.
 **Erratum 6 (2026-11-03, Kartograf `9deaa314`, Nogat ECO-057):** the pin is now Kartograf
 `9deaa314c88f89ea2d9308481e0c0b04751fc792`, the head of its `develop`, which is on GitHub. Its
 `kartograf.marker.STORE_MARKERS` name `obserwator-store.json` instead of `imgw-store.json`
-(IMGWTools is called Obserwator, ADR-024 erratum 7), so Retman's `STORE_MARKERS` follows and
+(IMGWTools is called Obserwator, [ADR-024](0024-imgwtools-data-output.md) erratum 7), so Retman's `STORE_MARKERS` follows and
 `tests/unit/test_stores.py` holds both against the tool. The head also carries `eab8612d` (sheets
 selected by the features of `--geometry`, not their envelopes), the paths of a plan and of an
 `io_error` document written as POSIX paths, and the Windows fixes of `write_atomic` and of the
@@ -197,12 +197,12 @@ unchanged.
 `d0990c89da88e73b9081fe33a151ba9d27b4f820`, its member of the release set `candidate-2` (Nogat
 `587c909`; `candidate-1` kept `9deaa314`), which is on GitHub. The head refuses a sheet whose
 grid has another cell size than its index record declares (`data_error`, reason
-`resolution_mismatch`); Retman's operations are unchanged (CHANGELOG, Changed).
+`resolution_mismatch`); Retman's operations are unchanged ([CHANGELOG](../CHANGELOG.md), Changed).
 
 **Erratum 8 (2026-11-14, Nogat release set `candidate-4`):** the pin is now Kartograf
 `c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1`, its member of the release set `candidate-4`, which
 is on GitHub. The head moves `opentelemetry-api` to 1.45.2, retries on Windows a directory that a
 cleanup is still removing and removes dead code; Retman's Kartograf operations are unchanged. Its
 `STORE_MARKERS` do not name `obserwator-data.json`, the marker of the data root of Obserwator
-(ADR-034), so Retman's `STORE_MARKERS`, which follow Kartograf's rule of a nested store, do not
+([ADR-034](0034-obserwator-raw-and-data-roots.md)), so Retman's `STORE_MARKERS`, which follow Kartograf's rule of a nested store, do not
 name it either.

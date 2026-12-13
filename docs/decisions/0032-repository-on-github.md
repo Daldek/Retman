@@ -4,7 +4,7 @@
 **Status:** accepted
 
 **Recorded:** retroactively on 2026-11-10 (the author's decision of 2026-11-09), from the entry
-"Start projektu" of the first session in `docs/PROGRESS.md` (commit `8c7657c`; the session log
+"Start projektu" of the first session in [`docs/PROGRESS.md`](../PROGRESS.md) (commit `8c7657c`; the session log
 was removed in `e1ac15e`). The entry names only the choice; the options below are the
 alternatives it rules out.
 
@@ -22,4 +22,4 @@ A: the repository is `github.com/Daldek/Retman`; addresses in the documents use 
 
 ## Consequences
 
-ARCHITECTURE addresses replaced; the author created the repository and pushed `develop` (`8c7657c`).
+[ARCHITECTURE](../ARCHITECTURE.md) addresses replaced; the author created the repository and pushed `develop` (`8c7657c`).

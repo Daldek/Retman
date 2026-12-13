@@ -29,7 +29,7 @@
    adaptera Kartografa; wg p. 8 pkt 3 `check` można w v0.1 ograniczyć do operacji arkuszowych i BDOT10k).
 3. **Handler** ma sygnaturę `handler(params, inputs, output_dir, ctx)`; operacja deklaruje `calls`
    i/lub `handler` (co najmniej jedno). `ToolContext`/`PlanClient`/`RunClient`/`ToolDriftError`
-   dokładnie wg raportu `2026-10-19-integracja-narzedzi.md` (p. 1.3–1.4); numer ADR i numery W/N
+   dokładnie wg raportu [`2026-10-19-integracja-narzedzi.md`](2026-10-19-integracja-narzedzi.md) (p. 1.3–1.4); numer ADR i numery W/N
    przydziela Main (ten raport proponuje N-12 i W-17).
 4. Podgląd offline obowiązuje dla **każdej** operacji i każdego typu obszaru (Kartograf i IMGWTools).
 
@@ -384,14 +384,14 @@ zatwierdzony plan i dziennik zapisują, że użytkownik zdecydował *po* jego zo
 Zdarzenie `journal.jsonl` `check` (tylko dopisywane, zapisywane w `finally`):
 `{"event":"check","status":"approved"|"rejected","result":"available|partial|unavailable|unknown"|null,"error":…,"tool":…,"version":…,
 "lines":[…], **_plan_data(plan)}` — `_plan_data` (wartości ze źródłami, wejścia, decyzje) *jest tym,
-co zostało wysłane*. `rejected` = zgoda odmówiona, brak sieci. Nie zapisywane do kolekcji ADR-010
+co zostało wysłane*. `rejected` = zgoda odmówiona, brak sieci. Nie zapisywane do kolekcji [ADR-010](../DECISIONS.md#adr-010-command-set-from-all-projects)
 (to nie wynik planowania). `retman log` renderuje `journal.check` + `journal.check_<status>`
 (`cli.py:218`: rozszerzyć gałąź tłumaczenia `event == "plan"` na `"check"`).
 `result.json["checks"]` = `[CheckReport.to_dict()]` *końcowego* stanu planu (dodane obok
 `record["decisions"]`, `pipeline.py:984`; klucz obecny tylko gdy niepusty). Prywatność:
 sprawdzenie wysyła tylko wartości planu (obszar, produkt, lata) do tych samych usług danych, które
 odpytałoby wykonanie; nigdy tekstu polecenia, odpowiedzi, danych modelu ani zawartości plików.
-Napisać to w ARCHITECTURE 10.
+Napisać to w [ARCHITECTURE 10](../ARCHITECTURE.md#10-security-and-privacy-n-04-w-05).
 
 ### 4.8 Konfiguracja / N-11
 
@@ -462,7 +462,7 @@ dotykania warstwy 1.
 
 ## 6. Zmiany w dokumentacji (dokumenty po polsku; numeracja to propozycja — raport MCP rezerwuje już W-16)
 
-- **ARCHITECTURE**: 1.1 nowy wiersz zasady „Bez sieci przed potwierdzeniem”; 2 (krok ④: offline
+- **[ARCHITECTURE](../ARCHITECTURE.md)**: 1.1 nowy wiersz zasady „Bez sieci przed potwierdzeniem”; 2 (krok ④: offline
   `preview`; krok ⑤: opcjonalne `s`; uwaga w diagramie); 3.1 moduły (`core/check.py`); 3.2.4 reguły
   handlerów (`preview` offline, `check` sieć, bez `input()`/`print()`); 3.2.5 pkt 2/3 (narzędzie
   może być importowane w planowaniu tylko dla operacji z `preview`); 4.1–4.3 (klucze, tabela pól,
@@ -474,16 +474,16 @@ dotykania warstwy 1.
   `retman_check` z własnym elicitation, zamknięcie awaryjne, zgoda nigdy przyjmowana od agenta); 8.3
   (testy); 10 (punkt o prywatności); 11 (wiersz 0.1); 12 (otwarte: wyszukiwanie nazwy stacji,
   zastępnik wycinka).
-- **PRD**: nowe **N-12** (brak sieci przed potwierdzeniem; jedyny wyjątek W-17) i **W-17**
+- **[PRD](../PRD.md)**: nowe **N-12** (brak sieci przed potwierdzeniem; jedyny wyjątek W-17) i **W-17**
   (sprawdzenie dostępności na życzenie użytkownika, osobne potwierdzenie, tylko informacyjne; v0.1
   — wdrażane wg decyzji końcowej 1); 7.1 linia zakresu.
-- **DECISIONS**: nowy ADR „Sieć dopiero po potwierdzeniu: `preview` offline i sprawdzenie
+- **[DECISIONS](../DECISIONS.md)**: nowy ADR „Sieć dopiero po potwierdzeniu: `preview` offline i sprawdzenie
   dostępności” — zapisuje delegację (decyzje autora 4 + 8), opcje z p. 1, konsekwencje; wiersz indeksu.
-- **ARCHITECTURE 13.1**: kroki „preview (validate_command, test offline pod nagrywającą
+- **[ARCHITECTURE 13.1](../ARCHITECTURE.md#131-a-new-operation-of-a-tool)**: kroki „preview (validate_command, test offline pod nagrywającą
   blokadą)” i „check? (czy jest sensowne sprawdzenie wstępne w sieci; tekst uwagi)”.
 - **CLAUDE.md** punkt twardego ograniczenia: „Bez sieci przed potwierdzeniem (N-12): narzędzia
   wołamy z siecią dopiero po `plan.confirm()`; wyjątek: `retman.check()` po `plan.confirm_check()`.”
-- `docs/USAGE.md` (klawisz `s`), `CHANGELOG.md`, `PROGRESS.md`.
+- [`docs/USAGE.md`](../USAGE.md) (klawisz `s`), `CHANGELOG.md`, `PROGRESS.md`.
 
 ## 7. Testy (offline; `FakeDecisionBackend`; fałszywe narzędzie w `tests/fixtures/dummy_tool`)
 
@@ -505,7 +505,7 @@ dotykania warstwy 1.
    przeszło); mapowanie `check` na **nagranych** dokumentach `kartograf-availability/1` /
    `imgw-plan/1` przez fałszywego klienta; jeden test `live` na narzędzie. CI uruchamia je na
    najstarszej/najnowszej obsługiwanej wersji narzędzi i nocnie na głównej gałęzi narzędzi
-   (ARCHITECTURE 3.2.7) — to utrzymuje prawdziwość twierdzeń „offline” przez aktualizacje narzędzi.
+   ([ARCHITECTURE 3.2.7](../ARCHITECTURE.md#327-versions-and-conformance)) — to utrzymuje prawdziwość twierdzeń „offline” przez aktualizacje narzędzi.
 
 ## 8. Ryzyka i otwarte zależności
 
