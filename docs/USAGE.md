@@ -40,7 +40,8 @@ in **one** environment, a running model server, settings and the tools' data sto
 
 ### 1.1. Installation
 
-Retman has no release tag yet and is not part of Nogat release set `v0.9.0`.
+Retman needs Python 3.12 or newer. It has no release tag yet, is not on PyPI and is not
+part of Nogat release set `v0.9.0`.
 Install its `develop` branch and the tools from the pinned commits in
 `pyproject.toml`'s `tools` group. Those commits report Kartograf `0.8.0.dev0`,
 Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are older development
@@ -1104,6 +1105,8 @@ list in section 8. Options and metrics: `docs/specs/2026-10-11-retman-eval.md`.
 
 ## 13. Good practices and limitations
 
+- **Use Retman when a person should review the plan.** If you already know the exact tool
+  command, run that tool directly.
 - **Put everything you know into the command** — resolution, coordinate system, format, type of year.
   Retman does not assume default values on the user's behalf; whatever is missing, it asks for.
 - **Read the plan before `t`.** Values from answers and from the command appear there in the form in
