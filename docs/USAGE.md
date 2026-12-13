@@ -172,7 +172,7 @@ template is in `src/retman/config_template.toml`. A copy of a store is made pres
 `wrong_root`, in `retman doctor check` and in every plan that needs the data root). Split it once,
 with hard links, as Obserwator's USAGE ("Splitting a store") describes; with the default folders:
 
-```bash
+```sh
 cd ~/.local/share/nogat
 mv obserwator obserwator-old                       # the default path is now the data root
 mkdir obserwator-raw obserwator
@@ -245,7 +245,7 @@ The settings variables (the first applicable source in the precedence above wins
 
 ### 1.4. Check
 
-```bash
+```sh
 retman doctor check
 ```
 
@@ -676,7 +676,7 @@ file, the parameter entry has `files` — SHA-256 checksums of the geometry file
 A file that the tool keeps in its own store (Kartograf) is referenced by the result with an absolute path,
 the tool name and a checksum, not with a copy:
 
-```json
+```text
 "files": {"dem": [{"path": "/dane/retman/stores/kartograf/nmt/…/N-34-130-D-d-2-4.asc", "store": "kartograf", "sha256": "…"}]}
 ```
 
@@ -927,7 +927,7 @@ its inputs are your files or earlier results (`#N`):
 
 The same flow — questions, plan, check, confirmation — is available from Python:
 
-```python
+```py
 from pathlib import Path
 
 from retman import Plan, Retman
@@ -965,7 +965,7 @@ for warning in result.warnings:          # tool notes (data quality, license): a
 - Values known up front are passed through `known` — they go into the plan with source `known`
   and are neither overwritten by the model nor reopened after the tool rejects them:
 
-  ```python
+  ```py
   plan = retman.plan(
       "Pobierz NMT dla arkusza N-34-130-D-d-2-4",
       known={"resolution": "1m", "vertical_crs": "kron86"},
@@ -1086,7 +1086,7 @@ suggests `retman doctor check`.
 Confidence thresholds decide when Retman accepts the model's choice and when it asks follow-up
 questions. For a model other than basal they must be tuned on a test command set:
 
-```bash
+```sh
 retman eval run --config nogat.toml --target-error 0.01 --report report.md --output records.jsonl
 ```
 

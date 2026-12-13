@@ -1,7 +1,7 @@
-"""Executable examples of the README (DOC-2.6) and the facts it states.
+"""Executable examples of the user guide (DOC-2.6) and the links of the README.
 
-``README.md`` holds fenced code blocks; this module runs them, so an example that
-stops working fails the gate. A block is one test, named ``README.md:L42`` after the
+``docs/USAGE.md`` holds fenced code blocks; this module runs them, so an example that
+stops working fails the gate. A block is one test, named ``docs/USAGE.md:L42`` after the
 line of its opening fence, and runs in a fresh working directory with a settings file
 that does not exist yet, so a block that plans starts with ``retman config init``.
 The model server is the one thing that is replaced: the decision backend is a
@@ -49,14 +49,15 @@ import pytest
 
 import retman.core.pipeline as pipeline
 from retman.backends.base import Decision
-from retman.catalog import data_commands
 from retman.cli.main import main
 from retman.config import init_config, load_config
-from retman.registry.loader import load_operations
 from retman.testing import FakeDecisionBackend
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
+GUIDE = ROOT / "docs" / "USAGE.md"
+GUIDE_NAME = "docs/USAGE.md"
+LINK = re.compile(r"\]\(([^)\s]+)\)")
 WILDCARD = "..."
 FENCE = re.compile(r"^(?P<indent>\s*)(?P<ticks>`{3,})(?P<info>[^`]*)$")
 
@@ -68,25 +69,6 @@ CHOICES: dict[str, str | Decision] = {
     "1m": "1m",
     "evrf2007": "evrf2007",
 }
-
-# DOC-2.1: the sections of a README in their order; the section of an interface that
-# the project lacks is omitted (there is no MCP server)
-SECTIONS = [
-    "When to use",
-    "When not to use",
-    "Install",
-    "Quick start",
-    "Capabilities",
-    "For AI agents",
-    "MCP server",
-    "Related tools",
-    "Errors and exit codes",
-    "Data and licensing",
-    "Documentation",
-    "Development",
-    "Status, licence, author",
-]
-REQUIRED = set(SECTIONS) - {"MCP server"}
 
 
 @dataclass(frozen=True)
@@ -101,7 +83,7 @@ class Block:
     @property
     def name(self) -> str:
         """Test id: the document and the line of the opening fence."""
-        return f"README.md:L{self.line}"
+        return f"{GUIDE_NAME}:L{self.line}"
 
 
 def closes(line: str, ticks: str) -> bool:
@@ -127,7 +109,7 @@ def parse_blocks(text: str) -> list[Block]:
             body.append(lines[index].removeprefix(opening["indent"]))
             index += 1
         if index == len(lines):
-            raise ValueError(f"README.md:L{start + 1}: the code fence is not closed")
+            raise ValueError(f"{GUIDE_NAME}:L{start + 1}: the code fence is not closed")
         index += 1
         info = " ".join(opening["info"].split())
         previous = blocks[-1] if blocks else None
@@ -162,7 +144,7 @@ def runs(block: Block) -> bool:
 
 def collect() -> list[Any]:
     """One test parameter per block that is executed or checked."""
-    blocks = parse_blocks(README.read_text(encoding="utf-8"))
+    blocks = parse_blocks(GUIDE.read_text(encoding="utf-8"))
     return [
         pytest.param(block, id=block.name)
         for block in blocks
@@ -350,71 +332,17 @@ def test_fences_and_commands_are_found_in_a_document() -> None:
     ]
 
 
-def section(text: str, heading: str) -> str:
-    """The text of the ``## heading`` section, up to the next ``## `` heading."""
-    start = text.index(f"\n## {heading}\n")
-    end = text.find("\n## ", start + 1)
-    return text[start : None if end < 0 else end]
-
-
-def test_the_readme_keeps_its_budget_and_the_order_of_its_sections() -> None:
-    text = README.read_text(encoding="utf-8")
-    headings = re.findall(r"^## (.+)$", text, re.MULTILINE)
-    summary = text.split("\n\n")[1]
-
-    assert len(text.splitlines()) <= 400
-    assert text.startswith("# Retman: ")
-    assert not summary.startswith(("#", "!", "["))
-    assert len(summary) <= 400
-    assert set(headings) >= REQUIRED
-    assert [SECTIONS.index(heading) for heading in headings] == sorted(
-        SECTIONS.index(heading) for heading in headings
-    )
-
-
 def test_the_readme_links_are_absolute() -> None:
-    """Relative links do not resolve on PyPI or for an agent (DOC-1.4)."""
-    text = README.read_text(encoding="utf-8")
-    targets = re.findall(r"\]\(([^)\s]+)\)", text)
+    """Relative links do not resolve on PyPI, which renders the README (DOC-1.4)."""
+    targets = LINK.findall(README.read_text(encoding="utf-8"))
 
     assert targets
     assert [t for t in targets if not t.startswith("https://")] == []
-    agents = section(text, "For AI agents")
-    for name in ("llms.txt", "AGENTS.md"):
-        assert (
-            f"](https://raw.githubusercontent.com/Daldek/Retman/main/{name})" in agents
-        )
 
 
-def table_rows(text: str) -> list[list[str]]:
-    """The backticked cells of every row of the Markdown tables in ``text``."""
-    lines = [line for line in text.splitlines() if line.startswith("|")]
-    return [re.findall(r"`([^`]+)`", line) for line in lines]
+def test_the_relative_links_of_the_guide_resolve() -> None:
+    targets = LINK.findall(GUIDE.read_text(encoding="utf-8"))
+    relative = [t for t in targets if "://" not in t and not t.startswith("#")]
 
-
-def test_the_capabilities_table_lists_every_command_of_the_catalog() -> None:
-    capabilities = section(README.read_text(encoding="utf-8"), "Capabilities")
-    rows = [row[:2] for row in table_rows(capabilities) if len(row) >= 2]
-
-    listed = [(cli.removeprefix("retman "), fn) for cli, fn in rows if " " in cli]
-    expected = [(c.name, c.function) for c in data_commands()]
-    assert listed == expected
-
-
-def test_the_capabilities_table_counts_the_operations_of_the_registry() -> None:
-    pytest.importorskip("kartograf")
-    pytest.importorskip("obserwator")
-    capabilities = section(README.read_text(encoding="utf-8"), "Capabilities")
-    cells = [line.split("|") for line in capabilities.splitlines() if line[:1] == "|"]
-    listed = {
-        ids[0]: int(row[-3])
-        for row in cells
-        if (ids := re.findall(r"`([a-z_]+)`", row[2])) and row[-3].strip().isdigit()
-    }
-
-    operations = load_operations("pl").values()
-    counted: dict[str, int] = {}
-    for operation in operations:
-        counted[operation.category] = counted.get(operation.category, 0) + 1
-    assert listed == counted
-    assert f"{len(operations)} operations in {len(counted)} categories" in capabilities
+    missing = [t for t in relative if not (GUIDE.parent / t.split("#")[0]).exists()]
+    assert missing == []

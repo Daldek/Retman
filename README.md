@@ -21,7 +21,7 @@ Retman turns Polish requests into checked plans for Kartograf's spatial data, Ob
    retman doctor check
    ```
 
-The pinned commits report Kartograf `0.8.0.dev0`, Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are **not** the current releases of those projects. See [installation and diagnostics](docs/USAGE.md#1-preparation) for model and store setup. Retman is not on PyPI yet.
+The pinned commits report Kartograf `0.8.0.dev0`, Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are **not** the current releases of those projects. See [installation and diagnostics](https://github.com/Daldek/Retman/blob/develop/docs/USAGE.md#1-preparation) for model and store setup. Retman is not on PyPI yet.
 
 ## First use
 
@@ -37,5 +37,5 @@ The pinned commits report Kartograf `0.8.0.dev0`, Obserwator `3.0.0.dev0` and Hy
 
 ## More
 
-- [User guide](docs/USAGE.md): Python use, supported operations, settings, stores, results, errors and examples.
-- [Changelog](docs/CHANGELOG.md) · [MIT licence](LICENSE)
+- [User guide](https://github.com/Daldek/Retman/blob/develop/docs/USAGE.md): Python use, supported operations, settings, stores, results, errors and examples.
+- [Changelog](https://github.com/Daldek/Retman/blob/develop/docs/CHANGELOG.md) · [MIT licence](https://github.com/Daldek/Retman/blob/develop/LICENSE)
