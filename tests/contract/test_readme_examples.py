@@ -58,6 +58,8 @@ README = ROOT / "README.md"
 GUIDE = ROOT / "docs" / "USAGE.md"
 GUIDE_NAME = "docs/USAGE.md"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+REPOSITORY = "https://github.com/Daldek/Retman/"
+FILES = f"{REPOSITORY}blob/main/"  # DOC-1.4: the README shows the released files
 WILDCARD = "..."
 FENCE = re.compile(r"^(?P<indent>\s*)(?P<ticks>`{3,})(?P<info>[^`]*)$")
 
@@ -332,12 +334,20 @@ def test_fences_and_commands_are_found_in_a_document() -> None:
     ]
 
 
-def test_the_readme_links_are_absolute() -> None:
-    """Relative links do not resolve on PyPI, which renders the README (DOC-1.4)."""
-    targets = LINK.findall(README.read_text(encoding="utf-8"))
+def test_the_readme_links_are_absolute_and_reach_the_files_on_main() -> None:
+    """The README's links are absolute, and a file of the repository is linked on main.
 
-    assert targets
+    Relative links do not resolve on PyPI, which renders the README; the file a link
+    names on ``main`` exists in the working tree (DOC-1.4).
+    """
+    targets = LINK.findall(README.read_text(encoding="utf-8"))
+    own = [t for t in targets if re.match(rf"{re.escape(REPOSITORY)}(blob|tree)/", t)]
+
+    assert own
     assert [t for t in targets if not t.startswith("https://")] == []
+    assert [t for t in own if not t.startswith(FILES)] == []
+    files = [t.removeprefix(FILES).partition("#")[0] for t in own]
+    assert [f for f in files if not (ROOT / f).exists()] == []
 
 
 def test_the_relative_links_of_the_guide_resolve() -> None:

@@ -33,8 +33,8 @@ retman --version
 
 ## More
 
-- [User guide](https://github.com/Daldek/Retman/blob/develop/docs/USAGE.md)
-- [Changelog](https://github.com/Daldek/Retman/blob/develop/docs/CHANGELOG.md)
-- [Licence](https://github.com/Daldek/Retman/blob/develop/LICENSE)
+- [User guide](https://github.com/Daldek/Retman/blob/main/docs/USAGE.md)
+- [Changelog](https://github.com/Daldek/Retman/blob/main/docs/CHANGELOG.md)
+- [Licence](https://github.com/Daldek/Retman/blob/main/LICENSE)
 
 MIT licence · Author: Piotr de Bever
