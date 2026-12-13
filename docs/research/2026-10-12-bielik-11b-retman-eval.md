@@ -1,9 +1,9 @@
 # Bielik 11B w `retman-eval` — pierwszy przebieg (2026-10-12)
 
 **Status:** przebieg roboczy na **szkicu** zbioru poleceń (przed przeglądem autora, spec.
-`docs/specs/2026-10-11-retman-eval.md` rozdz. 10 pkt 2).
-**Pełne raporty z narzędzia:** `2026-10-12-bielik-11b-retman-eval-raport.md` (przed
-zmianami), `…-model-question-raport.md` (po ADR-008) i `…-crs-raport.md` (po ADR-009) —
+[`docs/specs/2026-10-11-retman-eval.md`](../specs/2026-10-11-retman-eval.md) rozdz. 10 pkt 2).
+**Pełne raporty z narzędzia:** [`2026-10-12-bielik-11b-retman-eval-raport.md`](2026-10-12-bielik-11b-retman-eval-raport.md) (przed
+zmianami), `…-model-question-raport.md` (po [ADR-008](../DECISIONS.md#adr-008-separate-question-for-the-model-model_question)) i `…-crs-raport.md` (po [ADR-009](../DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code)) —
 miary, krzywe progów, błędne przypadki, czasy.
 
 ## Konfiguracja
@@ -125,7 +125,7 @@ bez zmian): 21/34, pewne ≥ 0,9: 4 — efekt kolejności jest mały wobec brzmi
 
 Wnioski: pytania w formie „czy X, czy Y?” są dobre dla użytkownika, ale model odczytuje je
 jako niewiadomą i wybiera „nie podano”. Model potrzebuje osobnego pytania o to, co jest
-w poleceniu (analogicznie do `label`/`description`, ADR-007). `target_crs` nie poprawia
+w poleceniu (analogicznie do `label`/`description`, [ADR-007](../DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model)). `target_crs` nie poprawia
 się — błąd wynika z roli kodu w zdaniu (prostokąt wejściowy vs wynik), nie z pytania.
 
 ## Po zmianie: osobne pytanie dla modelu (ADR-008)
@@ -154,7 +154,7 @@ prostokąta wejściowego) — pozostaje do rozwiązania w kodzie (pkt 3 niżej).
 Pełny przebieg na zbiorze rozszerzonym o 4 polecenia z literówkami w układzie
 (`kartograf-cutout-020`–`023`, razem 83), ten sam serwer i progi:
 
-| Miara | Po ADR-008 | Po ADR-009 |
+| Miara | Po [ADR-008](../DECISIONS.md#adr-008-separate-question-for-the-model-model_question) | Po [ADR-009](../DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code) |
 | --- | --- | --- |
 | Błąd bez pytania (W-02) | 1/174 | **0/189** |
 | Ciche zgadywanie | 1 | **0** |
@@ -176,9 +176,9 @@ i dalej `-018`.
 ## Wnioski i następne kroki
 
 1. Progi do decyzji autora: operacja ok. 0,70 (66–70 decyzji ponad progiem, bez błędów);
-   parametry po ADR-009 — 0,67 (1 błąd na 104), do potwierdzenia przebiegiem `--repeat 3`.
+   parametry po [ADR-009](../DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code) — 0,67 (1 błąd na 104), do potwierdzenia przebiegiem `--repeat 3`.
 2. Strojenie: opis operacji arkuszy potomnych (6 z 10 błędów operacji); `product`
-   i `format` naprawione przez ADR-008. Każda zmiana sprawdzana przebiegiem (ok. 14 min).
-3. `target_crs`: rozwiązane w kodzie (ADR-009) — 0 cichych zgadnięć.
+   i `format` naprawione przez [ADR-008](../DECISIONS.md#adr-008-separate-question-for-the-model-model_question). Każda zmiana sprawdzana przebiegiem (ok. 14 min).
+3. `target_crs`: rozwiązane w kodzie ([ADR-009](../DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code)) — 0 cichych zgadnięć.
 4. Przegląd zbioru przez autora, potem przebieg z `--repeat 3` (stabilność) i większym
    zbiorem, by potwierdzić błąd ≤ 1% (≥ 100 decyzji ponad progiem).

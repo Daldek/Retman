@@ -9,7 +9,7 @@ The Nogat standard 2.1 gives every tool the same repository layout (DEV-5), one 
 (DEV-7.6), CI on three systems (DEV-7.7), one test tree with markers (DEV-5.2, DEV-10.1), the
 static-checking rules (DEV-7.2, DEV-7.3) and the logging rules (DEV-12). Retman had a flat
 layout (`retman/` in the repository root), one test folder, a gate that was a list of commands
-in a document (ruff, mypy, pytest), no CI, and a technical log that ARCHITECTURE 5.4 described
+in a document (ruff, mypy, pytest), no CI, and a technical log that [ARCHITECTURE 5.4](../ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15) described
 but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration path (ECO-020).
 
 ## Options considered
@@ -21,7 +21,7 @@ but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration pat
   asked, or in every environment, so that the conformance tests never skip in the gate.
 - mypy: bring the 36 test modules whose helpers and fixtures are not annotated to `strict`
   now, or list them in a per-module override and shrink the list (DEV-7.3).
-- Log: write the file in the user's log directory that ARCHITECTURE 5.4 describes, or log to
+- Log: write the file in the user's log directory that [ARCHITECTURE 5.4](../ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15) describes, or log to
   stderr only (DEV-12.2).
 
 ## Decision
@@ -34,7 +34,7 @@ but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration pat
    `tests`, one pytest call over `tests/` with coverage (`-m "not live"`, floor 80%) and the
    commit step (DEV-7.6, DEV-4.5). The development tools are the `dev` dependency group, and
    `[tool.uv] default-groups = ["dev", "tools"]` makes `uv sync --locked --all-extras` install
-   the `tools` group too: Kartograf and IMGWTools pinned by commit (ADR-012), so the
+   the `tools` group too: Kartograf and IMGWTools pinned by commit ([ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300)), so the
    conformance tests run against the real tools (DEV-6.3, DEV-6.5). The old
    `retman-scaffold --check --require-tools` is replaced by a contract test that fails when the
    gate environment lacks a tool that Retman adapts, because the conformance checks skip a
@@ -63,7 +63,7 @@ but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration pat
    a handler and never logs a command, an answer or a secret (DEV-12.1, DEV-12.3). The CLI puts
    one handler on stderr. The level is `--verbose` (debug) or `--quiet` (error), then
    `RETMAN_LOG_LEVEL`, `NOGAT_LOG_LEVEL`, the setting `log_level` and the default `warning`
-   (DEV-12.2, DEV-18.1; the setting was `[log] diagnostic_level` before ADR-021). The log file
+   (DEV-12.2, DEV-18.1; the setting was `[log] diagnostic_level` before [ADR-021](0021-user-environment.md)). The log file
    in the user's log directory is dropped with its unused path helper.
 
 ## Consequences
@@ -72,16 +72,16 @@ but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration pat
   names it with the other commands.
 - The conformance tests need the pinned tools in the environment, so the gate needs network
   access once to fetch the two commits; the pins become tags when Kartograf 0.8.0 and
-  IMGWTools 3.0.0 are tagged (REL-5.3, PROGRESS Next 3).
-- Moving a test module off the mypy list is the way to retire the deviation; PROGRESS keeps no
+  IMGWTools 3.0.0 are tagged (REL-5.3, [PROGRESS](../PROGRESS.md) Next 3).
+- Moving a test module off the mypy list is the way to retire the deviation; [PROGRESS](../PROGRESS.md) keeps no
   separate item for it.
 - The first CI run, on a pushed branch, may find platform differences (hard links on Windows
-  and macOS stores); PROGRESS Next 5 lists it.
-- ARCHITECTURE 3.1 (modules) and 5.4 (journal and log) follow the layout and the stderr log.
+  and macOS stores); [PROGRESS](../PROGRESS.md) Next 5 lists it.
+- [ARCHITECTURE 3.1](../ARCHITECTURE.md#31-modules) (modules) and 5.4 (journal and log) follow the layout and the stderr log.
 
 ## Errata
 
-**Erratum 1 (2026-10-25, IMGWTools data output, ADR-024):** the second consequence needs a
+**Erratum 1 (2026-10-25, IMGWTools data output, [ADR-024](0024-imgwtools-data-output.md)):** the second consequence needs a
 caveat: the IMGWTools commit of the `tools` group (`08f1a7b`) is not pushed, so the gate fetches
 it only on a machine whose uv git cache holds it, until the author pushes IMGWTools.
 
@@ -90,8 +90,8 @@ holds: the `tools` group pins Kartograf, Obserwator (formerly IMGWTools) and Hyd
 members of the release set `candidate-2`, all on GitHub. The workflows of item 3 run since
 `develop` was pushed (2026-11-03); every run failed on macOS and Windows until pull request #1
 (2026-11-11), and `live.yml` has not run: it is on `develop` only, and schedules run from `main`
-(PROGRESS).
+([PROGRESS](../PROGRESS.md)).
 
 **Erratum 3 (2026-11-14, Nogat release set `candidate-4`):** the `tools` group pins the members
 of the release set `candidate-4`, all on GitHub: Kartograf `c9afdd3f`, Obserwator `0394af7c` and
-Hydrolog `9e2cb618` (ADR-024 erratum 9, ADR-025 erratum 8, ADR-034).
+Hydrolog `9e2cb618` ([ADR-024](0024-imgwtools-data-output.md) erratum 9, [ADR-025](0025-kartograf-data-output.md) erratum 8, [ADR-034](0034-obserwator-raw-and-data-roots.md)).

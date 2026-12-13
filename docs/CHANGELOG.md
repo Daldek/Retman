@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). An entry says what changed
-for the user and refers to ADRs, PRD requirements and ARCHITECTURE sections in parentheses;
+for the user and refers to ADRs, [PRD](PRD.md) requirements and [ARCHITECTURE](ARCHITECTURE.md) sections in parentheses;
 a breaking change is marked **Breaking** and carries its migration. Release 0.1.0 is not
 tagged yet, and `develop` carries `0.1.0.dev0`.
 
@@ -15,7 +15,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 - `retman config init` now selects the implemented `openai_compatible` decision backend
   with LM Studio's local URL (`http://127.0.0.1:1234/v1`), a model name to fill in
   and numeric confidence thresholds to tune. `basal` remains accepted and still reports
-  `backend_unavailable` when used for planning (PRD N-02, ARCHITECTURE 3.3.2, 9.1).
+  `backend_unavailable` when used for planning ([PRD](PRD.md) N-02, [ARCHITECTURE 3.3.2](ARCHITECTURE.md#332-connection-types-backends), 9.1).
 
 ### Changed
 
@@ -25,19 +25,19 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   is regenerated from it), and `.github/workflows/ci.yml` and `live.yml` from the templates:
   Windows runs without blocking (ECO-097), setup-uv v10.4.0, and the gate list names Latarnik.
 
-- The `tools` group, README and USAGE pin Obserwator's `develop` commit `3816b3c6` (was
+- The `tools` group, README and [USAGE](USAGE.md) pin Obserwator's `develop` commit `3816b3c6` (was
   `0394af7c`), which has the datasets of Obserwator ADR-022 and ADR-023; its version is
   still `3.0.0.dev0`.
 
 - The synoptic archives of IMGW-PIB are downloaded by the new operation
   `download_synop_archives` („Pobierz archiwa miesięczne ze stacji synoptycznych z 2019”):
   the monthly synoptic data moved there from `download_meteo_archives`, because a choice
-  offers at most nine options (ARCHITECTURE 3.2.11, 3.4).
+  offers at most nine options ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations), 3.4).
 
 - Hydrolog's development version is now `0.8.0.dev0` (its last release is v0.7.0): Retman
   accepts Hydrolog `>=0.8.0.dev0,<0.9` (was `>=1.0.0.dev0,<2`), and the `tools` group, README
-  and USAGE pin Hydrolog's `develop` commit `e5df06d8`; install that commit, since a Hydrolog
-  reporting 1.0.0.dev0 is no longer accepted (ARCHITECTURE 3.2.7, ADR-012, REL-5.6).
+  and [USAGE](USAGE.md) pin Hydrolog's `develop` commit `e5df06d8`; install that commit, since a Hydrolog
+  reporting 1.0.0.dev0 is no longer accepted ([ARCHITECTURE 3.2.7](ARCHITECTURE.md#327-versions-and-conformance), [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), REL-5.6).
 
 - The CP line of Nogat DEV §20 is „Dane ČHMÚ zostały przetworzone” without the detail of
   processing (ECO-071): `retman.attribution` orders it in the CP place and reads an old
@@ -45,7 +45,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Added
 
-- IMGW-PIB datasets of Obserwator ADR-022 and ADR-023 (ARCHITECTURE 3.2.11):
+- IMGW-PIB datasets of Obserwator ADR-022 and ADR-023 ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)):
   - the daily synoptic data (`pl_meteo_synop_daily`, „dane synoptyczne dobowe”) in the store:
     series export, coverage, series build, store check, sync and export of archives, and
     downloads to the result folder; „pobierz dane synoptyczne dla Świnoujścia za 2024” plans
@@ -63,7 +63,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
     „zachmurzenie”, „wilgotność”, „ciśnienie”, „ciśnienie pary wodnej” and „prędkość wiatru”
     read as variables.
 
-- The lines the data providers' terms require (Nogat DEV §20, ECO-060, ADR-033): the
+- The lines the data providers' terms require (Nogat DEV §20, ECO-060, [ADR-033](decisions/0033-provider-attribution-passed-on.md)): the
   `attribution` and `terms_notice` of the tools' documents reach the result (fields of
   `Result` and `result.json`, and one warning per line after the others) and every CSV
   table Retman writes (trailing columns `attribution` and `terms_notice`; the PMAXTP
@@ -84,7 +84,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   sample. New data kinds `watershed_parameters` and `hydrolog_report`, the scaffold reader of
   Hydrolog's catalog, 101 eval rows (the row that called a SCS-CN hydrograph out of scope now
   expects the hydrograph).
-- The rest of Hydrolog's basic routes, three operations (ARCHITECTURE 3.2.12): hydrographs
+- The rest of Hydrolog's basic routes, three operations ([ARCHITECTURE 3.2.12](ARCHITECTURE.md#3212-hydrolog-080-operations)): hydrographs
   routed through a river network file (`route network`, category `rainfall_runoff`), as
   `route_river_network` for a network whose subcatchments hold or compute their flows and
   `route_river_network_inflows` with an inflow table, and the hydrologic soil groups of
@@ -96,7 +96,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   with the advice to name it. The soil groups give the cells and the share of each group;
   one file given for two textures ends the plan. New data kinds `hydrolog_network`,
   `hydrograph_table` and `network_schematic`; 47 eval rows.
-- Inputs of one kind told apart (ARCHITECTURE 5.3): an input may name the values of the
+- Inputs of one kind told apart ([ARCHITECTURE 5.3](ARCHITECTURE.md#53-input-selection--no-guessing)): an input may name the values of the
   earlier result it takes (`where`, e.g. the clay layer among SoilGrids results), and such
   inputs are asked and shown by their own names; when a command names several files or
   results for an operation with several inputs, each input takes the one that fits it.
@@ -105,15 +105,15 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `time_step` („krok 5 min”, „co 10 min”) and `concentration_time` („czas koncentracji
   90 min”, „tc = 1,5 h”); an answer may give the curve number, the depth and the area as a
   bare number.
-- Project documentation: product requirements (`docs/PRD.md`), architecture
-  (`docs/ARCHITECTURE.md`), the user guide (`docs/USAGE.md`), the decision log, the progress
+- Project documentation: product requirements ([`docs/PRD.md`](PRD.md)), architecture
+  ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md)), the user guide ([`docs/USAGE.md`](USAGE.md)), the decision log, the progress
   file and this changelog; `README.md`, `CLAUDE.md`, the MIT licence.
-- The `retman` package (Python 3.12 or newer, ADR-002) with `httpx` as its core dependency
-  (ADR-005).
+- The `retman` package (Python 3.12 or newer, [ADR-002](DECISIONS.md#adr-002-python--312)) with `httpx` as its core dependency
+  ([ADR-005](DECISIONS.md#adr-005-http-client-httpx)).
 - Settings with a commented template written by `retman config init`, validation of all
   settings at once, and thresholds `"auto"` that are rejected outside the basal backend
-  (ARCHITECTURE 6.2, 9.1).
-- Five Kartograf 0.8.0 operations (ADR-001, ADR-012, ADR-013): DEM for a map sheet or a
+  ([ARCHITECTURE 6.2](ARCHITECTURE.md#62-confidence-thresholds-n-05), 9.1).
+- Five Kartograf 0.8.0 operations ([ADR-001](DECISIONS.md#adr-001-first-v01-operations-from-kartograf), [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer)): DEM for a map sheet or a
   geometry file (all ASC grids: 0.15, 0.5, 0.6, 1, 5 and 10 m, and 100 m as a ZIP per
   voivodeship); child sheets of DEM, DSM and orthophoto (DSM at 0.5, 0.6 and 1 m with a
   vertical datum; orthophoto in RGB, CIR or B-W); a 1 m DEM or DSM cutout for a rectangle or a
@@ -122,7 +122,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   init`: it writes the store marker into a new or an empty folder, or into a layout that has
   lost it, after the tool has checked the layout; ECO-051).
 - Two Kartograf operations on SoilGrids soils, in their own category `soil_data` ("Dane
-  glebowe SoilGrids", PRD 7.2, ARCHITECTURE 3.2.10): one soil property layer (clay, sand,
+  glebowe SoilGrids", [PRD 7.2](PRD.md#72-operations-in-v01), [ARCHITECTURE 3.2.10](ARCHITECTURE.md#3210-kartograf-080-operations)): one soil property layer (clay, sand,
   silt, organic carbon as content, density or stock, pH, bulk density, coarse fragments, CEC
   or nitrogen; a depth of 0-5 to 100-200 cm; mean, median, 5% or 95% quantile or
   uncertainty), whose result gives the unit of the integer values and the divisor to the usual
@@ -133,15 +133,15 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `hsg_raster` are new, and the command set has 34 rows for them.
 - The texts of the Kartograf errors `no_data` and `source_unavailable` name the source of the
   data as GUGiK or SoilGrids instead of GUGiK alone.
-- The overview of the Kartograf store ("Przegląd magazynu Kartografa", `store overview`, PRD
-  7.2, ARCHITECTURE 3.2.10): a read without network that lists the segments of the store
+- The overview of the Kartograf store ("Przegląd magazynu Kartografa", `store overview`, [PRD
+  7.2](PRD.md#72-operations-in-v01), [ARCHITECTURE 3.2.10](ARCHITECTURE.md#3210-kartograf-080-operations)): a read without network that lists the segments of the store
   (product, country, dataset, whether the installed Kartograf knows them) and warns about the
   unknown ones; a store folder that does not exist ends the plan (`store_unavailable`,
   `not_initialised`); 16 rows of the command set. `retman scaffold check` tells a command the
   command layer runs (X1) from a command an operation is expected to offer (X9), so an
   operation may run a store read.
-- Two Kartograf operations on spatial data ("Dane przestrzenne GUGiK", PRD 7.2, ARCHITECTURE
-  3.2.10): the orthophoto cutout of an area (`imagery download --cutout`: one GeoTIFF of a
+- Two Kartograf operations on spatial data ("Dane przestrzenne GUGiK", [PRD 7.2](PRD.md#72-operations-in-v01), [ARCHITECTURE
+  3.2.10](ARCHITECTURE.md#3210-kartograf-080-operations)): the orthophoto cutout of an area (`imagery download --cutout`: one GeoTIFF of a
   rectangle or of the rectangle around a geometry file, the RGB orthophoto from the standard or
   the high-resolution WCS or the true orthophoto of selected cities, a pixel of 5 cm to 1 m;
   the availability check reads the sheet index of the area); and the land cover of an area
@@ -154,77 +154,77 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   operations its recognition is two-stage as well (category, then operation).
 - All Obserwator 3.0.0 (formerly IMGWTools) operations, ČHMÚ included: 19 operations in 5 categories (station
   search and catalog, current data and warnings, PMAXTP, station series, archives and the
-  store; ADR-017, PRD 7.2).
+  store; [ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition), [PRD 7.2](PRD.md#72-operations-in-v01)).
 - Two-stage recognition (category, then operation) when there are more than 9 operations
-  (ADR-017, ARCHITECTURE 3.4).
+  ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition), [ARCHITECTURE 3.4](ARCHITECTURE.md#34-limitations-of-basal-that-the-architecture-must-account-for)).
 - Extractors: station (offline, from the catalog of the Obserwator store), years, period, kind of
   year (calendar or hydrological, always a question when not given), point (WGS84 and
   PL-1992), PMAXTP grid cell, probability, duration, variables; a SHP or GPKG
-  geometry file as an area, with a question about the GeoPackage layer (ADR-016, ADR-017).
+  geometry file as an area, with a question about the GeoPackage layer ([ADR-016](DECISIONS.md#adr-016-geometry-file-as-an-area), [ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)).
 - Area extractors (map sheet code in PL-1992 or PL-2000, rectangle with recognition of the
   coordinate system and of the axis order, TERYT code, geometry file), and extractors of paths
-  and result numbers; an ambiguous notation raises a question (ARCHITECTURE 6.1).
+  and result numbers; an ambiguous notation raises a question ([ARCHITECTURE 6.1](ARCHITECTURE.md#61-when-retman-asks-w-02-w-03)).
 - Data kinds `dem`, `dsm`, `orthophoto`, `topographic_vector`, `dem_archive`, `area_geometry`
-  and 13 Obserwator kinds, each with its validator (ADR-004, ARCHITECTURE 3.2.6).
+  and 13 Obserwator kinds, each with its validator ([ADR-004](DECISIONS.md#adr-004-kartograf-data-kinds-a-separate-kind-per-product), [ARCHITECTURE 3.2.6](ARCHITECTURE.md#326-registry-of-data-kinds-kind)).
 - Offline plan preview: the validation of the tool checks every call before confirmation, a
   rejected value comes back as a question, and preview rows (for example the number of sheets)
-  appear in the plan (ADR-014, PRD N-12).
+  appear in the plan ([ADR-014](DECISIONS.md#adr-014-no-network-before-confirmation-preview-and-check), [PRD](PRD.md) N-12).
 - The availability check as a separate step: the answer `s` in the plan, its own consent, a
   report without downloading and without a result number; `Retman.check()` and
-  `plan.confirm_check()` (ADR-014, PRD W-17, ARCHITECTURE 6.5).
+  `plan.confirm_check()` ([ADR-014](DECISIONS.md#adr-014-no-network-before-confirmation-preview-and-check), [PRD](PRD.md) W-17, [ARCHITECTURE 6.5](ARCHITECTURE.md#65-availability-check-w-17-n-12)).
 - Tool stores in `[retman.tools.kartograf]` and `[retman.tools.obserwator]`; `retman config init`
   creates the neighbouring folders, checks hard links and, with consent, initialises the Obserwator
-  store; results point to the store files by path and SHA-256 (ADR-015).
+  store; results point to the store files by path and SHA-256 ([ADR-015](DECISIONS.md#adr-015-tool-stores-outside-results-folders)).
 - `retman doctor check`: the stores, hard links in both stores, the Obserwator write probe
   (`--deep`) and a light check of the manifests against the installed tools. It also checks
   the settings file, the project folder and the writing of results, the readability of
   `result.json`, the address of the decision model, the model list of the server, a test
   question, the confidence method and thresholds, the tool versions against the supported
   range with the command to install the missing one, the completeness of the translations and
-  the text model; every problem comes with a hint (ARCHITECTURE 7.2). A tool manifest has the
+  the text model; every problem comes with a hint ([ARCHITECTURE 7.2](ARCHITECTURE.md#72-retman-doctor-check--environment-check-w-10)). A tool manifest has the
   field `source` for the `uv … --with` hint (ARCHITECTURE 4.1).
 - `retman scaffold list|draft|check`: drafts of manifests from the catalogs of the tools and a
   drift check through the offline validation of the tool, with a coverage check of the options
-  (ADR-019).
+  ([ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)).
 - The command set `src/retman/eval/commands.jsonl`: 630 commands (Kartograf, Obserwator,
   out of scope and close to the scope), validated by the same extractor code as planning;
   placeholder geometry files and an offline station catalog when the set is planned
-  (ARCHITECTURE 8.1).
+  ([ARCHITECTURE 8.1](ARCHITECTURE.md#81-test-command-set)).
 - `retman eval run`: plans the test command set without running any operation, writes the raw
   records and a Markdown report with the measures (accuracy, error at the confidence of W-02,
   silent guessing, violations of W-03, times), the threshold curve and the recommended
-  thresholds (`--target-error`); the W-03 verdict is a failed unit (ARCHITECTURE 8). The
-  specification is `docs/specs/2026-10-11-retman-eval.md`.
+  thresholds (`--target-error`); the W-03 verdict is a failed unit ([ARCHITECTURE 8](ARCHITECTURE.md#8-tests-and-quality-assessment)). The
+  specification is [`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md).
 - Optional parameters that the command did not give have a plan row that says what their
   absence means (for example "all station kinds"); the answer `z` changes them, and
-  `result.json` records them in `unset` (N-11, ARCHITECTURE 6.3).
+  `result.json` records them in `unset` (N-11, [ARCHITECTURE 6.3](ARCHITECTURE.md#63-confirmation-w-04-w-05)).
 - Several tool notices with the same code in one call: the result shows the first three and the
-  number of the remaining ones; the full list stays in `tool_*.json` (ARCHITECTURE 4.2).
+  number of the remaining ones; the full list stays in `tool_*.json` ([ARCHITECTURE 4.2](ARCHITECTURE.md#42-texts-for-the-user-and-the-model-translation-files)).
 - Decision backend `openai_compatible` (for example LM Studio): enforced answer format,
-  confidence from `logprobs` or from the agreement of several answers (ARCHITECTURE 3.3.3).
+  confidence from `logprobs` or from the agreement of several answers ([ARCHITECTURE 3.3.3](ARCHITECTURE.md#333-how-the-model-makes-a-decision)).
 - The core: operation recognition, questions (one at a time, answered by number or in the
   user's own words), a plan with the source of every value, mandatory confirmation
   (`PlanNotConfirmedError`), numbered results with `result.json` and audit data, and the journal
-  `journal.jsonl` (ARCHITECTURE 5 to 7). `OutOfScopeError` answers a command outside the scope
+  `journal.jsonl` ([ARCHITECTURE 5](ARCHITECTURE.md#5-workspace-w-07) to 7). `OutOfScopeError` answers a command outside the scope
   and lists the available operations (W-03).
 - The technical log goes to stderr: the library logs through `logging`, and the CLI sets the
   level with `--verbose` and `--quiet`, the variables `RETMAN_LOG_LEVEL` and `NOGAT_LOG_LEVEL`
   and the setting `log_level`; the log carries no commands and no answers (DEV-12,
-  ARCHITECTURE 5.4). `.env.example` lists the environment variables.
+  [ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15)). `.env.example` lists the environment variables.
 - The CLI `retman <group> <verb>` (`plan run`, `config show|init`, `doctor check`,
   `results list`, `journal show`, `commands list|schema|guide`, `eval run`,
   `scaffold check|list|draft`) with `--explain`, `--config`, `--json`, `--lang`, `--verbose`
-  and `--quiet` (ARCHITECTURE 6.4, ADR-022).
+  and `--quiet` ([ARCHITECTURE 6.4](ARCHITECTURE.md#64-conversation-in-the-terminal-w-02-w-05-w-11), [ADR-022](decisions/0022-agent-interfaces.md)).
 - `retman config show [--json]`: the file, every setting with its value and source (default,
   variable or file), the credential variable of an external model provider as present or
   missing, and the tool stores with their size; document `retman-config/1`; it also works with
-  a settings file that cannot be used (DEV-18.6, ADR-021). `get_config()` is its library
+  a settings file that cannot be used (DEV-18.6, [ADR-021](decisions/0021-user-environment.md)). `get_config()` is its library
   function.
 - `list_commands`, `command_schema`, `validate_command`, `check_command` and `run_command` are
   the public API, with the error classes and the registry (`retman.__all__`); `AGENTS.md` and
   `llms.txt` are generated from the catalog; the JSON Schemas of the documents are shipped in
-  `retman/schemas/` (ADR-022).
-- English texts (`lang = en`, `--lang en`, DEV-2.2, AGI-9.2, ADR-022 erratum 1):
+  `retman/schemas/` ([ADR-022](decisions/0022-agent-interfaces.md)).
+- English texts (`lang = en`, `--lang en`, DEV-2.2, AGI-9.2, [ADR-022](decisions/0022-agent-interfaces.md) erratum 1):
   `src/retman/i18n/en.toml` and an `en.toml` for the Kartograf and the Obserwator adapter
   give the questions, the plan, the messages, the reports, `--help` and the prompts that go
   to the model in English, with the Polish names and abbreviations beside the English words in
@@ -236,15 +236,15 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 - The `tools` group pins the release set `candidate-4` (approved by the author 2026-11-14):
   Kartograf `d0990c8` -> `c9afdd3`, Obserwator `f9f4ee7` -> `0394af7`, Hydrolog `759d7ef` ->
-  `9e2cb61`; README and USAGE install the same commits. Obserwator and Hydrolog now give the
+  `9e2cb61`; README and [USAGE](USAGE.md) install the same commits. Obserwator and Hydrolog now give the
   providers' lines of Nogat DEV §20 (`attribution`, `terms_notice`), so the results and the CSV
-  tables carry them and Obserwator's registry-built licence text is no longer shown (ADR-033
+  tables carry them and Obserwator's registry-built licence text is no longer shown ([ADR-033](decisions/0033-provider-attribution-passed-on.md)
   erratum 3); Kartograf still gives none. Obserwator's catalog adds `stations export` and
-  `analyses build|list|read|export`, which no operation offers (ARCHITECTURE 3.2.11). Retman's
-  Kartograf and Hydrolog operations are unchanged (ADR-023 erratum 3, ADR-025 erratum 8).
+  `analyses build|list|read|export`, which no operation offers ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)). Retman's
+  Kartograf and Hydrolog operations are unchanged ([ADR-023](decisions/0023-structure-gate-ci-and-log.md) erratum 3, [ADR-025](decisions/0025-kartograf-data-output.md) erratum 8).
 
 - **Breaking: the raw and data roots of Obserwator** (Obserwator ADR-017, Nogat ECO-059,
-  ADR-034). Obserwator keeps two folders: the raw root (marker `obserwator-store.json`:
+  [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)). Obserwator keeps two folders: the raw root (marker `obserwator-store.json`:
   archives, the station sources of the catalogs, PMAXTP cells) and the data root (marker
   `obserwator-data.json`: series, station catalogs, analyses). `[retman.tools.obserwator]
   store_dir` is now the data root (default still `<data_dir>/obserwator`); the new setting
@@ -260,7 +260,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   check of that download. The store description reads the data root, or the raw root for
   archives, PMAXTP and observations, and offers the analyses. A store written before the split
   is refused as the data root (`store_unavailable`, reason `wrong_root`, in the plan and in
-  `doctor check`). Migration: split it once with hard links (USAGE 1.3; Obserwator USAGE
+  `doctor check`). Migration: split it once with hard links ([USAGE 1.3](USAGE.md#13-settings-and-data-stores); Obserwator USAGE
   "Splitting a store"): move `<data_dir>/obserwator` aside, `cp -al` its `archives/` and
   `pmaxtp/` into `<data_dir>/obserwator-raw` and its `series/`, `stations/` and `analyses/` into
   `<data_dir>/obserwator`, then run "Utwórz magazyn Obserwatora" (or `obserwator store init
@@ -270,7 +270,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 - The `tools` group pins the release set `candidate-2` (Nogat `587c909`), written by
   `ecosystem.py set apply`: Kartograf `9deaa31` -> `d0990c8`, Obserwator `1ee5457` ->
-  `f9f4ee7`, Hydrolog `1ffcd6b` -> `759d7ef`; README and USAGE install the same Kartograf and
+  `f9f4ee7`, Hydrolog `1ffcd6b` -> `759d7ef`; README and [USAGE](USAGE.md) install the same Kartograf and
   Obserwator commits. Hydrolog fits the flood quantiles (`estimate_flood_quantiles`, `stats
   flood-frequency`) by L-moments, no longer by maximum likelihood, so the same series gives other
   quantiles. Kartograf refuses a sheet whose grid has another cell size than its index record
@@ -296,7 +296,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   which now names the first field, not the watershed file, as its option. Hydrolog's error
   `source_unavailable` (IMGW-PIB did not answer) has Retman's text.
 
-- **Breaking: agent interfaces** (AGI, ADR-022). One executable `retman <group> <verb>`
+- **Breaking: agent interfaces** (AGI, [ADR-022](decisions/0022-agent-interfaces.md)). One executable `retman <group> <verb>`
   generated from a command catalog; `retman commands list|schema|guide` serve the catalog and
   the guides for agents; `--json` prints the envelope `retman-result/1` (the outcomes `partial`
   and `failed` print it too, with `items`); `--lang`, `--verbose` and `--quiet` are the option
@@ -309,7 +309,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   a list is given by repeating the flag). The bare JSON of `config show` and `doctor` is the
   `result` of the envelope.
 - **Breaking: the settings are the `[retman]` tables of `nogat.toml`, read with the `RETMAN_*`
-  variables** (DEV-18, ECO-028, ADR-021). `retman.toml` is no longer read: write the tables as
+  variables** (DEV-18, ECO-028, [ADR-021](decisions/0021-user-environment.md)). `retman.toml` is no longer read: write the tables as
   `[retman.decision]`, `[retman.tools.kartograf]` and so on (`retman init` writes them into
   `nogat.toml` in the user configuration folder of `nogat`, or at `NOGAT_CONFIG` or `--config`,
   and appends to a file that has no `[retman]` table). Order of sources: variable
@@ -328,7 +328,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `.env.example`. Migration: move the tables into `nogat.toml` under `[retman…]` and check the
   store paths with `retman config show`.
 - **Breaking: exit codes and errors follow the shared Nogat error registry** (ERR-3, ERR-4,
-  ADR-020). Exit codes: 2 is `validation_error` (wrong option, invalid settings, an answer or
+  [ADR-020](decisions/0020-error-registry.md)). Exit codes: 2 is `validation_error` (wrong option, invalid settings, an answer or
   a confirmation is needed and stdin is not a terminal), 3 is `not_found` (it was "cancelled"),
   4 is `conflict` (it was the W-03 verdict of `retman-eval`), 15 is `unsupported` (a command
   outside the scope; it was 1), 130 is `cancelled` (it was 3), 10 and 11 are the outcomes
@@ -342,51 +342,51 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `OutOfScopeError.text` is the translated text (`str()` is English); a failed `Result` has
   `failure`, the error document. `schemas/nogat/` holds the vendored registry and agent
   schemas, `scripts/generate_errors.py` generates `src/retman/_errors.py`, and a contract test
-  compares them. Migration: scripts that test the exit status read the table in USAGE 8.
+  compares them. Migration: scripts that test the exit status read the table in [USAGE 8](USAGE.md#8-exit-codes).
 - The Kartograf operations have no default values: Retman asks for the resolution, the
-  vertical datum and the format when the command does not give them (ADR-006).
+  vertical datum and the format when the command does not give them ([ADR-006](DECISIONS.md#adr-006-kartograf-operations-without-default-values)).
 - `log_level` (formerly `[log] diagnostic_level`) concerns stderr, defaults to `warning` and
   also accepts `error`; the log file in the user's log folder was never created and does not
-  exist (ARCHITECTURE 5.4).
+  exist ([ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15)).
 - The options of a parameter have a label for the user and a description for the model, like
   the operations: the plan and the questions show short names ("DEM (numerical terrain
   model)", "1 m"), and the model matches the command and the answers to descriptions with
-  synonyms and English names (DEM, DTM, DSM, orthophoto, GPKG, SHP) (ADR-007,
-  ARCHITECTURE 4.2).
+  synonyms and English names (DEM, DTM, DSM, orthophoto, GPKG, SHP) ([ADR-007](DECISIONS.md#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model),
+  [ARCHITECTURE 4.2](ARCHITECTURE.md#42-texts-for-the-user-and-the-model-translation-files)).
 - The project journal records, with every plan, the values with their sources, the decisions of
   the model with their confidence and the name of a changed value, and a command outside the
-  scope as a separate event with the decision of the model (ARCHITECTURE 5.4, ADR-010).
+  scope as a separate event with the decision of the model ([ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15), [ADR-010](DECISIONS.md#adr-010-command-set-from-all-projects)).
 - The collection of commands from all projects in one file (`[privacy] collect_commands`,
   `collect_path`) only after explicit consent; `retman config init` asks for it in a terminal
-  (ADR-010, ARCHITECTURE 5.4, 10). The new key `collect_path` is required in the settings.
+  ([ADR-010](DECISIONS.md#adr-010-command-set-from-all-projects), [ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15), 10). The new key `collect_path` is required in the settings.
 - The result layout of a cutout is recognised by code, not by the model: an EPSG code with or
   without a prefix, a name (PL-1992, S-JTSK, ETRS89/TM33 …), the role from the context
   ("result", "to", "convert" mean the result; right after the coordinates it is the
   rectangle), without Polish characters and with one typo in the words; an unclear notation
-  ends with a question (ADR-009, ARCHITECTURE 4.3).
+  ends with a question ([ADR-009](DECISIONS.md#adr-009-cutout-result-crs-recognised-in-code), [ARCHITECTURE 4.3](ARCHITECTURE.md#43-parameter-types-and-operation-fields)).
 - The decision model gets a separate question about what the command names (`model_question`)
   instead of the user's question "X or Y?"; with Bielik 11B the accuracy of parameter values
-  rose from 0.55 to 0.78, and that of data kinds from 16/33 to 32/33 (ADR-008,
-  ARCHITECTURE 4.2).
+  rose from 0.55 to 0.78, and that of data kinds from 16/33 to 32/33 ([ADR-008](DECISIONS.md#adr-008-separate-question-for-the-model-model_question),
+  [ARCHITECTURE 4.2](ARCHITECTURE.md#42-texts-for-the-user-and-the-model-translation-files)).
 - The tools are called through their command layer (`validate_command`, `run_command`); a
   handler gets the context of the tool (`handler(params, inputs, output_dir, ctx)`); error
-  messages of the tools have Retman texts by error code (ADR-013, ARCHITECTURE 3.2.4).
+  messages of the tools have Retman texts by error code ([ADR-013](DECISIONS.md#adr-013-tools-called-through-the-command-layer), [ARCHITECTURE 3.2.4](ARCHITECTURE.md#324-calls-handler-preview-and-check)).
 - The sections `[retman.tools.kartograf]` and `[retman.tools.obserwator]` are required in the
   settings: older files have to be generated again (`retman config init`) or completed
-  (ADR-015).
+  ([ADR-015](DECISIONS.md#adr-015-tool-stores-outside-results-folders)).
 - The CLI shows the warnings of a result ("Uwaga: …"), the licence conditions of the data
   included.
 - A loaded plan (`Plan.from_dict`) never restores the confirmation (W-05).
 - Documentation: `CLAUDE.md` is English and follows DOC-3.1; `docs/DEVELOPMENT_STANDARDS.md` is
   removed (DEV-1.3). The project rules are in `CLAUDE.md`, the checklists for a new operation,
-  data kind, backend, extractor and command are `docs/ARCHITECTURE.md` 13, and the standard
+  data kind, backend, extractor and command are [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) 13, and the standard
   itself is the Nogat standard 2.1.
 - **Breaking:** the texts inside the `--json` document of `doctor check` (titles, checks and
   hints) are English whatever `lang` says; they were in the language of the setting.
   Migration: match the English text, or `code` and `reason` of the check; the terminal still
   shows the report in the language of `lang`. `help_language` reads the real command line, so
   `--lang` decides the language of `--help`.
-- **Breaking: Obserwator data output** (ECO-051, ADR-024). Retman calls Obserwator as its branch
+- **Breaking: Obserwator data output** (ECO-051, [ADR-024](decisions/0024-imgwtools-data-output.md)). Retman calls Obserwator as its branch
   `feature/data-output` defines it: archive downloads write plain files into the results folder
   (`output_dir`; the tool stages, verifies and checksums them), exports write the one file given
   as `output`, the store operations keep `root`, and `reference_data_dir` reaches the tool as
@@ -398,14 +398,14 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   texts of the tool are English and are shown as they come, so a Polish message can quote an
   English detail, and the licence notice of an IMGW result ends with an English notice. The `tools`
   group pins IMGWTools `b0ef83c`, the head of its branch `feature/data-output`, which is on
-  GitHub (ARCHITECTURE 3.2.11, 9.3; USAGE 5.2; ADR-024 erratum 3).
+  GitHub ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations), 9.3; [USAGE 5.2](USAGE.md#52-execution-t); ADR-024 erratum 3).
 - An Obserwator store folder can be a layout of a store without its marker (`archives/`,
   `series/`, `stations/` or `pmaxtp/` and no `obserwator-store.json`): `retman doctor check`
   reports it as `store_unavailable`, reason `no_marker`, and the plan names it and points to the
   command "Utwórz magazyn Obserwatora", where Obserwator checks the layout and writes the marker. A
   folder that holds only the `api_keys.json` of the Obserwator server counts as empty, no longer as foreign
-  (ARCHITECTURE 7.2, 9.1; ADR-024).
-- **Breaking: Kartograf data output** (ECO-051, ADR-025). Retman calls Kartograf as its branch
+  ([ARCHITECTURE 7.2](ARCHITECTURE.md#72-retman-doctor-check--environment-check-w-10), 9.1; [ADR-024](decisions/0024-imgwtools-data-output.md)).
+- **Breaking: Kartograf data output** (ECO-051, [ADR-025](decisions/0025-kartograf-data-output.md)). Retman calls Kartograf as its branch
   `feature/data-output` defines it: the folder `[retman.tools.kartograf] store_dir` is the store
   `root` of every call (it was `output_dir`, `--output-dir` on the command line of the audit and
   `DownloadManager(output_dir=...)` of the orthophoto), a run is read from the
@@ -420,7 +420,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   first write into a new folder writes the store marker `kartograf-store.json`. Retman always
   writes to the store (`root`) and offers no plain mode of Kartograf. The `tools` group pins
   Kartograf `e3c0ab3a`, the head of its branch `feature/data-output`, which is on GitHub
-  (ARCHITECTURE 3.2.4, 3.2.10; USAGE 5.2, 9.1; ADR-012 erratum 3; ADR-025 erratum 1).
+  ([ARCHITECTURE 3.2.4](ARCHITECTURE.md#324-calls-handler-preview-and-check), 3.2.10; [USAGE 5.2](USAGE.md#52-execution-t), 9.1; [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) erratum 3; ADR-025 erratum 1).
 - A Kartograf store folder can be the layout of a store without its marker (files in a product
   tree such as `nmt/` and no `kartograf-store.json`), a folder with other files, a folder whose
   marker Kartograf cannot read, or a folder inside another store: `retman doctor check` reports
@@ -429,10 +429,10 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   names it before you confirm (Kartograf itself ends a run into such a store with one error of
   the command, before any request). A missing or an empty folder stays fine: the first
   write marks it, and the command "Utwórz magazyn Kartografa" marks a layout that has lost its
-  marker (ARCHITECTURE 3.2.10, 7.2; USAGE 11; ADR-025).
+  marker ([ARCHITECTURE 3.2.10](ARCHITECTURE.md#3210-kartograf-080-operations), 7.2; [USAGE 11](USAGE.md#11-diagnostics-retman-doctor-check); [ADR-025](decisions/0025-kartograf-data-output.md)).
 - The supported ranges admit the development versions of the pending releases while the
   `tools` group pins commits: Kartograf `>=0.8.0.dev0,<0.9` and Obserwator `>=3.0.0.dev0,<4`
-  (REL-5.6, ADR-024 erratum 1). The version check of the loader, `retman doctor check` and
+  (REL-5.6, [ADR-024](decisions/0024-imgwtools-data-output.md) erratum 1). The version check of the loader, `retman doctor check` and
   `retman scaffold check` reads the range as a PEP 440 specifier set
   (`packaging`, a new core dependency) instead of a comparison of numbers, so `~=` and the
   other PEP 440 forms are valid in a manifest. The release change that puts the tags in place of
@@ -445,22 +445,22 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   shared executor: the command layer of Kartograf takes `store init` (AGI-2.1), so the handler
   is gone. The document saved as `tool_1_store_init.json` is the envelope `kartograf-result/1`
   with the marker as its `result` (it was the marker document), and a call gets the workers and
-  the update mode of the settings only when its command declares them (ADR-025 erratum 1).
+  the update mode of the settings only when its command declares them ([ADR-025](decisions/0025-kartograf-data-output.md) erratum 1).
 - The availability checks of Kartograf and of Obserwator report a store that the tool turns away
   (a folder with other files, a store inside another store: the plan of the tool lists the
   refusal of the root as its one position) as "the tool will refuse to write into this store",
   status `unavailable`, and no longer as "available" or as 0 files. An Obserwator store whose
   marker cannot be read is named so in the plan; the tool raises `data_error` (`invalid_marker`)
   for it, and `tests/unit/test_stores.py` holds `obserwator_store_state` against the check of the tool
-  (ADR-024 erratum 3, ADR-025 erratum 1).
+  ([ADR-024](decisions/0024-imgwtools-data-output.md) erratum 3, [ADR-025](decisions/0025-kartograf-data-output.md) erratum 1).
 - The pins are the final heads of the producers: Kartograf `d11f6219` and IMGWTools
   `71bae778` (first `c655639b` and `4faf884`). The tool's `project init` refuses a store marker
   that cannot be read as `data_error` (`invalid_marker`), like `store init` (it was
-  `store_unavailable`) (ADR-024 errata 4 and 5, ADR-025 errata 3 and 4).
+  `store_unavailable`) ([ADR-024](decisions/0024-imgwtools-data-output.md) errata 4 and 5, [ADR-025](decisions/0025-kartograf-data-output.md) errata 3 and 4).
 - `retman scaffold check --tool kartograf`: X9 lists only the data commands no operation uses.
   A command whose run is read-only in `command_schema` (the source listings, the availability
   reports, `store overview`, `sheet`, `config show`) is no data command for the scaffold; the
-  list went from 41 to 14 commands (ADR-025 erratum 2).
+  list went from 41 to 14 commands ([ADR-025](decisions/0025-kartograf-data-output.md) erratum 2).
 - The `tools` group pins the commits of Nogat's release set `candidate-1`: Kartograf `9deaa314`
   and Obserwator `ea158dc6` (the merge of the rename into its `develop`; the tree of `651d4d73`),
   written by `ecosystem.py set apply`, so every consumer pins the same commits.
@@ -469,9 +469,9 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `>=0.8.0.dev0,<0.9`. Kartograf keeps no projects any more (Nogat ECO-054); Retman's Kartograf
   operations used none, so they are unchanged. `retman scaffold check --tool kartograf` lists 10
   data commands under X9 (no `project *`) and takes the check of every command as a plan
-  (ADR-025 erratum 5).
-- **Breaking: IMGWTools is called Obserwator** (Nogat ECO-057; the tool's ADR-009; ADR-024
-  erratum 7, ADR-025 erratum 6). The `tools` group pins Obserwator `651d4d73`, the head of its
+  ([ADR-025](decisions/0025-kartograf-data-output.md) erratum 5).
+- **Breaking: IMGWTools is called Obserwator** (Nogat ECO-057; the tool's ADR-009; [ADR-024](decisions/0024-imgwtools-data-output.md)
+  erratum 7, [ADR-025](decisions/0025-kartograf-data-output.md) erratum 6). The `tools` group pins Obserwator `651d4d73`, the head of its
   branch `feature/obserwator` (distribution and import package `obserwator`, the extra
   `obserwator[store]`), and Kartograf
   `9deaa314`, the head of its `develop`, whose `STORE_MARKERS` name `obserwator-store.json`.
@@ -513,7 +513,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `retman "<text>"`, the interactive session `retman` without a command, the option
   `--plan-only`, the commands `retman init`, `retman doctor`, `retman results` and
   `retman log`, and the file `retman.toml`. Each has its replacement in the migration notes
-  under Changed (ADR-020 to ADR-022).
+  under Changed ([ADR-020](decisions/0020-error-registry.md) to [ADR-022](decisions/0022-agent-interfaces.md)).
 - **Breaking:** the Polish commands for IMGWTools data projects: the category "Projekty danych
   IMGW" (`imgw_projects`) and its seven operations `init_imgw_project`,
   `add_imgw_project_task`, `remove_imgw_project_task`, `set_imgw_project_store`,
@@ -522,12 +522,12 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   of store versions, belong to Archiwista (Nogat ECO-054). The `tools` group pins IMGWTools
   `8cd6844c`, the head of its `feature/archiwista-projects`, and the tool's new error code
   `unsupported` has its text. Migration: keep a project in Archiwista; Retman still downloads,
-  checks and synchronises the Obserwator store (ARCHITECTURE 3.2.11).
+  checks and synchronises the Obserwator store ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)).
 - The task name extractor `identifier` and its text `extractors.errors.invalid_identifier`: its
-  only user was the IMGWTools project task (ADR-017 erratum 2).
+  only user was the IMGWTools project task ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition) erratum 2).
 - The path of an option inside another option (`options.<name>` in `ToolError.option` and in
   `CatalogCall.params`, which X2 of `retman scaffold check` followed into the option): only the
-  IMGWTools `project add` carried the options of another command (ADR-025 erratum 5).
+  IMGWTools `project add` carried the options of another command ([ADR-025](decisions/0025-kartograf-data-output.md) erratum 5).
 
 ### Fixed
 
@@ -537,18 +537,18 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `AGENTS.md` name Hydrolog beside Kartograf and Obserwator.
 - The providers' lines of a result, its warnings and its CSV columns follow the order of Nogat
   DEV-20.4 and DEV-20.7 (S, P, PS, PP, M, C, CP, G, SG, Z, then RD, RH, RK), each once, when
-  several runs or tools give them, no longer the order first seen (ADR-033 erratum 2).
+  several runs or tools give them, no longer the order first seen ([ADR-033](decisions/0033-provider-attribution-passed-on.md) erratum 2).
 - A plain download of archives (`download_hydro_archives`, `download_meteo_archives`) gives
   the `ATTRIBUTION.txt` that Obserwator writes beside the archives the new data kind
-  `provider_attribution`; it is no longer counted or sized as an archive file (ADR-033
-  erratum 4, ARCHITECTURE 3.2.6).
+  `provider_attribution`; it is no longer counted or sized as an archive file ([ADR-033](decisions/0033-provider-attribution-passed-on.md)
+  erratum 4, [ARCHITECTURE 3.2.6](ARCHITECTURE.md#326-registry-of-data-kinds-kind)).
 - A series export from the store and a new series build show each IMGW-PIB licence line once:
   Obserwator's `license_terms` notice, which restates the providers' lines, keeps only what it
-  says beyond them, and the lines follow the order of DEV-20.4 (ADR-033 erratum 4).
+  says beyond them, and the lines follow the order of DEV-20.4 ([ADR-033](decisions/0033-provider-attribution-passed-on.md) erratum 4).
 - The plan's note and the help of a geometry file for the DEM sheets and the child sheets say
   what Kartograf 0.8.0 downloads (its ADR-058): the sheets the features meet by their shape, not
   every sheet of their bounding box, and for the 100 m DEM the voivodeship files of the
-  bounding box (ARCHITECTURE 3.2.10).
+  bounding box ([ARCHITECTURE 3.2.10](ARCHITECTURE.md#3210-kartograf-080-operations)).
 - Planning an Obserwator operation when its store has not been created yet ends with
   `store_unavailable` (reason `not_initialised`, `details.path` the store folder) and the text
   "Magazyn Obserwatora (…) nie jest jeszcze utworzony…", no longer with `validation_error`
@@ -558,29 +558,29 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
   `marker_unreadable`, `marker_unsupported`, `nested_store`), a missing `pyarrow` with
   `missing_dependency` (`pyarrow_missing`), and a plan file of another store with
   `validation_error` (`plan_other_store`). A preview problem without parameters now names the
-  code and the reason of its error (ARCHITECTURE 3.2.4).
+  code and the reason of its error ([ARCHITECTURE 3.2.4](ARCHITECTURE.md#324-calls-handler-preview-and-check)).
 - Without a station catalog, a station named in words ("Pobierz aktualne dane hydrologiczne ze
   stacji Racibórz-Miedonia.") is no longer dropped: the plan asked nothing and fetched every
   station instead of the one named (W-02). The name is now a question about the station with the
   reason "Nie ma katalogu stacji IMGW, więc rozpoznaję tylko kody stacji… Katalog tworzy polecenie
   „Zbuduj katalog stacji IMGW”", answered with the code; a required station that got no reading
-  is asked about with the same reason, which was never shown (ARCHITECTURE 3.2.11).
+  is asked about with the same reason, which was never shown ([ARCHITECTURE 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)).
 - An input with no earlier result of its kind ("Pobierz do magazynu według planu #1" in a project
   without a plan) no longer asks "Wybierz jedną z podanych możliwości." with no options to choose
   from: the question says that the project has no result of that kind (or no result #1 of it)
   and names the operations that make one, e.g. „Sprawdzenie archiwów względem magazynu”, or
   asks for a file path when no operation makes it, also when the answer names a missing result
-  (ARCHITECTURE 5.3).
+  ([ARCHITECTURE 5.3](ARCHITECTURE.md#53-input-selection--no-guessing)).
 - On Windows, a results folder written as a path with a root but no drive
   (`results_dir = '\elsewhere'` or `'/elsewhere'`) is refused like any other folder outside the
   project (`invalid_value`, `output.results_dir`); it was accepted and put the results at the
-  root of the project's drive (ARCHITECTURE 5.1).
+  root of the project's drive ([ARCHITECTURE 5.1](ARCHITECTURE.md#51-project--folder)).
 - On Windows, `retman config show` counts a hard-linked file of a store once, as on Linux and
   macOS; the size of a store that keeps several versions of a file was overstated
-  (ARCHITECTURE 9.1).
+  ([ARCHITECTURE 9.1](ARCHITECTURE.md#91-settings-the-retman-tables-of-the-nogattoml-file-n-11-adr-021)).
 - `retman eval run` records a geometry file that a command names as the command names it
   (`granica.shp`) also on Windows and when the temporary folder lies behind a symbolic link
   (macOS): the record held the absolute path of the temporary project, so the value counted as
-  wrong (ARCHITECTURE 8.2).
+  wrong ([ARCHITECTURE 8.2](ARCHITECTURE.md#82-quality-metrics)).
 
 [Unreleased]: https://github.com/Daldek/Retman/commits/develop

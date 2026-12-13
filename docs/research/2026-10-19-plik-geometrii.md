@@ -117,7 +117,7 @@
   `:1752-1816`).
 - **Semantyka wycinka:** jeden GeoTIFF **całej obwiedni wszystkich obiektów warstwy**; bez
   maskowania do wieloboku; nodata tylko poza lądem Polski (maska PRG) — pomoc katalogu:
-  „w trybie --geometry obejmuje CALA obwiednie geometrii”; ADR-027
+  „w trybie --geometry obejmuje CALA obwiednie geometrii”; [ADR-027](../decisions/0027-no-execution-without-confirmation-in-0x.md)
   `docs/DECISIONS.md:1357-1359` (historyczny wycinek arkuszowy, ta sama reguła);
   `cutout.py:618-624`. Obwiednie punktowe/zerowej powierzchni są odrzucane dla wycinka
   (`options.py:976-989`, sprawdzone).
@@ -156,7 +156,7 @@
 - Sprawdzony przebieg offline z blokadą gniazd: `validate_command` ×2, `get_overall_bbox`,
   `find_sheets_for_geometry` (42 arkusze 1992/1:10000; 117 arkuszy 2000/1:2000 dla tego
   samego wielokąta) — razem ≈ 1,3 s wraz z interpreterem i importem Kartografa.
-- Strona Hydrografa (łańcuchy v0.2): ARCHITECTURE 3.2.6 deklaruje `catchment_characteristics`
+- Strona Hydrografa (łańcuchy v0.2): [ARCHITECTURE 3.2.6](../ARCHITECTURE.md#326-registry-of-data-kinds-kind) deklaruje `catchment_characteristics`
   jako GeoJSON; Kartograf czyta **tylko `.shp`/`.gpkg`** (`core/geometry.py:23`;
   nieobsługiwane rozszerzenie → `ValidationError`). Własny `backend/scripts/bootstrap.py:268`
   Hydrografa niesie tę samą uwagę. Czy Hydrograf potrafi zapisać granicę GPKG/SHP: nie
@@ -383,13 +383,13 @@ Plan:
 
 - `retman/kinds.py`: `"area_geometry": Kind("area_geometry", (".gpkg", ".shp"))` —
   istniejące gałęzie w `validate_file` (`:51-56`) już walidują oba nagłówki. Wiersz w tabeli
-  ARCHITECTURE 3.2.6.
+  [ARCHITECTURE 3.2.6](../ARCHITECTURE.md#326-registry-of-data-kinds-kind).
 - `execute`: dla wartości geometrii dodać do `params_audit[name]`
   `{"files": {"<nazwa>": "<sha256>", …}}` — dla SHP istniejące członki
   `.shp/.shx/.dbf/.prj`, dla GPKG jeden plik; pomocnik `Workspace.describe_geometry(path)`
   obok `describe_input` (`workspace.py:95-105`). Zapisywane są też `values` podglądu.
 - Kolekcja (`_portable`, `pipeline.py:836-840`) zachowuje nazwę pliku i nazwę warstwy;
-  nazwę warstwy traktować jak nazwę pliku (uwaga o prywatności w ARCHITECTURE 10).
+  nazwę warstwy traktować jak nazwę pliku (uwaga o prywatności w [ARCHITECTURE 10](../ARCHITECTURE.md#10-security-and-privacy-n-04-w-05)).
 
 ## 4. Wpływ na pliki Retmana
 
@@ -420,13 +420,13 @@ Plan:
   brak `.prj` / zła warstwa, blokada gniazd dowodząca braku sieci; **test dryfu**: każda
   warstwa z `geometry_layers` jest akceptowana, a obca nazwa odrzucana przez
   `kartograf.get_overall_bbox(layer=)` (zachowanie publiczne, bez wnętrzności); test sumy
-  kontrolnej audytu. `retman/eval/commands.jsonl`: ≥ 5 poleceń z geometrią wg ARCHITECTURE 13.1
+  kontrolnej audytu. `retman/eval/commands.jsonl`: ≥ 5 poleceń z geometrią wg [ARCHITECTURE 13.1](../ARCHITECTURE.md#131-a-new-operation-of-a-tool)
   pkt 10 (w tym wielowarstwowy GPKG, odrzucenie `.geojson`, sformułowanie „wielobok nie jest
   przycinany”).
 
 ## 5. Zmiany w dokumentacji
 
-- **ARCHITECTURE:** 3.2.4 (kształt wartości obszaru; `preview` obok handlera); 3.2.6 (rodzaj
+- **[ARCHITECTURE](../ARCHITECTURE.md):** 3.2.4 (kształt wartości obszaru; `preview` obok handlera); 3.2.6 (rodzaj
   `area_geometry`; uwaga, że `topographic_vector` to dane, nie obszar); 4.1/4.3 (tabela pól
   operacji: `preview`; przykład `accepts` zawiera teraz geometrię dla czterech operacji);
   5.3 (obszar z pliku; ścieżka w `retman-output/` działa, odwołanie `#N` odłożone do v0.2);
@@ -434,13 +434,13 @@ Plan:
   6.3 (przykład planu z wierszami podglądu i uwagą „nie przycina”); 10 (odczyt pliku
   użytkownika tylko do odczytu; nazwa warstwy w kolekcji; audyt sum kontrolnych); 12 (nowa
   otwarta kwestia: obszar z GeoJSON Hydrografa, p. 6); 3.1 lista modułów (`core/geometry.py`).
-- **PRD:** 7.2 tabela, wiersze 170–172 — arkusze NMT/NMPT/ortofotomapy i BDOT10k przyjmują
+- **[PRD](../PRD.md):** 7.2 tabela, wiersze 170–172 — arkusze NMT/NMPT/ortofotomapy i BDOT10k przyjmują
   „plik z geometrią”; bez nowych pozycji W-/N-.
-- **DECISIONS:** jeden nowy ADR „Plik geometrii jako obszar (Kartograf 0.8.0)” zapisujący, że
+- **[DECISIONS](../DECISIONS.md):** jeden nowy ADR „Plik geometrii jako obszar (Kartograf 0.8.0)” zapisujący, że
   wynika z delegacji tej kwestii przez autora 2026-10-19 (decyzja autora 8); errata do
-  ADR-001 (geometria była w decydowanych formach obszaru, ale zablokowana przez 0.7.2 — teraz
-  wdrożona dla czterech operacji) i ADR-004 (nowy rodzaj).
-- `docs/USAGE.md`, `docs/CHANGELOG.md`, `docs/PROGRESS.md` (zamknąć pozycję backlogu „Plik
+  [ADR-001](../DECISIONS.md#adr-001-first-v01-operations-from-kartograf) (geometria była w decydowanych formach obszaru, ale zablokowana przez 0.7.2 — teraz
+  wdrożona dla czterech operacji) i [ADR-004](../DECISIONS.md#adr-004-kartograf-data-kinds-a-separate-kind-per-product) (nowy rodzaj).
+- [`docs/USAGE.md`](../USAGE.md), [`docs/CHANGELOG.md`](../CHANGELOG.md), [`docs/PROGRESS.md`](../PROGRESS.md) (zamknąć pozycję backlogu „Plik
   geometrii jako obszar”, PROGRESS.md:399-401), `README.md`, jeśli wymienia formy obszaru.
 
 ## 6. Łańcuchy (v0.2) i inne narzędzia
@@ -448,7 +448,7 @@ Plan:
 - **Wynik BDOT10k jako geometria: nie.** Paczka powiatu BDOT10k to dane (kilkadziesiąt
   tabel na powiat; domyślna `layer` byłaby bez sensu); obszar, który pokrywa, to powiat =
   TERYT, już typ obszaru. Jawna ścieżka do pliku nadal działa.
-- **Zlewnia z Hydrografa:** jej deklarowany rodzaj to GeoJSON (ARCHITECTURE:301), a
+- **Zlewnia z Hydrografa:** jej deklarowany rodzaj to GeoJSON ([ARCHITECTURE](../ARCHITECTURE.md):301), a
   Kartograf nie czyta GeoJSON. Dwie opcje, decyzja przy v0.2:
   (a) adapter Hydrografa zapisuje też granicę GPKG/SHP i deklaruje ją jako wyjście
   `area_geometry` — wtedy parametr obszaru zyskuje rozwiązywanie `#N`: jeśli polecenie ma

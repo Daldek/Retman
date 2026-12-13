@@ -52,8 +52,8 @@ release 0.1.0 is not tagged, so the change needs no migration path (ECO-020).
 
 ## Consequences
 
-- **Breaking:** exit codes 1 (out of scope), 3, 4 change as listed in the CHANGELOG; scripts
-  read USAGE 8.
+- **Breaking:** exit codes 1 (out of scope), 3, 4 change as listed in the [CHANGELOG](../CHANGELOG.md); scripts
+  read [USAGE 8](../USAGE.md#8-exit-codes).
 - `ToolError.code` is the registry code, `ToolError.tool_code` the tool's own; `ConfigError`
   keeps its problem texts as `problem_details`.
 - The message and hint of an error are English; the Polish text stays in the translation

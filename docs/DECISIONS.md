@@ -2,7 +2,7 @@
 
 Every architectural or design decision is recorded here (DOC-8.1): ID, title, date, status,
 context, options considered, decision, consequences and errata. The decisions 001 to 019 are
-entries of this file; from ADR-020 on, each decision is a file in [decisions/](decisions/)
+entries of this file; from [ADR-020](decisions/0020-error-registry.md) on, each decision is a file in [decisions/](decisions/)
 (DOC-8.2), and the index below lists them all.
 
 An entry describes the state at the time of the decision and is not modernised. Later changes
@@ -11,7 +11,7 @@ of facts and further findings are appended at the end of the entry as errata
 amendment is also noted on the `**Status:**` line at the top of the amended ADR, with its date
 and the amending ADR. Template for a new entry: [New ADR template](#new-adr-template).
 
-The tool IMGWTools is called Obserwator since 2026-11-03 (Nogat ECO-057, ADR-024 erratum 7);
+The tool IMGWTools is called Obserwator since 2026-11-03 (Nogat ECO-057, [ADR-024](decisions/0024-imgwtools-data-output.md) erratum 7);
 the entries keep the names of their day (IMGWTools, `imgwtools`, `imgw_*`, `imgw-*/1`).
 
 **Status vocabulary** (the `**Status:**` line of each entry, DOC-8.1):
@@ -38,22 +38,22 @@ ADR-x`); each relation is recorded on both sides.
 | [ADR-007](#adr-007-options-with-a-label-for-the-user-and-a-description-for-the-model) | Options with a label for the user and a description for the model | accepted | 2026-10-12 |
 | [ADR-008](#adr-008-separate-question-for-the-model-model_question) | Separate question for the model (`model_question`) | accepted | 2026-10-12 |
 | [ADR-009](#adr-009-cutout-result-crs-recognised-in-code) | Cutout result CRS recognised in code | accepted | 2026-10-12 |
-| [ADR-010](#adr-010-command-set-from-all-projects) | Command set from all projects | accepted; amended by ADR-011, ADR-021 | 2026-10-12 |
-| [ADR-011](#adr-011-exporting-the-command-set-and-drafting-retman-eval-entries) | Exporting the command set and drafting `retman-eval` entries | accepted; amends ADR-010; amended by ADR-022 | 2026-10-12 |
-| [ADR-012](#adr-012-kartograf-080-and-imgwtools-300) | Kartograf 0.8.0 and IMGWTools 3.0.0 | accepted; amends ADR-003, ADR-006; amended by ADR-024, ADR-025 | 2026-10-19 |
+| [ADR-010](#adr-010-command-set-from-all-projects) | Command set from all projects | accepted; amended by ADR-011, [ADR-021](decisions/0021-user-environment.md) | 2026-10-12 |
+| [ADR-011](#adr-011-exporting-the-command-set-and-drafting-retman-eval-entries) | Exporting the command set and drafting `retman-eval` entries | accepted; amends ADR-010; amended by [ADR-022](decisions/0022-agent-interfaces.md) | 2026-10-12 |
+| [ADR-012](#adr-012-kartograf-080-and-imgwtools-300) | Kartograf 0.8.0 and IMGWTools 3.0.0 | accepted; amends ADR-003, ADR-006; amended by [ADR-024](decisions/0024-imgwtools-data-output.md), [ADR-025](decisions/0025-kartograf-data-output.md) | 2026-10-19 |
 | [ADR-013](#adr-013-tools-called-through-the-command-layer) | Tools called through the command layer | accepted | 2026-10-19 |
 | [ADR-014](#adr-014-no-network-before-confirmation-preview-and-check) | No network before confirmation: preview and check | accepted | 2026-10-19 |
-| [ADR-015](#adr-015-tool-stores-outside-results-folders) | Tool stores outside results folders | accepted; amended by ADR-021, ADR-034 | 2026-10-19 |
+| [ADR-015](#adr-015-tool-stores-outside-results-folders) | Tool stores outside results folders | accepted; amended by [ADR-021](decisions/0021-user-environment.md), [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) | 2026-10-19 |
 | [ADR-016](#adr-016-geometry-file-as-an-area) | Geometry file as an area | accepted; amends ADR-001, ADR-004 | 2026-10-19 |
 | [ADR-017](#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition) | All of IMGWTools in v0.1 and two-stage recognition | accepted; amends ADR-001, ADR-004; erratum 1 (projects removed, Nogat ECO-054), erratum 2 (task name extractor removed) | 2026-10-19 |
 | [ADR-018](#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03) | MCP: tools via the Python API, Retman server in v0.3 | accepted | 2026-10-19 |
-| [ADR-019](#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs) | Static manifests and `retman-scaffold` from tool catalogs | accepted; amended by ADR-022 | 2026-10-19 |
+| [ADR-019](#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs) | Static manifests and `retman-scaffold` from tool catalogs | accepted; amended by [ADR-022](decisions/0022-agent-interfaces.md) | 2026-10-19 |
 | [ADR-020](decisions/0020-error-registry.md) | Adopt the shared error registry | accepted | 2026-10-24 |
-| [ADR-021](decisions/0021-user-environment.md) | User environment: `[retman]` in `nogat.toml`, variables and user directories | accepted; amends ADR-010, ADR-015; amended by ADR-034; erratum 2 (the option layer of ADR-022) | 2026-10-24 |
+| [ADR-021](decisions/0021-user-environment.md) | User environment: `[retman]` in `nogat.toml`, variables and user directories | accepted; amends ADR-010, ADR-015; amended by [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md); erratum 2 (the option layer of [ADR-022](decisions/0022-agent-interfaces.md)) | 2026-10-24 |
 | [ADR-022](decisions/0022-agent-interfaces.md) | Agent interfaces: one command catalog, one `retman` executable | accepted; amends ADR-011, ADR-019 | 2026-10-24 |
 | [ADR-023](decisions/0023-structure-gate-ci-and-log.md) | Repository structure, quality gate, CI, test tree and technical log | accepted; erratum 2 (the pins on GitHub, CI runs), erratum 3 (the pin of the release set `candidate-4`) | 2026-10-24 |
-| [ADR-024](decisions/0024-imgwtools-data-output.md) | IMGWTools data output: plain files or a store, called as the tool defines them | accepted; amends ADR-012; amended by ADR-025, ADR-034; erratum 1 (REL-5.6 ranges, pin `97c1057`), erratum 2 (the Kartograf pin), erratum 8 (the pin of the release sets, the repository renamed), erratum 9 (the pin of the release set `candidate-4`, two roots) | 2026-10-25 |
-| [ADR-025](decisions/0025-kartograf-data-output.md) | Kartograf data output: one store root, the registry codes, the marker states judged by Retman | accepted; amends ADR-012, ADR-024; erratum 7 (the pin of the release set `candidate-2`), erratum 8 (the pin of the release set `candidate-4`) | 2026-10-25 |
+| [ADR-024](decisions/0024-imgwtools-data-output.md) | IMGWTools data output: plain files or a store, called as the tool defines them | accepted; amends ADR-012; amended by [ADR-025](decisions/0025-kartograf-data-output.md), [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md); erratum 1 (REL-5.6 ranges, pin `97c1057`), erratum 2 (the Kartograf pin), erratum 8 (the pin of the release sets, the repository renamed), erratum 9 (the pin of the release set `candidate-4`, two roots) | 2026-10-25 |
+| [ADR-025](decisions/0025-kartograf-data-output.md) | Kartograf data output: one store root, the registry codes, the marker states judged by Retman | accepted; amends ADR-012, [ADR-024](decisions/0024-imgwtools-data-output.md); erratum 7 (the pin of the release set `candidate-2`), erratum 8 (the pin of the release set `candidate-4`) | 2026-10-25 |
 | [ADR-026](decisions/0026-bare-probability-number-asks.md) | A bare probability number always asks | accepted | 2026-10-11 |
 | [ADR-027](decisions/0027-no-execution-without-confirmation-in-0x.md) | No execution without confirmation in 0.x | accepted | 2026-10-11 |
 | [ADR-028](decisions/0028-eval-in-the-base-package.md) | The evaluation runner and its command set in the base package | accepted | 2026-10-11 |
@@ -62,7 +62,7 @@ ADR-x`); each relation is recorded on both sides.
 | [ADR-031](decisions/0031-lf-line-endings.md) | LF line endings in every file | accepted | 2026-10-11 |
 | [ADR-032](decisions/0032-repository-on-github.md) | Repository `github.com/Daldek/Retman` | accepted | 2026-10-11 |
 | [ADR-033](decisions/0033-provider-attribution-passed-on.md) | The providers' attribution of the tools is passed on into every result and table | accepted; erratum 1 (DEV §20 after Nogat ECO-065 and ECO-068), erratum 2 (the order of DEV-20.4), erratum 3 (the pins of `candidate-4` emit the lines) | 2026-11-13 |
-| [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) | The raw and data roots of Obserwator: two settings, routed by command | accepted; amends ADR-015, ADR-021, ADR-024 | 2026-11-14 |
+| [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) | The raw and data roots of Obserwator: two settings, routed by command | accepted; amends ADR-015, [ADR-021](decisions/0021-user-environment.md), [ADR-024](decisions/0024-imgwtools-data-output.md) | 2026-11-14 |
 
 ---
 
@@ -71,7 +71,7 @@ ADR-x`); each relation is recorded on both sides.
 **Date:** 2026-10-11
 **Status:** accepted; amended by ADR-016 (2026-10-19, geometry file), ADR-017 (2026-10-19, IMGWTools operations)
 
-**Context:** PRD 7.2 required a list of the first operations; without it, no manifests,
+**Context:** [PRD 7.2](PRD.md#72-operations-in-v01) required a list of the first operations; without it, no manifests,
 handlers or test set could be created. The author chose Kartograf v0.7.2 as the first
 tool for checking Retman's capabilities.
 
@@ -86,10 +86,10 @@ tool for checking Retman's capabilities.
 **Decision:** A, B, C and E. Area in the command: sheet code (godło), rectangle in PL-1992
 coordinates, rectangle in WGS84 degrees, geometry file (SHP/GPKG).
 
-**Consequences:** PRD 7.2 gets its list; the PRD 7.1 requirement "from at least two tools"
+**Consequences:** [PRD 7.2](PRD.md#72-operations-in-v01) gets its list; the PRD 7.1 requirement "from at least two tools"
 remains — the operation of the second tool is to be determined. Extractors are needed for
 the sheet code, the rectangle (with coordinate system recognition), the TERYT code and paths
-(ARCHITECTURE 3.1).
+([ARCHITECTURE 3.1](ARCHITECTURE.md#31-modules)).
 
 **Erratum 1 (2026-10-19, Kartograf 0.8.0):** in 0.8.0, operations A–E call Kartograf's command
 layer (ADR-013), not the functions listed; `LandCoverManager` and `download_pl_cutout` in their
@@ -104,7 +104,7 @@ second tool — ADR-017.
 **Status:** accepted
 
 **Context:** Kartograf 0.7.2 requires Python ≥ 3.12, and the tools must run in the same
-environment as Retman (PRD N-09, ARCHITECTURE 9.4). Retman was going to require ≥ 3.11.
+environment as Retman ([PRD](PRD.md) N-09, [ARCHITECTURE 9.4](ARCHITECTURE.md#94-installation-n-09-w-14)). Retman was going to require ≥ 3.11.
 
 **Options:**
 - A) raise Retman to ≥ 3.12 — a single environment with no exceptions,
@@ -112,7 +112,7 @@ environment as Retman (PRD N-09, ARCHITECTURE 9.4). Retman was going to require 
 
 **Decision:** A.
 
-**Consequences:** `requires-python = ">=3.12"`; changed ARCHITECTURE 9.2, 9.3,
+**Consequences:** `requires-python = ">=3.12"`; changed [ARCHITECTURE 9.2](ARCHITECTURE.md#92-systems-and-hardware-n-06-n-09), 9.3,
 README, CLAUDE.md and the former developer standards (today DEV-6.1, DEV-7.1, DEV-7.3).
 
 ---
@@ -122,7 +122,7 @@ README, CLAUDE.md and the former developer standards (today DEV-6.1, DEV-7.1, DE
 **Date:** 2026-10-11
 **Status:** accepted; amended by ADR-012 (2026-10-19, the version range and the pinning of ADR-012 replace those of this ADR)
 
-**Context:** The manifest states the supported version range of the tool (ARCHITECTURE 3.2.7),
+**Context:** The manifest states the supported version range of the tool ([ARCHITECTURE 3.2.7](ARCHITECTURE.md#327-versions-and-conformance)),
 and the handler tests need the real tool in `.venv`. Retman has no extras that install
 tools (ARCHITECTURE 9.3).
 
@@ -150,7 +150,7 @@ branch need not match the release).
 **Date:** 2026-10-11
 **Status:** accepted; amended by ADR-016 (2026-10-19), ADR-017 (2026-10-19): new data kinds
 
-**Context:** ARCHITECTURE 12 item 7 — the list of data kinds was open. The operations
+**Context:** [ARCHITECTURE 12](ARCHITECTURE.md#12-open-technical-issues) item 7 — the list of data kinds was open. The operations
 from ADR-001 return DEM (NMT) and DSM (NMPT) rasters, orthophotos and BDOT10k vectors.
 
 **Options:**
@@ -161,7 +161,7 @@ from ADR-001 return DEM (NMT) and DSM (NMPT) rasters, orthophotos and BDOT10k ve
 **Decision:** A. The file format is whatever Kartograf returns (Retman does not convert files);
 the kind validator checks the file extension and header, without geospatial libraries.
 
-**Consequences:** ARCHITECTURE 3.2.6 gets a table of Kartograf kinds; one result may
+**Consequences:** [ARCHITECTURE 3.2.6](ARCHITECTURE.md#326-registry-of-data-kinds-kind) gets a table of Kartograf kinds; one result may
 have several files of the same kind (map sheets). The list for the remaining tools stays open.
 
 **Erratum 1 (2026-10-19, Kartograf 0.8.0 and IMGWTools 3.0.0):** new kinds `dem_archive`
@@ -175,7 +175,7 @@ have several files of the same kind (map sheets). The list for the remaining too
 **Date:** 2026-10-11
 **Status:** accepted
 
-**Context:** The core dependencies are only an HTTP client (ARCHITECTURE 9.3); backends
+**Context:** The core dependencies are only an HTTP client ([ARCHITECTURE 9.3](ARCHITECTURE.md#93-package-n-08)); backends
 need explicit timeouts and offline tests on recorded responses (DEV-10.2, DEV-13.2).
 
 **Options:**
@@ -197,7 +197,7 @@ need explicit timeouts and offline tests on recorded responses (DEV-10.2, DEV-13
 
 **Context:** The Kartograf manifest (ADR-001) had default values for the DEM (NMT) resolution
 (1 m), the vertical reference system (EVRF2007) and the BDOT10k format (GeoPackage). While writing
-the `retman-eval` specification (`docs/specs/2026-10-11-retman-eval.md`) it had to be settled
+the `retman-eval` specification ([`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md)) it had to be settled
 whether a question about such a parameter is an error or an unnecessary cost.
 
 **Options:**
@@ -244,7 +244,7 @@ short names.
 and `options.<key>.description`; `unspecified` is never shown, so it has only
 `description`. Manifest validation requires both fields. The user's answer in their own words
 is also matched by the model against descriptions (of options and operations), not labels.
-ARCHITECTURE 4.2, 13.1.
+[ARCHITECTURE 4.2](ARCHITECTURE.md#42-texts-for-the-user-and-the-model-translation-files), 13.1.
 
 ---
 
@@ -254,7 +254,7 @@ ARCHITECTURE 4.2, 13.1.
 **Status:** accepted
 
 **Context:** The first `retman-eval` run with Bielik 11B
-(`docs/research/2026-10-12-bielik-11b-retman-eval.md`): the model chose "not specified" for
+([`docs/research/2026-10-12-bielik-11b-retman-eval.md`](research/2026-10-12-bielik-11b-retman-eval.md)): the model chose "not specified" for
 the data kind in 17/34 commands, despite "NMT"/"DSM" in the text. The model received the same
 question as the user ("Czy wycinek ma zawierać NMT (teren) czy NMPT (pokrycie terenu)?" —
 "Should the cutout contain DEM (terrain) or DSM (land cover)?").
@@ -275,7 +275,7 @@ under consideration for the result coordinate system (`target_crs`), which A doe
 (required by manifest validation); the pipeline uses it when deciding from the command and when
 handling an answer in the user's own words, while the user question (`question`) is used only in the terminal
 and in the journal. The operation question (`dialog.operation`) is unchanged. With the basal backend
-it needs to be checked whether its calibration fits such wording. ARCHITECTURE 3.3.1, 4.2,
+it needs to be checked whether its calibration fits such wording. [ARCHITECTURE 3.3.1](ARCHITECTURE.md#331-two-roles-of-the-model), 4.2,
 13.1.
 
 ---
@@ -286,7 +286,7 @@ it needs to be checked whether its calibration fits such wording. ARCHITECTURE 3
 **Status:** accepted
 
 **Context:** In the `retman-eval` runs with Bielik 11B
-(`docs/research/2026-10-12-bielik-11b-retman-eval.md`) the only wrong decisions accepted without
+([`docs/research/2026-10-12-bielik-11b-retman-eval.md`](research/2026-10-12-bielik-11b-retman-eval.md)) the only wrong decisions accepted without
 a question concerned `target_crs`: the model took the coordinate system given for the input
 rectangle ("… 382100 PL-1992") as the result coordinate system with confidence up to 0.97.
 Neither the option description nor `model_question` (ADR-008) fixed this — the error comes from
@@ -297,7 +297,7 @@ the role of the code in the sentence.
 - B) as A, and when the code recognises nothing — the model,
 - C) leave the model with a threshold so high that such cases always end with a question.
 
-**Decision:** A (author's choice). Numbers and codes are read by code (ARCHITECTURE 1.1); the
+**Decision:** A (author's choice). Numbers and codes are read by code ([ARCHITECTURE 1.1](ARCHITECTURE.md#11-principles)); the
 model confuses roles with high confidence, so path B would bring back silent guessing.
 
 **Consequences:** extractor `retman/extractors/crs.py`: names and codes of coordinate systems
@@ -309,7 +309,7 @@ rectangle = input), from words before the mention ("wynik", "do", "przelicz", "z
 rectangle's numbers. Text without Polish diacritics and case-insensitive; one typo tolerated in
 words of 5 letters or more, short words and codes — exact match (a typo in a code ends with a
 question). The answer to the question is read by a separate function (the bare code "2180" is
-enough). Manifest schema: `choice` with `extractor` and `option_values` (ARCHITECTURE 4.3);
+enough). Manifest schema: `choice` with `extractor` and `option_values` ([ARCHITECTURE 4.3](ARCHITECTURE.md#43-parameter-types-and-operation-fields));
 validation requires only user-facing texts for it. Kartograf:
 `download_elevation_cutout.target_crs`.
 
@@ -318,10 +318,10 @@ validation requires only user-facing texts for it. Kartograf:
 ## ADR-010: Command set from all projects
 
 **Date:** 2026-10-12
-**Status:** accepted; amended by ADR-011 (2026-10-12, handing over the set and drafting entries for `retman eval run`), ADR-021 (2026-10-24, the table `[retman.privacy]` and the file under `data_dir` replace those of this ADR)
+**Status:** accepted; amended by ADR-011 (2026-10-12, handing over the set and drafting entries for `retman eval run`), [ADR-021](decisions/0021-user-environment.md) (2026-10-24, the table `[retman.privacy]` and the file under `data_dir` replace those of this ADR)
 
 **Context:** `[privacy] collect_commands` existed in the configuration without a defined
-behaviour (storage location "—" in ARCHITECTURE 5.4). The author wants to evaluate command
+behaviour (storage location "—" in [ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15)). The author wants to evaluate command
 recognition based on work with Retman and build a test set from it. The project journal stays
 in the project folder and did not contain the model's decisions for plans that were not
 executed.
@@ -338,7 +338,7 @@ model decisions with confidence, the changed value) and with an "out of scope" e
 `retman init`, no hidden default value, N-11); `init_config(…,
 collect_commands=)`; an entry after every planning result (for an approved plan — after
 execution, with its result), without the server address and local paths; `retman-eval` does not
-collect. ARCHITECTURE 5.4, 9.1, chapter 10. Open: how the set is handed over to the author
+collect. [ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15), 9.1, chapter 10. Open: how the set is handed over to the author
 (separate, explicit consent, never automatically) and the step "set → draft of `retman-eval`
 entries".
 
@@ -347,11 +347,11 @@ entries".
 ## ADR-011: Exporting the command set and drafting `retman-eval` entries
 
 **Date:** 2026-10-12
-**Status:** accepted; amends ADR-010; amended by ADR-022 (2026-10-24, command layout: `retman-eval` is `retman eval run`). **Implementation deferred** (author's decision, 2026-10-12).
+**Status:** accepted; amends ADR-010; amended by [ADR-022](decisions/0022-agent-interfaces.md) (2026-10-24, command layout: `retman-eval` is `retman eval run`). **Implementation deferred** (author's decision, 2026-10-12).
 
 **Context:** ADR-010 left two questions open: how the user hands the command set over to the
-author (never automatically, ARCHITECTURE chapter 10) and how full entries of the set become
-test set entries for `retman-eval` (spec `docs/specs/2026-10-11-retman-eval.md`).
+author (never automatically, [ARCHITECTURE](ARCHITECTURE.md) chapter 10) and how full entries of the set become
+test set entries for `retman-eval` (spec [`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md)).
 
 **Options:**
 - handover: A) export to a file and manual sending by the user (e-mail, private channel);
@@ -385,8 +385,8 @@ was uncertain or wrong); a rejected, modified or cancelled plan → `review`; "o
 unreviewed `review` field is rejected by the set validation (`retman/eval/dataset.py`).
 
 **Consequences (at implementation):** draft code next to the set validation
-(`retman/eval/dataset.py`), a command in the CLI; ARCHITECTURE 5.4 and 7.1 (command list),
-USAGE 6.4, the `retman-eval` specification section 2 (`review` field, `collected` tag). To
+(`retman/eval/dataset.py`), a command in the CLI; [ARCHITECTURE 5.4](ARCHITECTURE.md#54-project-journal-and-audit-trail-w-15) and 7.1 (command list),
+[USAGE 6.4](USAGE.md#64-command-set-optional), the `retman-eval` specification section 2 (`review` field, `collected` tag). To
 be settled at implementation: whether the export can anonymise entries (e.g. skip selected
 ones), given that coordinates are needed for the tests.
 
@@ -395,10 +395,10 @@ ones), given that coordinates are needed for the tests.
 ## ADR-012: Kartograf 0.8.0 and IMGWTools 3.0.0
 
 **Date:** 2026-10-19
-**Status:** accepted; amends ADR-003 (version ranges, pinning) and ADR-006; amended by ADR-024 (2026-10-25, the IMGWTools pin), ADR-025 (2026-10-25, the Kartograf pin)
+**Status:** accepted; amends ADR-003 (version ranges, pinning) and ADR-006; amended by [ADR-024](decisions/0024-imgwtools-data-output.md) (2026-10-25, the IMGWTools pin), [ADR-025](decisions/0025-kartograf-data-output.md) (2026-10-25, the Kartograf pin)
 
 **Context:** The author releases Kartograf 0.8.0 and IMGWTools 3.0.0 with breaking API changes
-(`docs/research/2026-10-19-kartograf-0.8.0-imgwtools-3.0.0-wplyw.md`). On Kartograf 0.8.0
+([`docs/research/2026-10-19-kartograf-0.8.0-imgwtools-3.0.0-wplyw.md`](research/2026-10-19-kartograf-0.8.0-imgwtools-3.0.0-wplyw.md)). On Kartograf 0.8.0
 all four adapter operations stopped working; IMGWTools 2.x had no adapter.
 
 **Options:**
@@ -416,20 +416,20 @@ required value (author): DSM (NMPT) resolution and vertical reference system, or
 
 **Consequences:** once the `v0.8.0` and `v3.0.0` tags are pushed, the `tools` group switches to tags.
 Completeness of the resolutions is guarded by the coverage check (ADR-019). Details:
-`docs/research/2026-10-19-kartograf-0.8.0-migracja.md`, `…-imgwtools-3.0.0-operacje.md`.
+[`docs/research/2026-10-19-kartograf-0.8.0-migracja.md`](research/2026-10-19-kartograf-0.8.0-migracja.md), `…-imgwtools-3.0.0-operacje.md`.
 
-**Erratum 1 (2026-10-25, IMGWTools data output, ADR-024):** the IMGWTools pin of the decision,
+**Erratum 1 (2026-10-25, IMGWTools data output, [ADR-024](decisions/0024-imgwtools-data-output.md)):** the IMGWTools pin of the decision,
 `cb6af4f` (`origin/slave`), is replaced by `08f1a7b`, the head of the IMGWTools branch
 `feature/data-output`. That commit is not pushed, so the rule "pin the pushed commits" holds for
 Kartograf only, until the author pushes IMGWTools. The ranges and the other decisions stand.
 
-**Erratum 2 (2026-10-25, REL-5.6, ADR-024 erratum 1):** while the `tools` group pins commits, the
+**Erratum 2 (2026-10-25, REL-5.6, [ADR-024](decisions/0024-imgwtools-data-output.md) erratum 1):** while the `tools` group pins commits, the
 ranges admit the development versions of the pending releases: Kartograf `>=0.8.0.dev0,<0.9` and
 IMGWTools `>=3.0.0.dev0,<4`, tested with `packaging` and `prereleases=True`; the release change
 that puts the tags in place of the commits narrows them to `>=0.8.0,<0.9` and `>=3.0.0,<4`. The
 IMGWTools pin is `97c1057` now.
 
-**Erratum 3 (2026-10-25, Kartograf data output, ADR-025):** the Kartograf pin of the decision,
+**Erratum 3 (2026-10-25, Kartograf data output, [ADR-025](decisions/0025-kartograf-data-output.md)):** the Kartograf pin of the decision,
 `b8971fda` (`origin/develop`), is replaced by `d6c0ca69`, the head of the Kartograf branch
 `feature/data-output`. That commit is not pushed either, so the rule "pin the pushed commits" holds
 for neither tool until the author pushes both (erratum 1 said Kartograf only). The ranges and the
@@ -464,8 +464,8 @@ availability check. Exception: orthophoto with colour via `GugikOrtoProvider` + 
 Messages: Retman texts per the tool's error code (`[errors.<code>]`), the tool's text as
 `{detail}`; data quality and licence warnings verbatim.
 
-**Consequences:** ARCHITECTURE 3.2, 4.1, 4.3; tests via `FakeToolClient` and recorded tool
-documents. Study: `docs/research/2026-10-19-integracja-narzedzi.md`.
+**Consequences:** [ARCHITECTURE 3.2](ARCHITECTURE.md#32-adapters-how-retman-connects-to-the-tools-n-03-w-06), 4.1, 4.3; tests via `FakeToolClient` and recorded tool
+documents. Study: [`docs/research/2026-10-19-integracja-narzedzi.md`](research/2026-10-19-integracja-narzedzi.md).
 
 ---
 
@@ -488,15 +488,15 @@ plan rows; a rejection by the tool reopens the indicated parameters (`Plan.reope
 one-off), the report is informational only, does not change the plan, does not take a result
 number; a `check` event in the journal.
 
-**Consequences:** PRD N-12, W-17; ARCHITECTURE 2, 6.3–6.5, 5.4. Research:
-`docs/research/2026-10-19-sprawdzanie-dostepnosci.md`.
+**Consequences:** [PRD](PRD.md) N-12, W-17; [ARCHITECTURE 2](ARCHITECTURE.md#2-how-it-works), 6.3–6.5, 5.4. Research:
+[`docs/research/2026-10-19-sprawdzanie-dostepnosci.md`](research/2026-10-19-sprawdzanie-dostepnosci.md).
 
 ---
 
 ## ADR-015: Tool stores outside results folders
 
 **Date:** 2026-10-19
-**Status:** accepted; amended by ADR-021 (2026-10-24, the settings file `nogat.toml` and the default paths of stores and cache replace those of this ADR), ADR-034 (2026-11-14, Obserwator keeps two roots: `store_dir` is its data root, `raw_store_dir` its raw root)
+**Status:** accepted; amended by [ADR-021](decisions/0021-user-environment.md) (2026-10-24, the settings file `nogat.toml` and the default paths of stores and cache replace those of this ADR), [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) (2026-11-14, Obserwator keeps two roots: `store_dir` is its data root, `raw_store_dir` its raw root)
 
 **Context:** Kartograf 0.8.0 writes to a version store (immutable versions, sidecars, hard
 links), IMGWTools 3.0.0 to its own store. Author: the IMGW store next to the Kartograf store
@@ -511,7 +511,7 @@ files by absolute path and SHA-256; exported files go to the result folder.
 `retman doctor` checks the stores and hard links (IMGW write probe with `--deep`).
 
 **Consequences:** configurations without `[tools.*]` are rejected (`retman init` from scratch
-or adding the section); ARCHITECTURE 3.2.4, 5.4, 7.2, 9.1.
+or adding the section); [ARCHITECTURE 3.2.4](ARCHITECTURE.md#324-calls-handler-preview-and-check), 5.4, 7.2, 9.1.
 
 ---
 
@@ -533,8 +533,8 @@ operation in the plan (preview: envelope, number of map sheets). Orthophoto acce
 sheet codes (godło) (ADR-013). Data kind `area_geometry`; SHA-256 of the file in the audit
 trail.
 
-**Consequences:** ARCHITECTURE 3.2.6, 4.3, 6.1. Research:
-`docs/research/2026-10-19-plik-geometrii.md`.
+**Consequences:** [ARCHITECTURE 3.2.6](ARCHITECTURE.md#326-registry-of-data-kinds-kind), 4.3, 6.1. Research:
+[`docs/research/2026-10-19-plik-geometrii.md`](research/2026-10-19-plik-geometrii.md).
 
 ---
 
@@ -543,7 +543,7 @@ trail.
 **Date:** 2026-10-19
 **Status:** accepted; amends ADR-001 and ADR-004
 
-**Context:** PRD 7.1 requires operations from at least two tools. Author: "all of IMGW goes into
+**Context:** [PRD 7.1](PRD.md#71-in-scope-for-v01) requires operations from at least two tools. Author: "all of IMGW goes into
 v0.1", along with ČHMÚ.
 
 **Options:** A) a few IMGWTools operations; B) all user-facing capabilities of the IMGWTools
@@ -556,8 +556,8 @@ options per step, `[categories.<id>]` in `pl.toml`). New extractors: station (of
 store catalog), years, period, year kind (always a question), point, grid cell, probability,
 duration, variables, task name. 13 new data kinds.
 
-**Consequences:** PRD 7.2; ARCHITECTURE 3.1, 3.2.6, 3.4, 4.4, 6.1. Research:
-`docs/research/2026-10-19-imgwtools-3.0.0-operacje.md`.
+**Consequences:** [PRD 7.2](PRD.md#72-operations-in-v01); [ARCHITECTURE 3.1](ARCHITECTURE.md#31-modules), 3.2.6, 3.4, 4.4, 6.1. Research:
+[`docs/research/2026-10-19-imgwtools-3.0.0-operacje.md`](research/2026-10-19-imgwtools-3.0.0-operacje.md).
 
 **Erratum 1 (2026-10-31, Nogat ECO-054):** IMGWTools keeps no projects any more (they belong
 to Archiwista), so the category "data projects" and its seven operations are removed: 19
@@ -565,7 +565,7 @@ operations in 5 categories. With 24 operations of both tools, recognition stays 
 
 **Erratum 2 (2026-10-31, Nogat ECO-054):** the task name extractor (`identifier`) goes too: its
 only user was the task of an IMGWTools project, so no operation reads a task name any more
-(ARCHITECTURE 4.4).
+([ARCHITECTURE 4.4](ARCHITECTURE.md#44-probability-and-return-period-w-08)).
 
 ---
 
@@ -585,15 +585,15 @@ packages, harder W-05 and tests); C in v0.3 as an optional extra `retman[mcp]`, 
 confirmation via elicitation and refusal to execute when the client cannot do that. No MCP code,
 dependencies or configuration in v0.1.
 
-**Consequences:** ARCHITECTURE 3.2.1, 7.5, 9.3, 11, 12; PRD 9. Research:
-`docs/research/2026-10-19-mcp.md`.
+**Consequences:** [ARCHITECTURE 3.2.1](ARCHITECTURE.md#321-principle-the-tools-know-nothing-about-retman), 7.5, 9.3, 11, 12; [PRD 9](PRD.md#9-releases). Research:
+[`docs/research/2026-10-19-mcp.md`](research/2026-10-19-mcp.md).
 
 ---
 
 ## ADR-019: Static manifests and `retman-scaffold` from tool catalogs
 
 **Date:** 2026-10-19
-**Status:** accepted; amended by ADR-022 (2026-10-24, command layout: `retman-scaffold` is `retman scaffold`)
+**Status:** accepted; amended by [ADR-022](decisions/0022-agent-interfaces.md) (2026-10-24, command layout: `retman-scaffold` is `retman scaffold`)
 
 **Context:** The author wants support for all resolutions; tool catalogs describe options in a
 machine-readable way. `retman-scaffold` was in the gate but did not exist. Resolution delegated.
@@ -607,8 +607,8 @@ manifest + drift check.
 `validate_command` offline, coverage check (every tool value offered or in `excluded`), network
 effects, error code texts (X1–X10). A light version in `retman doctor`.
 
-**Consequences:** ARCHITECTURE 3.2.3, 3.2.7, 8.3, 13. Research:
-`docs/research/2026-10-19-integracja-narzedzi.md` (chapters 2–3).
+**Consequences:** [ARCHITECTURE 3.2.3](ARCHITECTURE.md#323-role-of-catalogs-and-tool-documentation), 3.2.7, 8.3, 13. Research:
+[`docs/research/2026-10-19-integracja-narzedzi.md`](research/2026-10-19-integracja-narzedzi.md) (chapters 2–3).
 
 ---
 
