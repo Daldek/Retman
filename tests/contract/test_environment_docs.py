@@ -1,4 +1,4 @@
-"""Every variable Retman reads is documented where DEV-18.3 wants it."""
+"""Every variable Retman reads is documented in the user guide (DEV-18.3)."""
 
 import re
 from pathlib import Path
@@ -23,8 +23,8 @@ def test_env_example_lists_exactly_the_variables_retman_reads() -> None:
     assert listed == variables()
 
 
-def test_readme_lists_every_variable() -> None:
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+def test_the_user_guide_lists_every_variable() -> None:
+    text = (ROOT / "docs" / "USAGE.md").read_text(encoding="utf-8")
 
     missing = sorted(name for name in variables() if f"`{name}`" not in text)
 
