@@ -1,7 +1,7 @@
 """The Obserwator operations 1–11: stations, live data, PMAXTP and station series.
 
 Categories ``obserwator_catalog``, ``obserwator_current``, ``obserwator_pmaxtp``
-and ``obserwator_series`` (research-imgw 2 and 5.3). The manifest of the tool lists
+and ``obserwator_series``. The manifest of the tool lists
 ``OPERATIONS`` among its own; the archive operations live in ``ops_archives``.
 Nothing here imports the tool.
 """

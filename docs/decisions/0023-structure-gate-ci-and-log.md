@@ -72,25 +72,23 @@ but no code wrote. Release 0.1.0 is not tagged, so no step needs a migration pat
   names it with the other commands.
 - The conformance tests need the pinned tools in the environment, so the gate needs network
   access once to fetch the two commits; the pins become tags when Kartograf 0.8.0 and
-  IMGWTools 3.0.0 are tagged (REL-5.3, [PROGRESS](../PROGRESS.md) Next 3).
-- Moving a test module off the mypy list is the way to retire the deviation; [PROGRESS](../PROGRESS.md) keeps no
-  separate item for it.
+  IMGWTools 3.0.0 are tagged (REL-5.3).
+- Moving a test module off the mypy list is the way to retire the deviation.
 - The first CI run, on a pushed branch, may find platform differences (hard links on Windows
-  and macOS stores); [PROGRESS](../PROGRESS.md) Next 5 lists it.
+  and macOS stores).
 - [ARCHITECTURE 3.1](../ARCHITECTURE.md#31-modules) (modules) and 5.4 (journal and log) follow the layout and the stderr log.
 
 ## Errata
 
 **Erratum 1 (2026-10-25, IMGWTools data output, [ADR-024](0024-imgwtools-data-output.md)):** the second consequence needs a
 caveat: the IMGWTools commit of the `tools` group (`08f1a7b`) is not pushed, so the gate fetches
-it only on a machine whose uv git cache holds it, until the author pushes IMGWTools.
+it only on a machine whose uv git cache holds it, until IMGWTools is pushed.
 
 **Erratum 2 (2026-11-14, Nogat release set `candidate-2`):** the caveat of erratum 1 no longer
 holds: the `tools` group pins Kartograf, Obserwator (formerly IMGWTools) and Hydrolog at their
 members of the release set `candidate-2`, all on GitHub. The workflows of item 3 run since
 `develop` was pushed (2026-11-03); every run failed on macOS and Windows until pull request #1
-(2026-11-11), and `live.yml` has not run: it is on `develop` only, and schedules run from `main`
-([PROGRESS](../PROGRESS.md)).
+(2026-11-11), and `live.yml` has not run: it is on `develop` only, and schedules run from `main`.
 
 **Erratum 3 (2026-11-14, Nogat release set `candidate-4`):** the `tools` group pins the members
 of the release set `candidate-4`, all on GitHub: Kartograf `c9afdd3f`, Obserwator `0394af7c` and

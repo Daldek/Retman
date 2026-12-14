@@ -98,7 +98,7 @@ runs (`retman-output/`, ARCHITECTURE 5.1) and reads its settings from `nogat.tom
 hand in a separate project folder outside the repository, in a folder the user names, for
 example `<data folder>/retman/<YYYY-MM-DD>-<goal>/`; if none is available, stop and ask. Never
 run it in the repository (`retman-output/` is git-ignored as a safety net). Reports of model runs
-and timing measurements go into the plan they belong to (`docs/plans/`), dated in the name.
+and timing measurements go into the plan they belong to, dated in the name.
 
 Tests (DEV-10; they are offline and never touch the real `nogat.toml` or a real project folder):
 
@@ -150,26 +150,23 @@ tests/{unit,integration,contract,fixtures}; scripts/; schemas/nogat/ (copies of 
 
 | For | Read |
 |---|---|
-| Current state, next steps, open questions | [docs/PROGRESS.md](docs/PROGRESS.md) |
 | Using Retman: CLI, Python, examples | [README.md](README.md), [docs/USAGE.md](docs/USAGE.md) |
 | Problem, users, scenarios, requirements `W-xx`, `N-xx`, scope | [docs/PRD.md](docs/PRD.md) |
 | Design: modules, adapters, models, recognition, dialog, settings, security | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | New operation, data kind, backend or extractor (checklists) | ARCHITECTURE 13 |
 | Why it is the way it is | [docs/DECISIONS.md](docs/DECISIONS.md), `docs/decisions/` |
 | Changes for users | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
-| Plans of changes to interfaces or several modules | `docs/plans/` (none yet) |
-| Component specifications and research of the first sessions (read only) | `docs/specs/`, `docs/research/` |
 | The commands and the guide for agents | `AGENTS.md`, `llms.txt` (generated) |
 
 ## Session workflow
 
-Start (DEV-17.1): read this file and `docs/PROGRESS.md`, run `git status` and
-`git log --oneline -10`, confirm the branch, list the open GitHub issues labelled `request`.
-A change to a public interface or across more than one module starts with a plan
-`docs/plans/YYYY-MM-DD-slug.md`, and code starts after its `Approved: YYYY-MM-DD` line
-(DEV-17.4); `docs/specs/` and `docs/research/` take no new files. Decisions with alternatives
-are ADRs (DEV-17.2). End (DEV-17.3): update `docs/PROGRESS.md` before the last commit. Change
-only this repository (DEV-17.5).
+Start (DEV-17.1): this file, the progress note, `git status`, `git log --oneline -10`;
+confirm the branch, list the open GitHub issues labelled `request`. The progress note and the
+plans are kept outside the repository (ECO-116); the host's local agent configuration says
+where. Work on a topic branch from `develop` (DEV-3.1). A change to a public interface or
+across more than one module starts with a plan, and code starts after its `Approved:
+YYYY-MM-DD` line (DEV-17.4). Decisions with alternatives are ADRs (DEV-17.2). End: update the
+progress note (DEV-17.3) and the CHANGELOG (DOC-7.2). Change only this repository (DEV-17.5).
 
 A new operation, kind, backend or extractor follows the checklists of ARCHITECTURE 13; a new
 command is an operation in `src/retman/operations/`, its `Command` in the catalog, its Polish
@@ -182,7 +179,7 @@ Registry entry:
 [ecosystem.yaml](https://github.com/Daldek/Nogat/blob/main/ecosystem.yaml) (Retman). Retman
 consumes Kartograf, Obserwator and Hydrolog through their Python libraries; Hydrograf is
 planned (PRD roadmap). No tool imports Retman. A change that spans projects is planned in Nogat
-(DEV-3.4); PROGRESS Next 2 records the calls migrated to the producers' data output (DEV §19).
+(DEV-3.4).
 
 ## Deviations
 

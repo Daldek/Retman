@@ -2588,7 +2588,7 @@ a GPU. The results go into the documentation as guidance for model selection ([P
   backend is a plain HTTP request, without the client from the `basal` package (section 3.3.2).
 - **Distribution via GitHub for now.** Retman is installed from the repository, e.g.
   `uv tool install git+https://github.com/Daldek/Retman` (details: section 9.4). Publication on PyPI as
-  `nogat-retman` is phase 6 of the Nogat adoption plan and needs the author's approval ([PROGRESS](PROGRESS.md)).
+  `nogat-retman` is phase 6 of the Nogat adoption plan.
 - Tool descriptions are built into Retman (`src/retman/tools/`). **Retman never installs anything
   on its own.** The user installs the tools together with Retman, in the same environment
   (section 9.4), and from the easy release also on the explicit `retman add-tool` command (with
@@ -2599,8 +2599,8 @@ a GPU. The results go into the documentation as guidance for model selection ([P
   a dependency of the user's environment. Until the tags `v0.8.0` (Kartograf) and `v3.0.0`
   (Obserwator) it pins commits: Kartograf `c9afdd3f` and Hydrolog `9e2cb618`, members of the Nogat
   release set `candidate-4`, and Obserwator with the `store` extra at its `develop` commit
-  `3816b3c6` (the synoptic, warning-archive and actinometric datasets), all on GitHub
-  ([PROGRESS](PROGRESS.md) Next 3); after release it switches to tags ([ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-024](decisions/0024-imgwtools-data-output.md)). The Obserwator `store`
+  `3816b3c6` (the synoptic, warning-archive and actinometric datasets), all on GitHub;
+  after release it switches to tags ([ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-024](decisions/0024-imgwtools-data-output.md)). The Obserwator `store`
   extra installs `pyarrow` (time series are Parquet files).
 - Retman **has no extras that install tools** (`retman[hydrograf]` etc.). Dependencies pointing
   directly to Git repositories would force fixed versions instead of ranges and would block any
@@ -2798,8 +2798,7 @@ in which version.
 9. **LM Studio as model server** — whether its API returns `logprobs` and supports structured
    responses (list of allowed values). The quality of generative model decisions depends on this
    (section 3.3.3). Checked 2026-10-11 for Bielik 11B and 4.5B (MLX): `logprobs`
-   and enumeration in `json_schema` work; Qwen not tested
-   ([`docs/research/2026-10-11-lm-studio-openai-compatible.md`](research/2026-10-11-lm-studio-openai-compatible.md)).
+   and enumeration in `json_schema` work; Qwen not tested.
 10. **basal in LM Studio** (low priority — basal-serve support is not implemented yet) — basal has GGUF files, but its decisions require a special readout
     (option letter probabilities, both orderings, calibration), which basal-serve provides today.
     To check: whether this readout can be reproduced in Retman via the API with `logprobs`, so
@@ -2813,10 +2812,9 @@ in which version.
     system.
 14. **Chains: resolver or author's recipes** (section 4.5) — alternative: chains as recipes
     written and reviewed by the author, with resolver logic used only for drafting and checking
-    recipes. To evaluate when a second tool brings real chains (the author's decision of
+    recipes. To evaluate when a second tool brings real chains (decided
     2026-11-09); together with it, possible uses of n8n as Retman's surroundings (monitoring,
-    quality control, results registry, job channels). Description: the git history of
-    [`docs/PROGRESS.md`](PROGRESS.md) (Backlog, "Do rozważenia", "To consider"); PROGRESS Decided.
+    quality control, results registry, job channels).
 15. **MCP clients and confirmation** (section 7.5.1) — which clients implement elicitation from
     the 2026-07-28 protocol release. Smoke test before v0.3; the emergency fallback applies
     regardless of the result.

@@ -19,6 +19,8 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Changed
 
+- The working documents (progress note, plans, specifications, research) are kept outside
+  the repository and the documentation is neutral (Nogat ECO-116, DOC-1.9).
 - The copies of Nogat follow its `develop` at `920603b`: `schemas/nogat/commands-1.schema.json`
   and `schemas/nogat/error_registry.json` (standard 1.4; the meanings of `not_found`,
   `conflict` and `forbidden` name their job and credential reasons, and `src/retman/_errors.py`
@@ -193,8 +195,7 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 - `retman eval run`: plans the test command set without running any operation, writes the raw
   records and a Markdown report with the measures (accuracy, error at the confidence of W-02,
   silent guessing, violations of W-03, times), the threshold curve and the recommended
-  thresholds (`--target-error`); the W-03 verdict is a failed unit ([ARCHITECTURE 8](ARCHITECTURE.md#8-tests-and-quality-assessment)). The
-  specification is [`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md).
+  thresholds (`--target-error`); the W-03 verdict is a failed unit ([ARCHITECTURE 8](ARCHITECTURE.md#8-tests-and-quality-assessment)).
 - Optional parameters that the command did not give have a plan row that says what their
   absence means (for example "all station kinds"); the answer `z` changes them, and
   `result.json` records them in `unset` (N-11, [ARCHITECTURE 6.3](ARCHITECTURE.md#63-confirmation-w-04-w-05)).
@@ -234,7 +235,9 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Changed
 
-- The `tools` group pins the release set `candidate-4` (approved by the author 2026-11-14):
+- The working documents (progress note, plans, specifications, research) are kept outside
+  the repository and the documentation is neutral (Nogat ECO-116, DOC-1.9).
+- The `tools` group pins the release set `candidate-4` (2026-11-14):
   Kartograf `d0990c8` -> `c9afdd3`, Obserwator `f9f4ee7` -> `0394af7`, Hydrolog `759d7ef` ->
   `9e2cb61`; README and [USAGE](USAGE.md) install the same commits. Obserwator and Hydrolog now give the
   providers' lines of Nogat DEV §20 (`attribution`, `terms_notice`), so the results and the CSV

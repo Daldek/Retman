@@ -76,7 +76,7 @@ v0.3). Release 0.1.0 is not tagged, so the change needs no migration path (ECO-0
 9. **Texts.** The catalog, the guides, the error documents and the schemas are English. The
    texts inside the documents of `doctor check`, `scaffold check` and `eval run` come from
    `pl.toml`, because no English translation exists yet; `machine_texts()` switches to
-   English as soon as `en.toml` does ([PROGRESS](../PROGRESS.md) Next 8, AGI-9.2).
+   English as soon as `en.toml` does (AGI-9.2).
 
 ## Consequences
 
@@ -93,7 +93,7 @@ v0.3). Release 0.1.0 is not tagged, so the change needs no migration path (ECO-0
 
 ## Errata
 
-**Erratum 1 (2026-10-25, English texts, [PROGRESS](../PROGRESS.md) Next 8):** item 9 and the last consequence no
+**Erratum 1 (2026-10-25, English texts):** item 9 and the last consequence no
 longer hold. `src/retman/i18n/en.toml` and an `en.toml` next to the `pl.toml` of the Kartograf
 and the IMGWTools adapter exist, `lang = en` shows English texts, and `machine_texts()` returns
 them (`text_language` is removed). The documents of `doctor check` and `scaffold check` carry
