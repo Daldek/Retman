@@ -3,15 +3,13 @@
 **Date:** 2026-10-11
 **Status:** accepted
 
-**Recorded:** retroactively on 2026-11-10 (the author's decision of 2026-11-09), from the entry
-"Start projektu" of the first session in [`docs/PROGRESS.md`](../PROGRESS.md) (commit `8c7657c`; the session log
-was removed in `e1ac15e`). The entry names only the choice; the options below are the
+**Recorded:** retroactively on 2026-11-10 (decided 2026-11-09). The record of the decision
+names only the choice; the options below are the
 alternatives it rules out.
 
 ## Context
 
-Recognition quality is measured on a set of test commands with `retman-eval`
-(spec [`docs/specs/2026-10-11-retman-eval.md`](../specs/2026-10-11-retman-eval.md)). It could ship in the package or stay a developer
+Recognition quality is measured on a set of test commands with `retman-eval`. It could ship in the package or stay a developer
 script.
 
 ## Options considered

@@ -48,8 +48,8 @@ The texts of the tool, which are English strings in its documents:
 1. **Pin.** The `tools` group pins IMGWTools `08f1a7b`, the head of its branch
    `feature/data-output`. The commit is not pushed, which departs from [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) ("pin pushed
    commits"): `uv lock` and `uv sync` resolve it only on a machine whose uv git cache holds it,
-   the author pushes IMGWTools first, and until then a pushed Retman has no green CI. Kartograf
-   stays at `b8971fd` until its own `feature/data-output` is pushed ([PROGRESS](../PROGRESS.md) Next 2).
+   IMGWTools is pushed first, and until then a pushed Retman has no green CI. Kartograf
+   stays at `b8971fd` until its own `feature/data-output` is pushed.
 2. **Calls.** The client reads the `exclusive` groups of the catalog of the tool and adds `root`
    (from `store_dir`) only to a call that names no option of a group that holds `root`. The two
    download operations pass the results folder as `output_dir`, with the project folder as the
@@ -90,8 +90,8 @@ The texts of the tool, which are English strings in its documents:
 - The IMGW tests run the real tool offline: a plain download with replayed HTTP, the check plan of
   an export target, and `store init` and `project init` on the store folders of item 5.
 - Kartograf follows the same convention in its own `feature/data-output`; its calls
-  (`output_dir=` becomes `root=`) and its error codes wait for it ([PROGRESS](../PROGRESS.md) Next 2). The pins
-  become tags once they exist (PROGRESS Next 3).
+  (`output_dir=` becomes `root=`) and its error codes wait for it. The pins
+  become tags once they exist.
 - Polish output can show English text of the tool (item 4); a machine document is English anyway.
 
 ## Errata
@@ -112,7 +112,7 @@ that need a ready IMGW store use `imgwtools.testing` (DEV-10.6).
 calls and error codes wait for the tool. Neither holds any longer: the `tools` group pins
 Kartograf `d6c0ca69`, the head of that branch, which is not pushed either, and the Kartograf
 calls (`root` in place of `output_dir`) and error codes (the registry) are migrated (ADR-025).
-Both pins wait for the author's push ([PROGRESS](../PROGRESS.md) Next 2).
+Both pins wait for the tools to be pushed.
 
 **Erratum 3 (2026-10-25, IMGWTools `b0ef83c`):** the pin of item 1 is now IMGWTools
 `b0ef83cf77a3ac23aac8ec81177826197af28d9f`, the head of the same branch, which is on GitHub.

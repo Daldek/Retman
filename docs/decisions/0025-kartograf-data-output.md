@@ -92,7 +92,7 @@ How the marker is written when the layout has lost it:
 6. **The pin.** The `tools` group pins Kartograf `d6c0ca69`, the head of its branch
    `feature/data-output`. The commit is not pushed, which departs from [ADR-012](../DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300) ("pin pushed
    commits") in the same way as the IMGWTools pin ([ADR-024](0024-imgwtools-data-output.md) item 1); both are fetched into the uv
-   git cache of this machine, and the author pushes both tools first.
+   git cache of the development machine, and both tools are pushed first.
 7. **A bug waited for.** A refused store should be one command error, with its registry code
    and reason, raised before any work (DEV-17.5: to be fixed in Kartograf; nothing was
    changed in its repository from here). The test
@@ -124,7 +124,7 @@ How the marker is written when the layout has lost it:
   `init_kartograf_store` leaves the handler: its call is a catalog call like the others, run by
   the generic executor, with the preview, the `check` and the audit of the other operations, and
   `handlers.init_kartograf_store` goes. Until then the handler path stands.
-- The pins become tags once they exist ([PROGRESS](../PROGRESS.md) Next 3).
+- The pins become tags once they exist.
 
 ## Errata
 

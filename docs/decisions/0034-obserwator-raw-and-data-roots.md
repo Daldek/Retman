@@ -1,7 +1,7 @@
 # ADR-034: The raw and data roots of Obserwator: two settings, routed by command
 
 **Date:** 2026-11-14
-**Status:** accepted (the author approved the pin of the Nogat release set `candidate-4` on
+**Status:** accepted (the pin of the Nogat release set `candidate-4` decided on
 2026-11-14); amends [ADR-015](../DECISIONS.md#adr-015-tool-stores-outside-results-folders) (one store per tool), [ADR-021](0021-user-environment.md) (the default paths) and [ADR-024](0024-imgwtools-data-output.md) (the
 `root` of every Obserwator call)
 

@@ -1,6 +1,6 @@
 """The ``obserwator_archives`` operations: archive files, the store and its plans.
 
-Nine operations (research-imgw 2 and 5.3, nos. 12-19, and the synoptic downloads):
+Nine operations (nos. 12-19 and the synoptic downloads):
 downloading archives to the result folder, checking and synchronising the
 Obserwator store, exporting stored archives and looking into the store. The
 manifest of the tool lists ``OPERATIONS`` among its own; nothing here imports the

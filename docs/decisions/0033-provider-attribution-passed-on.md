@@ -1,7 +1,7 @@
 # ADR-033: The providers' attribution of the tools is passed on into every result and table
 
 **Date:** 2026-11-13
-**Status:** accepted (the author's order of 2026-11-13: every product with IMGW-PIB or
+**Status:** accepted (decided 2026-11-13: every product with IMGW-PIB or
 ČHMÚ data carries the attribution their terms require; Nogat DEV §20, ECO-060)
 
 ## Context

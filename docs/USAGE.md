@@ -65,7 +65,7 @@ or `retman commands schema --command "plan run"`.
 ### 1.2. Model server
 
 For now Retman talks to a server compatible with the OpenAI API, e.g. LM Studio with a loaded
-model (tested: Bielik 11B, [`docs/research/2026-10-11-lm-studio-openai-compatible.md`](research/2026-10-11-lm-studio-openai-compatible.md)).
+model (tested: Bielik 11B).
 The server is started separately, before working with Retman.
 
 ### 1.3. Settings and data stores
@@ -1099,7 +1099,7 @@ recommended thresholds itself — you enter them in `[retman.decision.thresholds
 completed, 10 — a W-03 violation occurred (run completed; 11 when every command to be refused was
 planned), 2 — invalid arguments,
 3 — the specified settings file does not exist, 5 — the model does not respond, 130 — interrupted; full
-list in section 8. Options and metrics: [`docs/specs/2026-10-11-retman-eval.md`](specs/2026-10-11-retman-eval.md).
+list in section 8.
 
 ---
 
