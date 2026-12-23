@@ -1127,7 +1127,8 @@ import tools. A manifest draft can be generated from the tool's command catalog
 (`outputs`) — the workspace (chapter 5) works on this basis, and in v0.2 so do chains (section 4.5).
 
 Tool keys: `tool`, `distribution` (package name used to check the version), `source`
-(requirement for `--with` in `retman doctor check` hints, section 9.4), `supported_versions`,
+(requirement for `--with` in `retman doctor check` hints, section 9.4; the one of the
+`tools` group of `pyproject.toml`), `supported_versions`,
 `translations`, `operations` and `client` — the tool client factory (`"moduł:funkcja"`,
 section 3.2.4), required when any operation declares `calls`.
 
@@ -1136,7 +1137,7 @@ section 3.2.4), required when any operation declares `calls`.
 MANIFEST = {
     "tool": "hydrolog",
     "distribution": "hydrolog",              # package name for the installed-version check
-    "source": "git+https://github.com/Daldek/Hydrolog",  # for `--with` in retman doctor check hints (section 9.4)
+    "source": "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c",  # for `--with` in retman doctor check hints (section 9.4)
     "supported_versions": ">=0.8.0.dev0,<0.9",  # checked at startup and in CI (section 3.2.7)
     "translations": {"pl": "pl.toml", "en": "en.toml"},  # relative to this package
     "client": "retman.tools.hydrolog.client:create",    # factory(settings) -> RunClient (section 3.2.4)
@@ -1185,7 +1186,7 @@ dependent parameter:
 MANIFEST = {
     "tool": "kartograf",
     "distribution": "kartograf",
-    "source": "git+https://github.com/Daldek/Kartograf",
+    "source": "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1",
     "supported_versions": ">=0.8.0.dev0,<0.9",
     "translations": {"pl": "pl.toml", "en": "en.toml"},
     "client": "retman.tools.kartograf.client:create",    # factory(settings) -> RunClient (section 3.2.4)
@@ -2587,7 +2588,7 @@ a GPU. The results go into the documentation as guidance for model selection ([P
 - **basal (basal-serve) is not a dependency of Retman** — neither core nor optional. The `basal`
   backend is a plain HTTP request, without the client from the `basal` package (section 3.3.2).
 - **Distribution via GitHub for now.** Retman is installed from the repository, e.g.
-  `uv tool install git+https://github.com/Daldek/Retman` (details: section 9.4). Publication on PyPI as
+  `uv tool install git+https://github.com/Daldek/Retman@<commit>` (details: section 9.4). Publication on PyPI as
   `nogat-retman` is phase 6 of the Nogat adoption plan.
 - Tool descriptions are built into Retman (`src/retman/tools/`). **Retman never installs anything
   on its own.** The user installs the tools together with Retman, in the same environment

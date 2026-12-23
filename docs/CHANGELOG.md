@@ -21,6 +21,10 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 - The working documents (progress note, plans, specifications, research) are kept outside
   the repository and the documentation is neutral (Nogat ECO-116, DOC-1.9).
+- Install commands are exact (Nogat REL-5.1): the README, [USAGE](USAGE.md), `AGENTS.md` and
+  `llms.txt` name a commit of Retman instead of a branch, and the hints of
+  `retman doctor check` for a missing or unsupported tool name the tool's commit of the
+  `tools` group. `tests/contract/test_install_commands.py` reads every install command.
 - The copies of Nogat follow its `develop` at `920603b`: `schemas/nogat/commands-1.schema.json`
   and `schemas/nogat/error_registry.json` (standard 1.4; the meanings of `not_found`,
   `conflict` and `forbidden` name their job and credential reasons, and `src/retman/_errors.py`

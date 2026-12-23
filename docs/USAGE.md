@@ -42,7 +42,7 @@ in **one** environment, a running model server, settings and the tools' data sto
 
 Retman needs Python 3.12 or newer. It has no release tag yet, is not on PyPI and is not
 part of Nogat release set `v0.9.0`.
-Install its `develop` branch and the tools from the pinned commits in
+Install it from a commit of `develop` and the tools from the pinned commits in
 `pyproject.toml`'s `tools` group. Those commits report Kartograf `0.8.0.dev0`,
 Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are older development
 versions, not the current releases of their projects. Do not substitute newer
@@ -50,7 +50,7 @@ release-set members: Retman supports Kartograf `>=0.8.0.dev0,<0.9`,
 Obserwator `>=3.0.0.dev0,<4` and Hydrolog `>=0.8.0.dev0,<0.9`.
 
 ```bash
-uv tool install "git+https://github.com/Daldek/Retman@develop" \
+uv tool install "git+https://github.com/Daldek/Retman@f3778fdc764dd2b4410e282d9d8201cb61c93400" \
     --with "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1" \
     --with "obserwator[store] @ git+https://github.com/Daldek/Obserwator@3816b3c6a4d769a62335c63f2c6d02ae5af60b8b" \
     --with "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c"
