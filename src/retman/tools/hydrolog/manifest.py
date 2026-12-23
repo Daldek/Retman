@@ -65,7 +65,7 @@ _ROUTED = ["hydrograph_table", "network_schematic", "hydrolog_report"]
 MANIFEST: ManifestSpec = {
     "tool": "hydrolog",
     "distribution": "hydrolog",
-    "source": "git+https://github.com/Daldek/Hydrolog",
+    "source": "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c",
     "supported_versions": ">=0.8.0.dev0,<0.9",
     "translations": {"pl": "pl.toml", "en": "en.toml"},
     "client": "retman.tools.hydrolog.client:create",

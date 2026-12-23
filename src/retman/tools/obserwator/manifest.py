@@ -14,7 +14,7 @@ MANIFEST: ManifestSpec = {
     "tool": "obserwator",
     "distribution": "obserwator",
     # The series are Parquet files: the [store] extra brings pyarrow
-    "source": "obserwator[store] @ git+https://github.com/Daldek/Obserwator",
+    "source": "obserwator[store] @ git+https://github.com/Daldek/Obserwator@3816b3c6a4d769a62335c63f2c6d02ae5af60b8b",
     "supported_versions": ">=3.0.0.dev0,<4",
     "translations": {"pl": "pl.toml", "en": "en.toml"},
     "client": "retman.tools.obserwator.client:create_client",
