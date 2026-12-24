@@ -19,14 +19,13 @@ from typing import Any
 import obserwator
 import pytest
 from obserwator_support import (
-    PMAXTP_URL,
     copy_store,
     data_root,
     fixture_store,
     isolate_environment,
-    pmaxtp_payload,
     raw_root,
     real_client,
+    recorded_answers,
     replay_http,
     settings_for,
 )
@@ -85,7 +84,6 @@ def test_the_live_station_search_gets_no_root_but_the_store_search_does(client):
     [
         (CatalogCall("store sync", {"datasets": [PRECIP]}), raw_root),
         (CatalogCall("store check", {}), raw_root),
-        (CatalogCall("pmaxtp read", {"latitude": 52.23, "longitude": 21.01}), raw_root),
         (CatalogCall("store init", {}), raw_root),
         (CatalogCall("store init", {"kind": "raw"}), raw_root),
         (CatalogCall("store init", {"kind": "data"}), data_root),
@@ -112,29 +110,25 @@ def test_a_call_that_names_its_root_keeps_it(client, tmp_path):
 
 
 def test_validation_is_the_tools_and_names_the_option_at_fault(client):
-    call = CatalogCall(
-        "pmaxtp fetch", {"latitude": 10.0, "longitude": 21.0, "method": "POT"}
-    )
+    call = CatalogCall("series summary", {"dataset": PRECIP, "stations": ["12"]})
 
     with pytest.raises(ToolError) as caught:
         client.validate(call)
 
     assert caught.value.tool == "obserwator"
     assert caught.value.tool_code == "validation_error"
-    assert caught.value.option == "latitude"
-    assert "outside Poland" in caught.value.detail
+    assert caught.value.option == "stations"
+    assert "station code of 9 digits" in caught.value.detail
 
 
 def test_a_rejected_option_value_lists_what_the_tool_allows(client):
-    call = CatalogCall(
-        "pmaxtp fetch", {"latitude": 52.0, "longitude": 21.0, "method": "XYZ"}
-    )
+    call = CatalogCall("current warnings", {"kind": "xyz"})
 
     with pytest.raises(ToolError) as caught:
         client.validate(call)
 
-    assert caught.value.option == "method"
-    assert caught.value.allowed == ("POT", "AMP")
+    assert caught.value.option == "kind"
+    assert caught.value.allowed == ("hydro", "meteo")
 
 
 def test_lookup_refuses_every_command_that_uses_the_network_or_writes(client):
@@ -152,7 +146,6 @@ def test_lookup_refuses_every_command_that_uses_the_network_or_writes(client):
         "series export",
         "datasets download",
         "current hydro",
-        "pmaxtp fetch",
     }
     for command in refused:
         with pytest.raises(ToolError) as caught:
@@ -240,30 +233,19 @@ def test_a_stream_command_without_a_target_file_is_refused_before_it_runs(client
 
 
 def test_run_of_a_live_command_reads_the_answer_without_a_socket(client):
-    payload = pmaxtp_payload()
-    answer = {
-        "url": PMAXTP_URL.format(method="P", lat="52.2300", lon="21.0100"),
-        "json": payload,
-    }
-    call = CatalogCall(
-        "pmaxtp fetch", {"latitude": 52.23, "longitude": 21.01, "method": "POT"}
-    )
+    answer = recorded_answers()["hydro_states"]
+    call = CatalogCall("current hydro-states", {"main_only": False})
 
     with replay_http(answer) as requested:
         run = client.run(call)
 
     assert requested == [answer["url"]]
     assert run.status == "ok"
-    assert (
-        run.document["result"]["data"]["ks"]["15"]["1"]
-        == payload["data"]["ks"]["15"]["1"]
-    )
+    assert run.document["result"][0]["station_code"] == "149190310"
 
 
 def test_a_source_that_cannot_be_reached_is_a_tool_error(client):
-    call = CatalogCall(
-        "pmaxtp fetch", {"latitude": 52.23, "longitude": 21.01, "method": "POT"}
-    )
+    call = CatalogCall("current hydro-states", {"main_only": False})
 
     with replay_http() as requested, pytest.raises(ToolError) as caught:
         client.run(call)

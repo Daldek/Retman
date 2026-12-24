@@ -1,5 +1,7 @@
 # Retman - guide for agents
 
+> **Paused since 2026-12.** Retman works only with the versions of Kartograf, Obserwator and Hydrolog of November 2026 that its installation names, and those lack later corrections of data and formulas. Do not use its results for a design. Use the tools directly; Retman returns when the names of their commands and results have settled.
+>
 > Generated from the command catalog: `retman commands guide --format agents`. Do not edit it by hand.
 
 ## Purpose and scope

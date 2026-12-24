@@ -507,7 +507,7 @@ def test_the_coverage_of_all_stations_says_so_and_a_wrong_station_is_asked_again
     assert [p.params for p in empty.problems] == [("dataset",)]
 
 
-# --- catalog and PMAXTP ---------------------------------------------------------------
+# --- catalog --------------------------------------------------------------------------
 
 
 def test_a_search_in_the_store_counts_the_matching_stations(operations, tmp_path):
@@ -638,65 +638,6 @@ def test_current_data_say_when_the_answer_is_the_whole_list(operations, tmp_path
     ]
     assert both.rows == [("Rodzaj ostrzeżeń", "hydrologiczne i meteorologiczne")]
     assert hydro.rows == []
-
-
-def pmaxtp(**changes: Any) -> dict[str, Any]:
-    return {
-        "point": {"type": "point", "latitude": 52.23, "longitude": 21.01},
-        "method": "pot",
-        "storage": "none",
-        **changes,
-    }
-
-
-def test_pmaxtp_in_the_store_needs_the_store_and_the_point_must_lie_in_poland(
-    operations, tmp_path
-):
-    plain = review(operations, "get_pmaxtp", pmaxtp(), tmp_path)
-    stored = review(operations, "get_pmaxtp", pmaxtp(storage="store"), tmp_path)
-    outside = review(
-        operations,
-        "get_pmaxtp",
-        pmaxtp(point={"type": "point", "latitude": 10.0, "longitude": 21.0}),
-        tmp_path,
-    )
-
-    assert (plain.rows, plain.problems) == ([], [])
-    # A stored cell goes to the raw root
-    assert stored.rows == [raw_store_row(fixture_store())]
-    assert [p.params for p in outside.problems] == [("point",)]
-
-
-def test_a_cell_the_store_does_not_hold_is_asked_again(operations, tmp_path):
-    cell = {"type": "grid_cell", "ind_x": 751, "ind_y": 317}
-
-    missing = review(
-        operations, "read_stored_pmaxtp", {"cell": cell, "method": "pot"}, tmp_path
-    )
-
-    (problem,) = missing.problems
-    assert problem.params == ("cell", "method")
-    assert "komórki PMAXTP 751/317 (metoda POT)" in problem.text
-
-
-def test_a_stored_cell_is_shown_with_its_point(operations, tmp_path):
-    cell = {"type": "grid_cell", "ind_x": 751, "ind_y": 317}
-    document = {"result": {"method": "POT", "latitude": 52.25, "longitude": 21.0}}
-    client = FakeToolClient(documents={"store info": READY, "pmaxtp read": document})
-
-    result = review(
-        operations,
-        "read_stored_pmaxtp",
-        {"cell": cell, "method": "pot"},
-        tmp_path,
-        client=client,
-    )
-
-    assert result.problems == []
-    assert (
-        "Komórka w magazynie",
-        "751/317 (metoda POT), punkt 52.25°N, 21.0°E",
-    ) in result.rows
 
 
 def test_building_a_series_names_the_store_and_needs_it_ready(operations, tmp_path):

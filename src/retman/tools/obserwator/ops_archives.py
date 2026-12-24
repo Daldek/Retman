@@ -259,7 +259,7 @@ OPERATIONS: list[OperationSpec] = [
         "id": "inspect_obserwator_store",
         "category": CATEGORY,
         "description": "Describe the Obserwator store: its state and the versions "
-        "it holds (archives, series, catalogs, PMAXTP cells, analyses)",
+        "it holds (archives, series, catalogs, analyses)",
         "inputs": [],
         "outputs": ["obserwator_report"],
         "params": [
@@ -270,7 +270,6 @@ OPERATIONS: list[OperationSpec] = [
                     "archive",
                     "series",
                     "catalog",
-                    "pmaxtp",
                     "analyses",
                     "observation",
                     "problem",
@@ -278,6 +277,7 @@ OPERATIONS: list[OperationSpec] = [
             },
             provider_param(required=False),
         ],
+        "excluded": {"kind": {"pmaxtp": "Retman offers no PMAXTP data (ADR-035)"}},
         "calls": f"{_CALLS}:inspect_obserwator_store",
         "commands": ["store info", "store scan"],
         "describe": f"{_DESCRIBE}:describe_inspect_store",

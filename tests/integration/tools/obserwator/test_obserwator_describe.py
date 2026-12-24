@@ -17,12 +17,10 @@ from typing import Any
 
 import pytest
 from obserwator_support import (
-    PMAXTP_URL,
     HybridClient,
     build_store,
     fixture_store,
     isolate_environment,
-    pmaxtp_payload,
     real_client,
     recorded_answers,
     replay_http,
@@ -46,9 +44,6 @@ STAMP = "20261019T123005Z"
 IMGW_LICENSE_START = "Źródłem pochodzenia danych jest Instytut Meteorologii"
 IMGW_TERMS = "https://danepubliczne.imgw.pl/regulations"
 PRECIP = "pl.imgw.meteo_precip_daily"
-MISSING_PROBABILITY = (
-    "W tabeli PMAXTP nie ma prawdopodobieństwa 30 %; dostępne: 1, 2, 5, 10, 20, 50 %."
-)
 
 
 @pytest.fixture(scope="module")
@@ -387,133 +382,6 @@ def test_hydro_states_are_counted_by_state(operations, tmp_path):
     assert len(table(result.files["hydro_states"][0])) == 3
     assert result.values["by_state"] == {"medium": 1, "low": 1, "unknown": 1}
     assert result.summary == "Gotowe. Wynik #1: stanów wody stacji: 3."
-
-
-# --- 7–8: PMAXTP --------------------------------------------------------------------
-
-POINT = {"type": "point", "latitude": 52.23, "longitude": 21.01}
-
-
-def pmaxtp_answer(method: str = "P") -> dict[str, Any]:
-    url = PMAXTP_URL.format(method=method, lat="52.2300", lon="21.0100")
-    return {"url": url, "json": pmaxtp_payload()}
-
-
-def test_a_pmaxtp_table_is_narrowed_by_probability_and_duration(operations, tmp_path):
-    params = {
-        "point": POINT,
-        "method": "pot",
-        "storage": "none",
-        "probability": [0.01, 0.1],
-        "duration": [15, 60],
-    }
-
-    with replay_http(pmaxtp_answer()):
-        result = execute(operations, "get_pmaxtp", params, tmp_path)
-
-    assert result.ok, result.error
-    (path,) = result.files["pmaxtp_table"]
-    assert path.name == "pmaxtp_pot_52.23_21.01.csv"
-    rows = table(path)
-    assert [(r["duration_min"], r["probability_percent"]) for r in rows] == [
-        ("15", "1"),
-        ("15", "10"),
-        ("60", "1"),
-        ("60", "10"),
-    ]
-    # The attribution columns are filled once, in the first row, like the tool's own
-    assert rows[0]["attribution_source"].startswith("Źródłem pochodzenia danych")
-    assert rows[0]["attribution_processed"].startswith("Dane Instytutu")
-    assert rows[1]["attribution_source"] == ""
-    assert result.values["durations_min"] == [15, 30, 45, 60, 90, 120, 180]
-    assert result.values["probabilities_percent"] == [1, 2, 5, 10, 20, 50]
-    assert result.values["rows"] == 4
-    assert [row["duration_min"] for row in result.values["selected"]] == [
-        15,
-        15,
-        60,
-        60,
-    ]
-    assert result.values["method"] == "POT"
-    assert "cell" not in result.values
-    assert result.summary == (
-        "Gotowe. Wynik #1: tabela PMAXTP (metoda POT) dla punktu 52.23°N, 21.01°E, "
-        "wierszy: 4."
-    )
-
-
-def test_what_the_table_lacks_is_reported_and_an_empty_selection_gives_the_table(
-    operations, tmp_path
-):
-    partly = {
-        "point": POINT,
-        "method": "pot",
-        "storage": "none",
-        "probability": [0.01, 0.3],
-        "duration": [15],
-    }
-    nothing = {**partly, "probability": [0.3], "duration": [20]}
-
-    with replay_http(pmaxtp_answer()):
-        some = execute(operations, "get_pmaxtp", partly, tmp_path)
-    with replay_http(pmaxtp_answer()):
-        none = execute(operations, "get_pmaxtp", nothing, tmp_path)
-
-    assert some.values["rows"] == 1
-    assert some.warnings[0] == MISSING_PROBABILITY
-    assert none.values["rows"] == 42  # the whole table: 7 durations x 6 probabilities
-    assert none.warnings[:3] == [
-        MISSING_PROBABILITY,
-        "W tabeli PMAXTP nie ma czasu trwania 20 min; "
-        "dostępne: 15, 30, 45, 60, 90, 120, 180 min.",
-        "Żadna z żądanych wartości nie występuje w tabeli PMAXTP; "
-        "zapisano całą tabelę.",
-    ]
-
-
-def test_a_stored_pmaxtp_cell_is_named_and_can_be_read_back_offline(
-    operations, tmp_path
-):
-    store = build_store(tmp_path / "store")
-    sync = {
-        "point": POINT,
-        "method": "pot",
-        "storage": "store",
-        "probability": [0.01],
-        "duration": [15],
-    }
-
-    with replay_http(pmaxtp_answer()):
-        stored = execute(operations, "get_pmaxtp", sync, tmp_path, store=store)
-    read = execute(
-        operations,
-        "read_stored_pmaxtp",
-        {
-            "cell": {"type": "grid_cell", "ind_x": 751, "ind_y": 317},
-            "method": "pot",
-        },
-        tmp_path,
-        store=store,
-    )
-
-    assert stored.ok, stored.error
-    assert stored.values["cell"] == {"ind_x": 751, "ind_y": 317}
-    assert stored.values["version"].startswith("pmaxtp/versions/POT/751_317/") or (
-        "/pmaxtp/versions/POT/751_317/" in stored.values["version"]
-    )
-    # The tool's own licence lines (a new version) are passed on verbatim
-    # (PMAXTP has terms of its own, not those of the measurement data)
-    assert stored.attribution[0].startswith(IMGW_LICENSE_START)
-    assert len(stored.terms_notice) == 1 and IMGW_TERMS not in stored.terms_notice[0]
-    assert set(stored.terms_notice) <= set(stored.warnings)
-    assert read.ok, read.error
-    (path,) = read.files["pmaxtp_table"]
-    assert path.name == "pmaxtp_pot_751_317.csv"
-    assert len(table(path)) == 42
-    assert read.values["cell"] == {"ind_x": 751, "ind_y": 317}
-    assert read.summary == (
-        "Gotowe. Wynik #1: tabela PMAXTP komórki 751/317 (metoda POT), wierszy: 42."
-    )
 
 
 # --- 9–11: station series -----------------------------------------------------------

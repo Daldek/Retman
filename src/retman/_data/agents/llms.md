@@ -1,5 +1,7 @@
 # Retman
 
+> **Paused since 2026-12.** Retman works only with the versions of Kartograf, Obserwator and Hydrolog of November 2026 that its installation names, and those lack later corrections of data and formulas. Do not use its results for a design. Use the tools directly; Retman returns when the names of their commands and results have settled.
+>
 > A CLI and Python library that turns a data task written in Polish into a plan for Kartograf, Obserwator and Hydrolog, asks for what is missing, shows the plan and, once confirmed, runs it and saves the result in the project folder.
 
 Retman is not for exact calls of a tool with known options (use Kartograf, Obserwator or Hydrolog directly), for commands in other languages, or for hydrological computation beyond the listed Hydrolog operations. A language model on a separate OpenAI-compatible server only chooses between listed options; code reads numbers, dates, coordinates and identifiers.

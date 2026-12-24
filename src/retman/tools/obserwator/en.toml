@@ -6,10 +6,6 @@ description = "Finding IMGW-PIB and ČHMÚ hydrological and meteorological stati
 label = "IMGW current data and warnings"
 description = "Current measurements from the IMGW-PIB server: water level and flow, meteorological and synoptic data, hydrological and meteorological warnings, station alarm and warning levels"
 
-[categories.obserwator_pmaxtp]
-label = "PMAXTP maximum precipitation"
-description = "Probable maximum precipitation PMAXTP (precipitation quantiles for a duration and probability) for a point with given coordinates or for a stored grid cell"
-
 [categories.obserwator_series]
 label = "IMGW and ČHMÚ station time series"
 description = "Daily and monthly series of IMGW-PIB and ČHMÚ stations: precipitation, flows, water levels, temperatures, daily synoptic data; export to CSV, station data coverage, building series in the store"
@@ -174,75 +170,6 @@ label = "Main stations only"
 question = "Download only the main hydrological stations?"
 model_question = "Does the command say it concerns only the main hydrological stations?"
 help = "Main stations are selected, most important water gauges. Without this restriction the list covers all hydrological stations."
-
-[operations.get_pmaxtp]
-label = "PMAXTP maximum precipitation for a point"
-description = "Download probable maximum precipitation PMAXTP from the IMGW server for a point with the given coordinates: a table of precipitation quantiles for durations from 5 to 180 minutes and exceedance probabilities, POT or AMP method, with the option of saving the grid cell in the store."
-summary = "Done. Result #{number}: PMAXTP table (method {method}) for point {latitude}°N, {longitude}°E, rows: {rows}."
-
-[operations.get_pmaxtp.params.point]
-label = "Point"
-question = "For which point (coordinates) should maximum precipitation be downloaded?"
-example = "52.23, 21.01"
-help = "Give coordinates in WGS84 (latitude and longitude, e.g. 52.23 21.01) or in PL-1992. PMAXTP covers the area of Poland: latitude 49–55°, longitude 14–24.5°."
-
-[operations.get_pmaxtp.params.method]
-label = "Calculation method"
-question = "Which method should be used to download PMAXTP: POT or AMP?"
-model_question = "Which PMAXTP calculation method does the command mention: POT or AMP?"
-help = "POT is the peaks-over-threshold method, AMP the annual maxima method; the results of the two methods differ."
-options.pot.label = "POT (peaks over threshold)"
-options.pot.description = "POT, peaks over threshold, threshold method (metoda ponadprogowa), maxima exceeding a threshold"
-options.amp.label = "AMP (annual maxima)"
-options.amp.description = "AMP, annual maximum precipitation, annual maxima method (metoda maksimów rocznych), yearly maxima"
-options.unspecified.description = "The command does not specify POT or AMP"
-
-[operations.get_pmaxtp.params.storage]
-label = "Saving in the store"
-question = "Should the PMAXTP cell also be saved in the Obserwator store, or only in the result file?"
-model_question = "Does the command tell it to save PMAXTP data in the store, or say the result should be only in a file?"
-help = "Saving in the store keeps the grid cell for later offline reading; the result file alone leaves nothing in the store."
-options.none.label = "Result file only"
-options.none.description = "result file only, no saving to the store, one-off, without a store"
-options.store.label = "Also save in the store"
-options.store.description = "save in the store, remember the cell, keep in the store, for later, for offline reading"
-options.unspecified.description = "The command says nothing about saving to the store"
-
-[operations.get_pmaxtp.params.probability]
-unset = "all probabilities from the PMAXTP table"
-label = "Probability"
-question = "For which exceedance probability should the table be narrowed (e.g. 1%, 2%, 10%)?"
-example = "1%"
-help = "Optional result filter: the PMAXTP table contains several probabilities; give the ones you are interested in (e.g. 1% and 10%)."
-
-[operations.get_pmaxtp.params.duration]
-unset = "all durations from the PMAXTP table"
-label = "Rainfall duration"
-question = "For which rainfall duration should the table be narrowed (e.g. 15 min, 1 h)?"
-example = "15 min"
-help = "Optional result filter: PMAXTP gives precipitation for durations from 5 to 180 minutes; give the ones you are interested in."
-
-[operations.read_stored_pmaxtp]
-label = "Read a stored PMAXTP cell"
-description = "Read from the local Obserwator store a previously saved PMAXTP grid cell (indices ind_x and ind_y, e.g. 751/317) without internet: the table of maximum probable precipitation for that cell."
-summary = "Done. Result #{number}: PMAXTP table of cell {cell[ind_x]}/{cell[ind_y]} (method {method}), rows: {rows}."
-
-[operations.read_stored_pmaxtp.params.cell]
-label = "PMAXTP grid cell"
-question = "Which PMAXTP grid cell should be read (ind_x/ind_y)?"
-example = "751/317"
-help = "Give the cell indices, e.g. 751/317 or “ind_x 751 ind_y 317”. You know the indices from the result of an earlier PMAXTP download saved to the store."
-
-[operations.read_stored_pmaxtp.params.method]
-label = "Calculation method"
-question = "Which method should the cell be read for: POT or AMP?"
-model_question = "Which PMAXTP calculation method does the command mention: POT or AMP?"
-help = "In the store the cell is saved separately for each method."
-options.pot.label = "POT (peaks over threshold)"
-options.pot.description = "POT, peaks over threshold, threshold method (ponadprogowa), maxima exceeding a threshold"
-options.amp.label = "AMP (annual maxima)"
-options.amp.description = "AMP, annual maximum precipitation, annual maxima method, yearly maxima"
-options.unspecified.description = "The command specifies neither POT nor AMP method"
 
 [operations.export_station_series]
 label = "Export a station series to CSV"
@@ -636,14 +563,14 @@ summary = "Done. Result #{number}: the Obserwator store is ready: data {store}, 
 
 [operations.inspect_obserwator_store]
 label = "Describe the Obserwator store"
-description = "Show what is in the local Obserwator store: whether the store is ready, which versions it contains (archives, series, station catalogs, PMAXTP cells, observations), problems and SHA-256 checksums; what do I have in the IMGW store (co mam w magazynie IMGW); works offline."
+description = "Show what is in the local Obserwator store: whether the store is ready, which versions it contains (archives, series, station catalogs, observations), problems and SHA-256 checksums; what do I have in the IMGW store (co mam w magazynie IMGW); works offline."
 summary = "Done. Result #{number}: the description of the Obserwator store has been saved in the result (entries: {entries}, problems: {problem_count})."
 
 [operations.inspect_obserwator_store.params.kind]
 unset = "all kinds of entries"
 label = "Kind of entries"
-question = "Which store entries should the description cover: archives, series, station catalogs, PMAXTP cells, analyses, observations or problems?"
-model_question = "Does the command limit the store description to one kind of entries: archives, series, station catalogs, PMAXTP cells, analyses, observations or problems?"
+question = "Which store entries should the description cover: archives, series, station catalogs, analyses, observations or problems?"
+model_question = "Does the command limit the store description to one kind of entries: archives, series, station catalogs, analyses, observations or problems?"
 help = "If no kind is given, I describe all store entries."
 options.archive.label = "Archives"
 options.archive.description = "archives (archiwa), archive files, ZIP, downloaded data archives"
@@ -651,8 +578,6 @@ options.series.label = "Series"
 options.series.description = "series (szeregi), time series, built station series, Parquet"
 options.catalog.label = "Station catalogs"
 options.catalog.description = "station catalogs (katalogi stacji), station catalog, stations.geojson, list of stations with locations"
-options.pmaxtp.label = "PMAXTP cells"
-options.pmaxtp.description = "PMAXTP, PMAXTP cells (komórki PMAXTP), maximum precipitation, saved grid cells"
 options.analyses.label = "Stored analyses"
 options.analyses.description = "analyses (analizy), stored station analyses computed by Hydrolog, characteristic levels and flows, trends"
 options.observation.label = "Observations"
@@ -697,9 +622,6 @@ license_terms = "{text}"
 partial_items = "Failed to process {failed} of {total} items; details are in the tool document in the result folder (tool_*.json)."
 no_rows = "The tool returned no rows."
 stations_without_location = "{count} stations in the catalog have no location (coordinates); you can fill them in with a station locations file."
-pmaxtp_probability_missing = "The PMAXTP table has no probability of {requested} %; available: {available} %."
-pmaxtp_duration_missing = "The PMAXTP table has no duration of {requested} min; available: {available} min."
-pmaxtp_nothing_selected = "None of the requested values appears in the PMAXTP table; the whole table was saved."
 arch_not_published = "The server does not publish {count} of {total} requested files; the rest were downloaded."
 arch_export_partial = "The store has only {found} of {total} archive files for the selected dataset and years; the rest were not exported."
 
@@ -715,7 +637,6 @@ pyarrow_missing = "The pyarrow package is required for series in the Obserwator 
 station_catalog_missing = "The Obserwator store has no station catalog. Choose the “server” source or build the catalog first (“Build the IMGW station catalog”)."
 user_locations_missing = "Cannot read the station locations file ({path})."
 user_locations_invalid = "The station locations file ({path}) must be a UTF-8 CSV file with the columns station_code, latitude and longitude."
-pmaxtp_cell_missing = "The store has no saved PMAXTP cell {cell} (method {method}). Save it with the PMAXTP download operation that writes to the store."
 series_missing = "The Obserwator store has no series for dataset {dataset}. Choose the “server” source (it will download the archives and build the series) or build the series from the archives in the store."
 station_not_in_series = "Station {station} is not in the series of dataset {dataset} in the store. Choose another station, another dataset or the “server” source."
 variables_not_in_series = "The series does not have the selected variables: {detail}"
@@ -765,10 +686,6 @@ value = "all IMGW-PIB synoptic stations (the whole list)"
 [preview.warnings_both]
 label = "Warning type"
 value = "hydrological and meteorological"
-
-[preview.pmaxtp_cell]
-label = "Cell in the store"
-value = "{cell} (method {method}), point {latitude}°N, {longitude}°E"
 
 [preview.store_coverage]
 label = "Data in the store"

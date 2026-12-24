@@ -1,4 +1,4 @@
-"""Call builders of the Obserwator operations 1–11 (``calls(params, ctx)``).
+"""Call builders of the station and live data operations (``calls(params, ctx)``).
 
 Pure functions: they read the plan's parameters and the manifest (``tool_value``,
 ``option_meta``) and return the catalog calls the generic runner validates while
@@ -161,47 +161,6 @@ def fetch_hydro_states(params: dict[str, Any], ctx: ToolContext) -> list[Catalog
             {"main_only": params["main_only"]},
             kind="hydro_states",
             params={"main_only": "main_only"},
-        ),
-        PROVIDERS,
-    ]
-
-
-def get_pmaxtp(params: dict[str, Any], ctx: ToolContext) -> list[CatalogCall]:
-    """Operation 7: ``pmaxtp fetch`` (server only) or ``pmaxtp sync`` (into the store).
-
-    The request has no probability or duration; the two parameters only filter
-    the table the mapper writes.
-    """
-    point = params["point"]
-    command = "pmaxtp sync" if params["storage"] == "store" else "pmaxtp fetch"
-    return [
-        CatalogCall(
-            command,
-            {
-                "latitude": point["latitude"],
-                "longitude": point["longitude"],
-                "method": ctx.tool_value("method", params["method"]),
-            },
-            kind="pmaxtp_table",
-            params={"latitude": "point", "longitude": "point", "method": "method"},
-        ),
-        PROVIDERS,
-    ]
-
-
-def read_stored_pmaxtp(params: dict[str, Any], ctx: ToolContext) -> list[CatalogCall]:
-    """Operation 8: ``pmaxtp read`` of a cell kept in the store."""
-    cell = params["cell"]
-    return [
-        CatalogCall(
-            "pmaxtp read",
-            {
-                "ind_x": cell["ind_x"],
-                "ind_y": cell["ind_y"],
-                "method": ctx.tool_value("method", params["method"]),
-            },
-            kind="pmaxtp_table",
-            params={"ind_x": "cell", "ind_y": "cell", "method": "method"},
         ),
         PROVIDERS,
     ]

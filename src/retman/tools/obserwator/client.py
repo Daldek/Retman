@@ -46,17 +46,14 @@ _PLAN_COMMANDS = ("store check",)
 # Run flags of every command line: ``--json`` makes the CLI print the envelope
 # Retman keeps, not the summary for a person
 _RUN_FLAGS: Mapping[str, object] = {"json": True}
-# The commands whose ``root`` is the raw root (downloaded archives, station sources,
-# PMAXTP cells; Obserwator ADR-017 D4); ``store init`` creates the kind of its
+# The commands whose ``root`` is the raw root (downloaded archives, station
+# sources; Obserwator ADR-017 D4); ``store init`` creates the kind of its
 # ``kind`` option, the raw root by default. Every other command with a root works on
 # the data root (series, station catalogs, analyses), and ``store info`` and
 # ``store scan`` read the data root unless the call names a root
 RAW_ROOT_COMMANDS: frozenset[str] = frozenset(
     {
         "datasets download",
-        "pmaxtp check",
-        "pmaxtp sync",
-        "pmaxtp read",
         "store check",
         "store sync",
         "store export",

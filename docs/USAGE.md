@@ -47,7 +47,7 @@ Install it from a commit of `develop` and the tools from the pinned commits in
 Obserwator `3.0.0.dev0` and Hydrolog `0.8.0.dev0`; these are older development
 versions, not the current releases of their projects. Do not substitute newer
 release-set members: Retman supports Kartograf `>=0.8.0.dev0,<0.9`,
-Obserwator `>=3.0.0.dev0,<4` and Hydrolog `>=0.8.0.dev0,<0.9`.
+Obserwator `>=3.0.0.dev0,<3.1` and Hydrolog `>=0.8.0.dev0,<0.9`.
 
 ```bash
 uv tool install "git+https://github.com/Daldek/Retman@f3778fdc764dd2b4410e282d9d8201cb61c93400" \
@@ -359,25 +359,9 @@ Układ wysokościowy wycinka: EVRF2007
 Prostokąt lub obszar wycinka: prostokąt w PL-1992 (EPSG:2180): E 530000–530100, N 382000–382100
 ```
 
-The same question comes up for a probability notation that has two readings (is "Q50" 50% or a return
-period of 50 years?). A value given without a sign, such as "dla 1" ("for 1"), also always ends in
-a question:
-
-```
-$ retman plan run --check --text "Opady maksymalne PMAXTP dla punktu 52.23, 21.01 metodą POT dla Q50"
-? Dla jakiego prawdopodobieństwa przewyższenia zawęzić tabelę (np. 1%, 2%, 10%)?
-  1) p = 50%
-  2) okres powtarzalności T = 50 lat (p = 2%)
-  np. 1%
-> 1
-Plan:
-Operacja: Opady maksymalne PMAXTP dla punktu
-Punkt: punkt 52.23° N, 21.01° E
-Metoda obliczeń: POT (maksima ponadprogowe)
-Zapis w magazynie: Tylko plik wyniku
-Prawdopodobieństwo: 50% (T = 2 lat)
-Czas trwania opadu: wszystkie czasy trwania z tabeli PMAXTP ← nie podano w poleceniu, parametr nieobowiązkowy
-```
+The same question comes up for a probability notation that has two readings, e.g. in flood
+quantiles (is "Q50" 50% or a return period of 50 years?). A value given without a sign, such as
+"dla 1" ("for 1"), also always ends in a question.
 
 An answer outside the list ends with the message `Błąd: Wybierz jedną z podanych możliwości.`
 ("Error: Choose one of the given options.") and the same question.
@@ -539,7 +523,7 @@ quote an English detail (section 4.2; [ADR-024](decisions/0024-imgwtools-data-ou
 document carries the lines the provider's terms require (Nogat DEV §20: `attribution` and
 `terms_notice`), Retman shows each of them verbatim as a warning, keeps them in `result.json`
 (section 6.2) and adds them as the trailing columns `attribution` and `terms_notice` to the CSV
-tables it writes itself (stations, current data, warnings, water states, PMAXTP; [ADR-033](decisions/0033-provider-attribution-passed-on.md)). For an
+tables it writes itself (stations, current data, warnings, water states; [ADR-033](decisions/0033-provider-attribution-passed-on.md)). For an
 Obserwator that gives no such lines, like the one pinned now (section 1.1), the licence notice is the
 text built from the tool's provider registry: the provider's attribution (Polish, in the wording
 IMGW-PIB requires) followed by the English notice of the tool, as in the example above.
@@ -770,11 +754,20 @@ execution requires confirmation, from Python — see section 10.
 
 ```
 $ retman plan run --text "Jaka będzie jutro pogoda?"
-Błąd: Polecenie nie dotyczy dostępnych operacji: Opad i odpływ (Hydrolog), Analizy zlewni i przepływów (Hydrolog), Dane glebowe SoilGrids, Dane przestrzenne GUGiK, Stacje i rejestr danych IMGW, Dane bieżące i ostrzeżenia IMGW, Opady maksymalne PMAXTP, Szeregi czasowe stacji IMGW i ČHMÚ, Archiwa danych IMGW i magazyn Obserwatora
+Błąd: Polecenie nie dotyczy dostępnych operacji: Opad i odpływ (Hydrolog), Analizy zlewni i przepływów (Hydrolog), Dane glebowe SoilGrids, Dane przestrzenne GUGiK, Stacje i rejestr danych IMGW, Dane bieżące i ostrzeżenia IMGW, Szeregi czasowe stacji IMGW i ČHMÚ, Archiwa danych IMGW i magazyn Obserwatora
 ```
 
 With two-stage recognition Retman lists the **groups** of operations instead of forcing a match to the
 nearest operation ([PRD](PRD.md) W-03).
+
+A command for the maximum precipitation PMAXTP (by name, by a cell of its grid, or as the rain of a
+probability at a point) is refused before the model is asked, and the error names the command of
+Obserwator to use instead ([ADR-035](decisions/0035-paused-without-pmaxtp.md)):
+
+```
+$ retman plan run --text "Opady maksymalne PMAXTP dla punktu 52.23, 21.01 metodą POT"
+Błąd: Retman nie podaje opadów maksymalnych PMAXTP: jego wersja Obserwatora czyta zastąpiony atlas z lat 1986–2015. Obecny atlas daje Obserwator nowszy niż 3.12.0, zainstalowany osobno, poleceniem: obserwator pmaxtp fetch --latitude <szerokość> --longitude <długość>
+```
 
 ---
 
@@ -851,13 +844,13 @@ Ways of writing the area:
 
 ### 9.2. Obserwator 3.0.0 — IMGW-PIB and ČHMÚ data (ADR-017)
 
-20 operations in five groups. Obserwator keeps two folders (section 1.3, [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)): the raw folder
+18 operations in four groups. Obserwator keeps two folders (section 1.3, [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)): the raw folder
 (`raw_store_dir`) with what it downloads into the store (archives, the station sources of the
-catalogs, PMAXTP cells) and the data folder (`store_dir`) with what it builds from them (series,
+catalogs) and the data folder (`store_dir`) with what it builds from them (series,
 station catalogs). The operations that read or write them (station search in the store, the station
-catalog, series, PMAXTP kept in the store, the archives of the store, the store description) require
-the initialised Obserwator folders (section 1.3); current data, warnings, the list of datasets, a
-PMAXTP table not kept in the store and archive downloads to the result folder need none. Recognising
+catalog, series, the archives of the store, the store description) require
+the initialised Obserwator folders (section 1.3); current data, warnings, the list of datasets
+and archive downloads to the result folder need none. Recognising
 stations by name works offline from the station catalog in the data folder. The "Network" column says whether
 execution connects to the server (only after `t`):
 
@@ -865,16 +858,14 @@ execution connects to the server (only after `t`):
 | --- | --- | --- |
 | IMGW stations and data registry | search for IMGW and ČHMÚ stations (by name, river, kind); build the station catalog (`s`): the station lists of the provider are downloaded into the raw folder, then the catalog is built in the data folder; list of datasets and providers | search from the "server" source and catalog build |
 | Current data and warnings | current measurements of a hydrological, meteorological or synoptic station; hydrological and meteorological warnings; water levels (alarm and warning) | yes |
-| PMAXTP maximum precipitation | table for a point (POT or AMP method; saving the cell in the store or not; narrowing to selected probabilities and durations); reading a saved cell | download yes, read no |
 | Station time series | export of a station's time series to CSV (dataset, period, year kind, variables; source "store" or "server", `s`; "server" downloads the archives and builds the series first); data coverage of a station in the store; building time series | "server" source |
-| IMGW data archives and the Obserwator store | download of hydrological, meteorological or synoptic archives to the result folder (also the archives of hydrological and meteorological warnings, the actinometric data and the daily and fixed-time synoptic data of chosen stations); check of archives against the store (plan); download of archives into the store, followed by building the dataset's series (`s`), also per a plan from an earlier result (e.g. "#5", archives only); export of stored archives to CSV or JSON Lines; creation of both folders; store description (the data folder; the raw folder for archives, PMAXTP and observations) | downloads and check yes |
+| IMGW data archives and the Obserwator store | download of hydrological, meteorological or synoptic archives to the result folder (also the archives of hydrological and meteorological warnings, the actinometric data and the daily and fixed-time synoptic data of chosen stations); check of archives against the store (plan); download of archives into the store, followed by building the dataset's series (`s`), also per a plan from an earlier result (e.g. "#5", archives only); export of stored archives to CSV or JSON Lines; creation of both folders; store description (the data folder; the raw folder for archives and observations) | downloads and check yes |
 
 Example commands (illustrative; not all are in the `retman eval run` set yet): "Znajdź stacje hydrologiczne
 na Wiśle" (find hydrological stations on the Vistula), "Zbuduj katalog stacji IMGW" (build the IMGW station
 catalog), "Jakie dane ma ČHMÚ?" (what data does ČHMÚ have?), "Aktualny stan wody na stacji Poznań-Bogdanka"
 (current water level at the Poznań-Bogdanka station), "Jakie są ostrzeżenia hydrologiczne?" (what are the
-hydrological warnings?), "Opady maksymalne PMAXTP dla punktu 52.23, 21.01 metodą POT" (PMAXTP maximum
-precipitation for point 52.23, 21.01 using the POT method), "Pobierz dobowe opady ze stacji Poznań z lat
+hydrological warnings?), "Pobierz dobowe opady ze stacji Poznań z lat
 2000–2020" (download daily precipitation from the Poznań station for 2000–2020), "Za jakie lata mam dane
 stacji Poznań-Ławica?" (which years of data do I have for the Poznań-Ławica station?), "Sprawdź, ile trzeba
 pobrać dla opadów dobowych 2000–2020" (check how much needs downloading for daily precipitation 2000–2020),
@@ -893,8 +884,7 @@ Rules for Obserwator operations:
 - **period**: archives take years in the tool's archive numbering (for IMGW-PIB hydrological data —
   hydrological years), time series take years or dates plus the year kind (no default: a question unless
   the command states it);
-- **PMAXTP**: the probability and duration from the command narrow the result table; a value outside the
-  table gives a warning and is not silently skipped;
+- **PMAXTP** is not offered: section 7.4;
 - **licence**: the data provider's licence lines are shown after execution as the last warnings, and the
   lines of Nogat DEV §20 that the tool gives also go into `result.json` and the CSV tables Retman writes
   (section 5.2);
@@ -1016,7 +1006,7 @@ Model decyzyjny
 Narzędzia
   ✓ hydrolog 0.8.0, obsługiwane >=0.8.0.dev0,<0.9, 9 operacji
   ✓ kartograf 0.8.0, obsługiwane >=0.8.0.dev0,<0.9, 10 operacji
-  ✓ obserwator 3.0.0, obsługiwane >=3.0.0.dev0,<4, 20 operacji
+  ✓ obserwator 3.0.0, obsługiwane >=3.0.0.dev0,<3.1, 18 operacji
 
 Magazyny danych narzędzi
   ✓ kartograf: magazyn ~/.local/share/nogat/kartograf (zapis możliwy, dowiązania twarde działają)

@@ -1,5 +1,10 @@
 # Retman: Polish natural-language commands for the Nogat hydrology tools
 
+> **Paused since 2026-12.** Retman works only with the versions of Kartograf, Obserwator and
+> Hydrolog of November 2026 that its installation names, and those lack later corrections of
+> data and formulas. Do not use its results for a design. Use the tools directly; Retman
+> returns when the names of their commands and results have settled.
+
 ## What it is
 
 Retman turns a request written in Polish into a checked plan for Kartograf (spatial data),

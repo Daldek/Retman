@@ -256,65 +256,6 @@ def preview_fetch_imgw_warnings(
     return _output() if "kind" in params else _output(rows=[_row("warnings_both")])
 
 
-# --- operations 7-8: PMAXTP --------------------------------------------------------
-
-
-def preview_get_pmaxtp(params: dict[str, Any], ctx: ToolContext) -> PreviewOutput:
-    """Operation 7: a stored cell needs a raw root that can be written."""
-    if params["storage"] != "store":
-        return _output()
-    problems = store_problems(ctx, write=True, kinds=("raw",))
-    rows = store_rows(ctx, ("raw",)) if not problems else []
-    return _output(rows=rows, problems=problems)
-
-
-def preview_read_stored_pmaxtp(
-    params: dict[str, Any], ctx: ToolContext
-) -> PreviewOutput:
-    """Operation 8: the cell must be in the raw root (read offline)."""
-    problems = store_problems(ctx, write=False, kinds=("raw",))
-    if problems:
-        return _output(problems=problems)
-    cell = params["cell"]
-    label = f"{cell['ind_x']}/{cell['ind_y']}"
-    method = ctx.tool_value("method", params["method"])
-    try:
-        document = ctx.client.lookup(
-            CatalogCall(
-                "pmaxtp read",
-                {"ind_x": cell["ind_x"], "ind_y": cell["ind_y"], "method": method},
-                params={"ind_x": "cell", "ind_y": "cell", "method": "method"},
-            )
-        )
-    except ToolError as err:
-        if err.tool_code == "not_found":
-            return _output(
-                problems=[
-                    _problem(
-                        "pmaxtp_cell_missing",
-                        ["cell", "method"],
-                        cell=label,
-                        method=method,
-                    )
-                ]
-            )
-        raise
-    result = document.get("result")
-    data: dict[str, Any] = result if isinstance(result, dict) else {}
-    return _output(
-        rows=[
-            *store_rows(ctx, ("raw",)),
-            _row(
-                "pmaxtp_cell",
-                cell=label,
-                method=method,
-                latitude=data.get("latitude"),
-                longitude=data.get("longitude"),
-            ),
-        ]
-    )
-
-
 # --- operations 9-11: station series -----------------------------------------------
 
 

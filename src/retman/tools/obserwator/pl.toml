@@ -6,10 +6,6 @@ description = "Wyszukiwanie stacji hydrologicznych i meteorologicznych IMGW-PIB 
 label = "Dane bieżące i ostrzeżenia IMGW"
 description = "Aktualne pomiary z serwera IMGW-PIB: stan wody i przepływ, dane meteorologiczne i synoptyczne, ostrzeżenia hydrologiczne i meteorologiczne, stany alarmowe i ostrzegawcze stacji"
 
-[categories.obserwator_pmaxtp]
-label = "Opady maksymalne PMAXTP"
-description = "Opady maksymalne prawdopodobne PMAXTP (kwantyle opadu dla czasu trwania i prawdopodobieństwa) dla punktu o podanych współrzędnych albo dla zapisanej komórki siatki"
-
 [categories.obserwator_series]
 label = "Szeregi czasowe stacji IMGW i ČHMÚ"
 description = "Szeregi dobowe i miesięczne stacji IMGW-PIB i ČHMÚ: opady, przepływy, stany wody, temperatury, dobowe dane synoptyczne; eksport do CSV, pokrycie danych stacji, budowa szeregów w magazynie"
@@ -174,75 +170,6 @@ label = "Tylko stacje główne"
 question = "Czy pobrać tylko główne stacje hydrologiczne?"
 model_question = "Czy polecenie mówi, że chodzi tylko o główne stacje hydrologiczne?"
 help = "Stacje główne to wybrane, najważniejsze wodowskazy. Bez tego ograniczenia lista obejmuje wszystkie stacje hydrologiczne."
-
-[operations.get_pmaxtp]
-label = "Opady maksymalne PMAXTP dla punktu"
-description = "Pobierz z serwera IMGW opady maksymalne prawdopodobne PMAXTP dla punktu o podanych współrzędnych: tabela kwantyli opadu dla czasów trwania od 5 do 180 minut i prawdopodobieństw przewyższenia, metoda POT albo AMP, z możliwością zapisu komórki siatki w magazynie."
-summary = "Gotowe. Wynik #{number}: tabela PMAXTP (metoda {method}) dla punktu {latitude}°N, {longitude}°E, wierszy: {rows}."
-
-[operations.get_pmaxtp.params.point]
-label = "Punkt"
-question = "Dla jakiego punktu (współrzędne) pobrać opady maksymalne?"
-example = "52.23, 21.01"
-help = "Podaj współrzędne w WGS84 (szerokość i długość geograficzna, np. 52.23 21.01) albo w PL-1992. PMAXTP obejmuje obszar Polski: szerokość 49–55°, długość 14–24,5°."
-
-[operations.get_pmaxtp.params.method]
-label = "Metoda obliczeń"
-question = "Którą metodą pobrać PMAXTP: POT czy AMP?"
-model_question = "Którą metodę obliczeń PMAXTP wymienia polecenie: POT czy AMP?"
-help = "POT to metoda maksimów ponadprogowych, AMP — maksimów rocznych; wyniki obu metod różnią się."
-options.pot.label = "POT (maksima ponadprogowe)"
-options.pot.description = "POT, peaks over threshold, metoda ponadprogowa, maksima przekraczające próg"
-options.amp.label = "AMP (maksima roczne)"
-options.amp.description = "AMP, annual maximum precipitation, metoda maksimów rocznych, roczne maksima"
-options.unspecified.description = "Polecenie nie podaje metody POT ani AMP"
-
-[operations.get_pmaxtp.params.storage]
-label = "Zapis w magazynie"
-question = "Czy zapisać komórkę PMAXTP także w magazynie Obserwatora, czy tylko w pliku wyniku?"
-model_question = "Czy polecenie każe zapisać dane PMAXTP w magazynie albo mówi, że wynik ma być tylko w pliku?"
-help = "Zapis w magazynie zachowuje komórkę siatki do późniejszego odczytu bez internetu; sam plik wyniku nie zostawia nic w magazynie."
-options.none.label = "Tylko plik wyniku"
-options.none.description = "tylko plik wyniku, bez zapisu w magazynie, jednorazowo, bez magazynu"
-options.store.label = "Zapisz także w magazynie"
-options.store.description = "zapisz w magazynie, zapamiętaj komórkę, zachowaj w magazynie, na później, do odczytu offline"
-options.unspecified.description = "Polecenie nic nie mówi o zapisie w magazynie"
-
-[operations.get_pmaxtp.params.probability]
-unset = "wszystkie prawdopodobieństwa z tabeli PMAXTP"
-label = "Prawdopodobieństwo"
-question = "Dla jakiego prawdopodobieństwa przewyższenia zawęzić tabelę (np. 1%, 2%, 10%)?"
-example = "1%"
-help = "Opcjonalny filtr wyniku: tabela PMAXTP zawiera kilka prawdopodobieństw, podaj te, które Cię interesują (np. 1% i 10%)."
-
-[operations.get_pmaxtp.params.duration]
-unset = "wszystkie czasy trwania z tabeli PMAXTP"
-label = "Czas trwania opadu"
-question = "Dla jakiego czasu trwania opadu zawęzić tabelę (np. 15 min, 1 h)?"
-example = "15 min"
-help = "Opcjonalny filtr wyniku: PMAXTP podaje opady dla czasów od 5 do 180 minut, podaj te, które Cię interesują."
-
-[operations.read_stored_pmaxtp]
-label = "Odczyt zapisanej komórki PMAXTP"
-description = "Odczytaj z lokalnego magazynu Obserwatora zapisaną wcześniej komórkę siatki PMAXTP (indeksy ind_x i ind_y, np. 751/317) bez internetu: tabela opadów maksymalnych prawdopodobnych tej komórki."
-summary = "Gotowe. Wynik #{number}: tabela PMAXTP komórki {cell[ind_x]}/{cell[ind_y]} (metoda {method}), wierszy: {rows}."
-
-[operations.read_stored_pmaxtp.params.cell]
-label = "Komórka siatki PMAXTP"
-question = "Którą komórkę siatki PMAXTP odczytać (ind_x/ind_y)?"
-example = "751/317"
-help = "Podaj indeksy komórki, np. 751/317 albo „ind_x 751 ind_y 317”. Indeksy znasz z wyniku wcześniejszego pobrania PMAXTP z zapisem w magazynie."
-
-[operations.read_stored_pmaxtp.params.method]
-label = "Metoda obliczeń"
-question = "Którą metodą policzoną komórkę odczytać: POT czy AMP?"
-model_question = "Którą metodę obliczeń PMAXTP wymienia polecenie: POT czy AMP?"
-help = "W magazynie komórka jest zapisana osobno dla każdej metody."
-options.pot.label = "POT (maksima ponadprogowe)"
-options.pot.description = "POT, peaks over threshold, metoda ponadprogowa, maksima przekraczające próg"
-options.amp.label = "AMP (maksima roczne)"
-options.amp.description = "AMP, annual maximum precipitation, metoda maksimów rocznych, roczne maksima"
-options.unspecified.description = "Polecenie nie podaje metody POT ani AMP"
 
 [operations.export_station_series]
 label = "Eksport szeregu stacji do CSV"
@@ -636,14 +563,14 @@ summary = "Gotowe. Wynik #{number}: magazyn Obserwatora jest gotowy: dane {store
 
 [operations.inspect_obserwator_store]
 label = "Opis magazynu Obserwatora"
-description = "Pokaż, co jest w lokalnym magazynie Obserwatora: czy magazyn jest gotowy, jakie wersje zawiera (archiwa, szeregi, katalogi stacji, komórki PMAXTP, obserwacje), problemy i sumy kontrolne SHA-256; co mam w magazynie IMGW; bez internetu."
+description = "Pokaż, co jest w lokalnym magazynie Obserwatora: czy magazyn jest gotowy, jakie wersje zawiera (archiwa, szeregi, katalogi stacji, obserwacje), problemy i sumy kontrolne SHA-256; co mam w magazynie IMGW; bez internetu."
 summary = "Gotowe. Wynik #{number}: opis magazynu Obserwatora zapisano w wyniku (wpisów: {entries}, problemów: {problem_count})."
 
 [operations.inspect_obserwator_store.params.kind]
 unset = "wszystkie rodzaje wpisów"
 label = "Rodzaj wpisów"
-question = "Jakich wpisów magazynu dotyczy opis: archiwów, szeregów, katalogów stacji, komórek PMAXTP, analiz, obserwacji czy problemów?"
-model_question = "Czy polecenie ogranicza opis magazynu do jednego rodzaju wpisów: archiwów, szeregów, katalogów stacji, komórek PMAXTP, analiz, obserwacji albo problemów?"
+question = "Jakich wpisów magazynu dotyczy opis: archiwów, szeregów, katalogów stacji, analiz, obserwacji czy problemów?"
+model_question = "Czy polecenie ogranicza opis magazynu do jednego rodzaju wpisów: archiwów, szeregów, katalogów stacji, analiz, obserwacji albo problemów?"
 help = "Bez wskazania rodzaju opisuję wszystkie wpisy magazynu."
 options.archive.label = "Archiwa"
 options.archive.description = "archiwa, pliki archiwalne, ZIP, pobrane archiwa danych"
@@ -651,8 +578,6 @@ options.series.label = "Szeregi"
 options.series.description = "szeregi, szeregi czasowe, zbudowane szeregi stacji, Parquet"
 options.catalog.label = "Katalogi stacji"
 options.catalog.description = "katalogi stacji, katalog stacji, stations.geojson, lista stacji z położeniem"
-options.pmaxtp.label = "Komórki PMAXTP"
-options.pmaxtp.description = "PMAXTP, komórki PMAXTP, opady maksymalne, zapisane komórki siatki"
 options.analyses.label = "Zapisane analizy"
 options.analyses.description = "analizy, zapisane analizy stacji policzone przez Hydrologa, stany i przepływy charakterystyczne, trendy"
 options.observation.label = "Obserwacje"
@@ -697,9 +622,6 @@ license_terms = "{text}"
 partial_items = "Nie udało się przetworzyć {failed} z {total} pozycji; szczegóły są w dokumencie narzędzia w folderze wyniku (tool_*.json)."
 no_rows = "Narzędzie nie zwróciło żadnych wierszy."
 stations_without_location = "{count} stacji katalogu nie ma położenia (współrzędnych); można je uzupełnić plikiem z położeniami stacji."
-pmaxtp_probability_missing = "W tabeli PMAXTP nie ma prawdopodobieństwa {requested} %; dostępne: {available} %."
-pmaxtp_duration_missing = "W tabeli PMAXTP nie ma czasu trwania {requested} min; dostępne: {available} min."
-pmaxtp_nothing_selected = "Żadna z żądanych wartości nie występuje w tabeli PMAXTP; zapisano całą tabelę."
 arch_not_published = "Serwer nie publikuje {count} z {total} żądanych plików; pozostałe pobrano."
 arch_export_partial = "Magazyn ma tylko {found} z {total} plików archiwów wybranego zbioru i lat; pozostałych nie wyeksportowano."
 
@@ -715,7 +637,6 @@ pyarrow_missing = "Do szeregów w magazynie Obserwatora potrzebny jest pakiet py
 station_catalog_missing = "Magazyn Obserwatora nie ma katalogu stacji. Wybierz źródło „serwer” albo najpierw zbuduj katalog („Zbuduj katalog stacji IMGW”)."
 user_locations_missing = "Nie można odczytać pliku z położeniami stacji ({path})."
 user_locations_invalid = "Plik z położeniami stacji ({path}) musi być plikiem CSV w UTF-8 z kolumnami station_code, latitude i longitude."
-pmaxtp_cell_missing = "Magazyn nie ma zapisanej komórki PMAXTP {cell} (metoda {method}). Zapisz ją operacją pobrania PMAXTP z zapisem w magazynie."
 series_missing = "Magazyn Obserwatora nie ma szeregu zbioru {dataset}. Wybierz źródło „serwer” (pobierze archiwa i zbuduje szereg) albo zbuduj szereg z archiwów w magazynie."
 station_not_in_series = "Stacji {station} nie ma w szeregu zbioru {dataset} w magazynie. Wybierz inną stację, inny zbiór albo źródło „serwer”."
 variables_not_in_series = "Szereg nie ma wybranych zmiennych: {detail}"
@@ -765,10 +686,6 @@ value = "wszystkie stacje synoptyczne IMGW-PIB (cała lista)"
 [preview.warnings_both]
 label = "Rodzaj ostrzeżeń"
 value = "hydrologiczne i meteorologiczne"
-
-[preview.pmaxtp_cell]
-label = "Komórka w magazynie"
-value = "{cell} (metoda {method}), punkt {latitude}°N, {longitude}°E"
 
 [preview.store_coverage]
 label = "Dane w magazynie"
