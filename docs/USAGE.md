@@ -3,8 +3,8 @@
 A user guide: how to set up Retman, how to issue commands, answer questions, approve plans and
 find results — in the terminal and from Python.
 
-**Status:** before v0.1.0. Ten Kartograf, 20 Obserwator (formerly IMGWTools)
-and nine Hydrolog operations, 39 in all, work (section 9) with a decision model
+**Status:** before v0.1.0. Ten Kartograf, 18 Obserwator (formerly IMGWTools)
+and nine Hydrolog operations, 37 in all, work (section 9) with a decision model
 compatible with the OpenAI API (e.g. LM Studio); the basal backend does not exist yet.
 
 > **About the examples.** The runs below were recorded on Retman 0.1.0.dev0 with Kartograf 0.8.0
@@ -807,8 +807,8 @@ Codes 10 and 11 do not mean an error: the result was printed, and the code says 
 
 ## 9. What Retman Can Do Now
 
-Operations fall into nine groups: two for Kartograf (spatial data and SoilGrids soil data, the latter
-shared with Hydrolog), five for Obserwator and two more for Hydrolog; Retman first picks the group, then
+Operations fall into eight groups: two for Kartograf (spatial data and SoilGrids soil data, the latter
+shared with Hydrolog), four for Obserwator and two more for Hydrolog; Retman first picks the group, then
 the operation.
 
 ### 9.1. Kartograf 0.8.0 — spatial data and SoilGrids soils (ADR-001, ADR-012, ADR-016)
