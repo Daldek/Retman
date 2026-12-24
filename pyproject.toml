@@ -72,6 +72,8 @@ tools = [
 # `uv sync --locked --all-extras` (the gate, CI) installs the development tools and the
 # tools Retman adapts, so the conformance tests run against them (DEV-6.3).
 default-groups = ["dev", "tools"]
+# The build backends' versions of Nogat's current release set candidate (DEV-6.3).
+build-constraint-dependencies = ["hatchling==1.33.0", "setuptools==84.2.1"]
 
 [tool.hatch.version]
 path = "src/retman/__init__.py"
