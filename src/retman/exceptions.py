@@ -336,6 +336,8 @@ class OutOfScopeError(RetmanError):
     decisions : list[dict[str, Any]], optional
         The model decisions that led here (audit records: ``name``, ``key``,
         ``confidence``, ``confidence_method``, ``probabilities``), in order.
+    hint : str, optional
+        What to do instead, when it is not another of the operations.
     """
 
     default_code: ClassVar[ErrorCode] = "unsupported"
@@ -346,13 +348,15 @@ class OutOfScopeError(RetmanError):
         operations: list[str],
         text: str,
         decisions: list[dict[str, Any]] | None = None,
+        *,
+        hint: str = "Describe one of the operations listed in details.operations.",
     ) -> None:
         self.operations = operations
         self.decisions = decisions or []
         super().__init__(
             "The command matches none of the operations Retman offers",
             details={"operations": list(operations)},
-            hint="Describe one of the operations listed in details.operations.",
+            hint=hint,
             text=text,
         )
 

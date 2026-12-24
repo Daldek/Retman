@@ -45,7 +45,7 @@ ADR-x`); each relation is recorded on both sides.
 | [ADR-014](#adr-014-no-network-before-confirmation-preview-and-check) | No network before confirmation: preview and check | accepted | 2026-10-19 |
 | [ADR-015](#adr-015-tool-stores-outside-results-folders) | Tool stores outside results folders | accepted; amended by [ADR-021](decisions/0021-user-environment.md), [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) | 2026-10-19 |
 | [ADR-016](#adr-016-geometry-file-as-an-area) | Geometry file as an area | accepted; amends ADR-001, ADR-004 | 2026-10-19 |
-| [ADR-017](#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition) | All of IMGWTools in v0.1 and two-stage recognition | accepted; amends ADR-001, ADR-004; erratum 1 (projects removed, Nogat ECO-054), erratum 2 (task name extractor removed) | 2026-10-19 |
+| [ADR-017](#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition) | All of IMGWTools in v0.1 and two-stage recognition | accepted; amends ADR-001, ADR-004; amended by [ADR-035](decisions/0035-paused-without-pmaxtp.md); erratum 1 (projects removed, Nogat ECO-054), erratum 2 (task name extractor removed) | 2026-10-19 |
 | [ADR-018](#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03) | MCP: tools via the Python API, Retman server in v0.3 | accepted | 2026-10-19 |
 | [ADR-019](#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs) | Static manifests and `retman-scaffold` from tool catalogs | accepted; amended by [ADR-022](decisions/0022-agent-interfaces.md) | 2026-10-19 |
 | [ADR-020](decisions/0020-error-registry.md) | Adopt the shared error registry | accepted | 2026-10-24 |
@@ -63,6 +63,7 @@ ADR-x`); each relation is recorded on both sides.
 | [ADR-032](decisions/0032-repository-on-github.md) | Repository `github.com/Daldek/Retman` | accepted | 2026-10-11 |
 | [ADR-033](decisions/0033-provider-attribution-passed-on.md) | The providers' attribution of the tools is passed on into every result and table | accepted; erratum 1 (DEV §20 after Nogat ECO-065 and ECO-068), erratum 2 (the order of DEV-20.4), erratum 3 (the pins of `candidate-4` emit the lines) | 2026-11-13 |
 | [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md) | The raw and data roots of Obserwator: two settings, routed by command | accepted; amends ADR-015, [ADR-021](decisions/0021-user-environment.md), [ADR-024](decisions/0024-imgwtools-data-output.md) | 2026-11-14 |
+| [ADR-035](decisions/0035-paused-without-pmaxtp.md) | Retman paused: no PMAXTP, Obserwator held to its pin | accepted; amends ADR-017 | 2026-12-24 |
 
 ---
 
@@ -535,7 +536,7 @@ trail.
 ## ADR-017: All of IMGWTools in v0.1 and two-stage recognition
 
 **Date:** 2026-10-19
-**Status:** accepted; amends ADR-001 and ADR-004
+**Status:** accepted; amended by [ADR-035](decisions/0035-paused-without-pmaxtp.md) (2026-12-24, PMAXTP no longer offered); amends ADR-001 and ADR-004
 
 **Context:** [PRD 7.1](PRD.md#71-in-scope-for-v01) requires operations from at least two tools. Author: "all of IMGW goes into
 v0.1", along with ČHMÚ.

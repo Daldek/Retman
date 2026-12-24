@@ -42,6 +42,8 @@ STEERING = (
     "the only tool",
 )
 LINK = re.compile(r"^- \[[^\]]+\]\(https://[^)\s]+\): \S.*$")
+# The first block quote of the README, in one line: the pause of the project (ADR-035)
+NOTICE = re.sub(r"\n> ", " ", (ROOT / "README.md").read_text("utf-8").split("\n\n")[1])
 
 
 class TestFiles:
@@ -95,6 +97,11 @@ class TestBudgets:
 
     def test_a_command_summary_fits_the_catalog_tool_summary_budget(self) -> None:
         assert all(len(command.summary) <= 100 for command in COMMANDS)
+
+
+def test_the_pause_stands_first_with_one_text_in_the_readme_and_both_guides() -> None:
+    assert NOTICE.startswith("> **Paused since 2026-12.** Retman works only with ")
+    assert AGENTS.splitlines()[2] == LLMS.splitlines()[2] == NOTICE
 
 
 class TestAgentsMd:
@@ -172,12 +179,15 @@ class TestAgentsMd:
 class TestLlmsTxt:
     """The layout of llmstxt.org (DOC-5.1, DOC-5.2)."""
 
-    def test_it_starts_with_the_name_and_a_one_paragraph_summary(self) -> None:
+    def test_it_starts_with_the_name_the_notice_and_a_one_paragraph_summary(
+        self,
+    ) -> None:
         lines = LLMS.splitlines()
 
         assert lines[0] == "# Retman"
-        assert lines[1] == "" and lines[2].startswith("> ")
-        assert lines[3] == ""
+        assert lines[1] == "" and lines[2] == NOTICE
+        assert lines[3] == ">" and lines[4].startswith("> A CLI and Python library")
+        assert lines[5] == ""
 
     def test_h2_sections_hold_only_links_each_with_a_note(self) -> None:
         sections = LLMS.split("\n## ")[1:]

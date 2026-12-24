@@ -23,8 +23,7 @@ from obserwator import (
 )
 
 from retman.adapters.catalog import load_reference
-from retman.extractors.coordinates import PMAXTP_LATITUDE, PMAXTP_LONGITUDE
-from retman.registry.loader import load_operations
+from retman.registry.loader import load_operations, version_matches
 from retman.registry.operation import Operation
 from retman.tools.obserwator import describe
 from retman.tools.obserwator import manifest as obserwator_manifest
@@ -46,12 +45,11 @@ def operations() -> dict[str, Operation]:
     )
 
 
-def test_the_manifest_has_20_operations_in_five_categories(operations):
-    assert len(operations) == 20
+def test_the_manifest_has_18_operations_in_four_categories(operations):
+    assert len(operations) == 18
     assert Counter(operation.category for operation in operations.values()) == {
         "obserwator_catalog": 3,
         "obserwator_current": 3,
-        "obserwator_pmaxtp": 2,
         "obserwator_series": 3,
         "obserwator_archives": 9,
     }
@@ -68,8 +66,20 @@ def test_every_reference_of_every_operation_resolves_to_a_function(operations):
     assert callable(load_reference(MANIFEST["client"]))
 
 
-def test_the_tool_version_range_is_the_released_major():
-    assert MANIFEST["supported_versions"] == ">=3.0.0.dev0,<4"
+def test_no_operation_and_no_offered_value_reaches_pmaxtp(operations):
+    for operation in operations.values():
+        named = [*operation.spec["commands"], *operation.spec["outputs"]]
+        for param in operation.spec["params"]:
+            named += [*param.get("options", []), *param.get("tool_values", {}).values()]
+        assert not [name for name in named if "pmaxtp" in name], operation.id
+
+
+@pytest.mark.parametrize(
+    ("version", "supported"),
+    [("3.0.0.dev0", True), ("3.0.1", True), ("3.1.0", False), ("3.12.0", False)],
+)
+def test_the_tool_version_range_holds_the_pin_and_no_later_minor(version, supported):
+    assert version_matches(version, MANIFEST["supported_versions"]) is supported
     assert MANIFEST["distribution"] == "obserwator"
     assert "obserwator[store]" in MANIFEST["source"]
 
@@ -122,9 +132,6 @@ CHOICES = [
     ("list_obserwator_datasets", "provider", "datasets list", "provider"),
     ("list_obserwator_datasets", "kind", "datasets list", "kind"),
     ("fetch_imgw_warnings", "kind", "current warnings", "kind"),
-    ("get_pmaxtp", "method", "pmaxtp fetch", "method"),
-    ("get_pmaxtp", "method", "pmaxtp sync", "method"),
-    ("read_stored_pmaxtp", "method", "pmaxtp read", "method"),
     ("export_station_series", "dataset", "series export", "dataset"),
     ("export_station_series", "year_type", "series export", "year_type"),
     ("show_station_coverage", "dataset", "series summary", "dataset"),
@@ -149,16 +156,6 @@ def test_a_source_that_only_the_adapter_names_maps_to_the_tools_source(operation
         "store": "store",
     }
     assert set(PROVIDER_VALUES.values()) == option_choices("stations find", "provider")
-
-
-def test_the_pmaxtp_frame_is_the_frame_of_the_catalog():
-    option = {o.name: o for o in CATALOG["pmaxtp fetch"].options}
-
-    assert (option["latitude"].minimum, option["latitude"].maximum) == PMAXTP_LATITUDE
-    assert (
-        option["longitude"].minimum,
-        option["longitude"].maximum,
-    ) == PMAXTP_LONGITUDE
 
 
 def test_the_csv_columns_are_the_fields_of_the_tools_models():

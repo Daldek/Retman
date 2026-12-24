@@ -299,6 +299,7 @@ invalid_range = "Wartość musi mieścić się w zakresie {minimum}–{maximum}.
 invalid_file = "Niepoprawny plik wejściowy: {error}"
 invalid_geometry = "Nie znaleziono pliku geometrii: {path}"
 out_of_scope_message = "Polecenie nie dotyczy dostępnych operacji: {operations}"
+pmaxtp_message = "Retman nie podaje opadów maksymalnych PMAXTP: jego wersja Obserwatora czyta zastąpiony atlas z lat 1986–2015. Obecny atlas daje Obserwator nowszy niż 3.12.0, zainstalowany osobno, poleceniem: obserwator pmaxtp fetch --latitude <szerokość> --longitude <długość>"
 no_operations = "Brak dostępnych operacji. Sprawdź zainstalowane narzędzia."
 help_fallback = "Wybierz numer albo podaj wartość własnymi słowami."
 category = "Której grupy operacji dotyczy polecenie?"

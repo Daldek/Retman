@@ -31,35 +31,6 @@ from retman.tools.obserwator.client import ObserwatorClient
 # The statuses of a plan item of the tool (``PlanItem.status``)
 PlanStatus = Literal["current", "newer", "missing", "unverifiable", "check_failed"]
 
-# A synthetic PMAXTP answer (the real endpoint's structure, invented numbers):
-# 7 durations x 6 probabilities in each of the tables ks, sg and rb
-PMAXTP_DURATIONS = ("15", "30", "45", "60", "90", "120", "180")
-PMAXTP_PROBABILITIES = ("1", "2", "5", "10", "20", "50")
-PMAXTP_URL = "https://powietrze.imgw.pl/tpmax-api/point/{method}/KS/{lat}/{lon}"
-
-
-def pmaxtp_payload(ind_x: int = 751, ind_y: int = 317) -> dict[str, Any]:
-    """The JSON body of the PMAXTP endpoint for the cell ``ind_x``/``ind_y``."""
-
-    def table(scale: float) -> dict[str, dict[str, float]]:
-        return {
-            duration: {
-                probability: round(scale * (index + 1) * (7 - position) / 2, 1)
-                for position, probability in enumerate(PMAXTP_PROBABILITIES)
-            }
-            for index, duration in enumerate(PMAXTP_DURATIONS)
-        }
-
-    return {
-        "point": {
-            "indX": ind_x,
-            "indY": ind_y,
-            "dataLon": 21.0,
-            "dataLat": 52.25,
-        },
-        "data": {"ks": table(5.0), "sg": table(6.0), "rb": table(0.5)},
-    }
-
 
 @cache
 def fixture_store() -> Path:
@@ -90,7 +61,7 @@ def discard_fixture_store() -> None:
 
 
 def raw_root(store: Path) -> Path:
-    """The raw root of a test store (archives, station sources, PMAXTP cells)."""
+    """The raw root of a test store (archives, station sources)."""
     return store / "raw"
 
 

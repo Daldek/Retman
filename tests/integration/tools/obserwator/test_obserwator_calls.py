@@ -206,51 +206,6 @@ CASES: list[tuple[str, dict[str, Any], list[tuple[str, dict, str | None]]]] = [
         [("current hydro-states", {"main_only": True}, "hydro_states"), PROVIDERS_CALL],
     ),
     (
-        "get_pmaxtp",
-        {
-            "point": {"type": "point", "latitude": 52.23, "longitude": 21.01},
-            "method": "pot",
-            "storage": "none",
-        },
-        [
-            (
-                "pmaxtp fetch",
-                {"latitude": 52.23, "longitude": 21.01, "method": "POT"},
-                "pmaxtp_table",
-            ),
-            PROVIDERS_CALL,
-        ],
-    ),
-    (
-        "get_pmaxtp",
-        {
-            "point": {"type": "point", "latitude": 50.06, "longitude": 19.94},
-            "method": "amp",
-            "storage": "store",
-            "probability": [0.01],
-        },
-        [
-            (
-                "pmaxtp sync",
-                {"latitude": 50.06, "longitude": 19.94, "method": "AMP"},
-                "pmaxtp_table",
-            ),
-            PROVIDERS_CALL,
-        ],
-    ),
-    (
-        "read_stored_pmaxtp",
-        {"cell": {"type": "grid_cell", "ind_x": 751, "ind_y": 317}, "method": "pot"},
-        [
-            (
-                "pmaxtp read",
-                {"ind_x": 751, "ind_y": 317, "method": "POT"},
-                "pmaxtp_table",
-            ),
-            PROVIDERS_CALL,
-        ],
-    ),
-    (
         "show_station_coverage",
         {"dataset": "pl_meteo_precip_daily"},
         [("series summary", {"dataset": PRECIP}, "obserwator_report")],
@@ -435,16 +390,6 @@ def test_a_rejection_of_the_tool_leads_back_to_the_parameter_that_caused_it(
         ),
         tmp_path,
     )
-    outside = build(
-        operations,
-        "get_pmaxtp",
-        {
-            "point": {"type": "point", "latitude": 10.0, "longitude": 21.0},
-            "method": "pot",
-            "storage": "none",
-        },
-        tmp_path,
-    )
     too_early = build(
         operations,
         "export_station_series",
@@ -462,9 +407,6 @@ def test_a_rejection_of_the_tool_leads_back_to_the_parameter_that_caused_it(
     assert route_error(half_year[0], error, names("export_station_series")) == [
         "year_type"
     ]
-    # A point outside Poland is a point, not a "latitude" the user never typed
-    error = blame(outside[0], tmp_path)
-    assert route_error(outside[0], error, names("get_pmaxtp")) == ["point"]
     # Years before the dataset's first year are the period
     error = blame(too_early[0], tmp_path)
     assert route_error(too_early[0], error, names("export_station_series")) == [

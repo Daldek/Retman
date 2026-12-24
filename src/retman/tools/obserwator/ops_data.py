@@ -1,7 +1,7 @@
-"""The Obserwator operations 1–11: stations, live data, PMAXTP and station series.
+"""The Obserwator operations on stations, live data and station series.
 
-Categories ``obserwator_catalog``, ``obserwator_current``, ``obserwator_pmaxtp``
-and ``obserwator_series``. The manifest of the tool lists
+Categories ``obserwator_catalog``, ``obserwator_current`` and
+``obserwator_series``. The manifest of the tool lists
 ``OPERATIONS`` among its own; the archive operations live in ``ops_archives``.
 Nothing here imports the tool.
 """
@@ -34,16 +34,6 @@ def _year_type_param() -> ParamSpec:
         "options": ["hydrological", "calendar"],
         "extractor": "year_type",
         "option_values": {"hydrological": "hydrological", "calendar": "calendar"},
-        "required": True,
-    }
-
-
-def _method_param() -> ParamSpec:
-    return {
-        "name": "method",
-        "type": "choice",
-        "options": ["pot", "amp"],
-        "tool_values": {"pot": "POT", "amp": "AMP"},
         "required": True,
     }
 
@@ -162,62 +152,6 @@ OPERATIONS: Final[list[OperationSpec]] = [
         "calls": f"{_CALLS}:fetch_hydro_states",
         "commands": ["current hydro-states", "datasets providers"],
         "describe": f"{_DESCRIBE}:describe_fetch_hydro_states",
-    },
-    {
-        "id": "get_pmaxtp",
-        "category": "obserwator_pmaxtp",
-        "description": "Get PMAXTP maximum precipitation for a point",
-        "inputs": [],
-        "outputs": ["pmaxtp_table"],
-        "params": [
-            {"name": "point", "type": "free", "extractor": "point", "required": True},
-            _method_param(),
-            {
-                "name": "storage",
-                "type": "choice",
-                "options": ["none", "store"],
-                "required": True,
-            },
-            {
-                "name": "probability",
-                "type": "free",
-                "extractor": "probability",
-                "multiple": True,
-            },
-            {
-                "name": "duration",
-                "type": "free",
-                "extractor": "duration",
-                "multiple": True,
-            },
-        ],
-        "calls": f"{_CALLS}:get_pmaxtp",
-        "commands": ["pmaxtp fetch", "pmaxtp sync", "datasets providers", "store info"],
-        "describe": f"{_DESCRIBE}:describe_get_pmaxtp",
-        "preview": f"{_PREVIEW}:preview_get_pmaxtp",
-        "no_check": "The PMAXTP service gives no availability or update signal: "
-        "check_pmaxtp is an offline plan that reports the freshness of a cell as "
-        "unverifiable, and the cell is known only after the request itself.",
-    },
-    {
-        "id": "read_stored_pmaxtp",
-        "category": "obserwator_pmaxtp",
-        "description": "Read a PMAXTP grid cell kept in the store",
-        "inputs": [],
-        "outputs": ["pmaxtp_table"],
-        "params": [
-            {
-                "name": "cell",
-                "type": "free",
-                "extractor": "grid_cell",
-                "required": True,
-            },
-            _method_param(),
-        ],
-        "calls": f"{_CALLS}:read_stored_pmaxtp",
-        "commands": ["pmaxtp read", "datasets providers", "store info"],
-        "describe": f"{_DESCRIBE}:describe_read_stored_pmaxtp",
-        "preview": f"{_PREVIEW}:preview_read_stored_pmaxtp",
     },
     {
         "id": "export_station_series",

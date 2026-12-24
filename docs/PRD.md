@@ -163,8 +163,9 @@ Varied — Retman must support **two paths**:
 ### 7.1. In scope for v0.1
 
 - Single operations (no chains) of three tools: Kartograf 0.8.0 (ten operations: six on spatial data of GUGiK and Copernicus, two on SoilGrids soils, the creation and the overview of its store),
-  the whole of Obserwator 3.0.0 (all user-facing capabilities, including ČHMÚ data;
-  20 operations in 5 categories; projects belong to Archiwista, Nogat ECO-054) and the basic
+  Obserwator 3.0.0 (all user-facing capabilities, including ČHMÚ data, without PMAXTP,
+  [ADR-035](decisions/0035-paused-without-pmaxtp.md);
+  18 operations in 4 categories; projects belong to Archiwista, Nogat ECO-054) and the basic
   routes of Hydrolog 0.8.0 in the Nogat registry (nine operations) — section 7.2, [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition).
 - Scenarios S-01 to S-04.
 - Requirements W-01 to W-11, W-15 and W-17, plus N-12.
@@ -190,22 +191,20 @@ is two-stage: category, then operation ([ARCHITECTURE section 3.4](ARCHITECTURE.
 | hydrologic soil groups HSG (A–D, SCS-CN) from the SoilGrids texture of one depth | Kartograf | sheet code, rectangle in PL-1992 or WGS84, geometry file |
 | overview of the store: its segments (product, country, dataset), read-only | Kartograf | — |
 
-**Obserwator 3.0.0** ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)): 20 operations in five categories, on IMGW-PIB and ČHMÚ data
+**Obserwator 3.0.0** ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)): 18 operations in four categories, on IMGW-PIB and ČHMÚ data
 ([ARCHITECTURE section 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)):
 
 | Category | Operations |
 | --- | --- |
 | stations and data registry | search for IMGW-PIB and ČHMÚ stations (by name, river, kind); build a station catalog in the store; list datasets and providers |
 | current data and warnings | current measurements of a hydrological, meteorological or synoptic station; hydrological and meteorological warnings; water levels at stations (alarm and warning levels) |
-| PMAXTP maximum precipitation | maximum precipitation table for a point (POT or AMP method; optionally for selected probabilities and durations); read a stored grid cell |
 | station time series | export a station series to CSV (dataset, period, hydrological or calendar year, variables); data coverage of a station in the store; build series |
 | archives and store | download hydrological, meteorological or synoptic archives (also warning archives and actinometric data) to the results folder; check archives against the store (plan); download archives to the store, also per plan; export stored archives; create and describe the store |
 
 The first scenario S-01 ("Pobierz dobowe opady ze stacji Poznań z lat 2000–2020" — download daily
-precipitation from the Poznań station for 2000–2020) is a station series export. Six catalog
-commands of the tool are deliberately excluded, with justification (a URL builder, a check that
-cannot verify a cell not downloaded yet, a duplicated read and the commands describing the
-catalog itself; [ARCHITECTURE section 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations)).
+precipitation from the Poznań station for 2000–2020) is a station series export. The catalog
+commands of the tool that are deliberately excluded, PMAXTP among them, are listed with
+their reasons in [ARCHITECTURE section 3.2.11](ARCHITECTURE.md#3211-obserwator-300-operations).
 
 **Hydrolog 0.8.0** ([ARCHITECTURE section 3.2.12](ARCHITECTURE.md#3212-hydrolog-080-operations)): its basic routes in the Nogat registry, nine
 operations computed offline: a design hyetograph, SCS-CN effective rainfall, the time of
@@ -272,7 +271,7 @@ testers). The first version recommended for production deployments: **1.0.0**.
 | unknown accuracy of a small model on hydrological vocabulary | a lot of follow-up questions or errors | test set from day one, synonyms in descriptions, option of a larger model |
 | weak hardware of users | Retman too slow or impossible to run | smallest model, diagnostics, model on the organisation's server (from 0.1, section 3.3) |
 | maintaining conformance with five tools | Retman breaks after changes in the tools | tests on tool versions and conformance check by execution (`retman scaffold check`, [ADR-019](DECISIONS.md#adr-019-static-manifests-and-retman-scaffold-from-tool-catalogs)) in CI |
-| Kartograf 0.8.0, Obserwator 3.0.0 and Hydrolog 0.8.0 without pushed release tags | Retman depends on unreleased commits | the `tools` group pins commits until tags exist (none is pushed yet), then tags; version ranges in manifests (`>=0.8.0.dev0,<0.9`, `>=3.0.0.dev0,<4` and `>=0.8.0.dev0,<0.9` while commits are pinned, REL-5.6; `>=0.8.0,<0.9`, `>=3.0.0,<4` and `>=0.8.0,<0.9` with the tags; [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-024](decisions/0024-imgwtools-data-output.md), [ADR-025](decisions/0025-kartograf-data-output.md)) |
+| Kartograf 0.8.0, Obserwator 3.0.0 and Hydrolog 0.8.0 without pushed release tags | Retman depends on unreleased commits | the `tools` group pins commits until tags exist (none is pushed yet), then tags; version ranges in manifests (`>=0.8.0.dev0,<0.9`, `>=3.0.0.dev0,<3.1` and `>=0.8.0.dev0,<0.9` while commits are pinned, REL-5.6; `>=0.8.0,<0.9`, `>=3.0.0,<3.1` and `>=0.8.0,<0.9` with the tags; [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300), [ADR-024](decisions/0024-imgwtools-data-output.md), [ADR-025](decisions/0025-kartograf-data-output.md)) |
 | tool stores on a disk without hard links (FAT/exFAT, some network shares) | tools will not save data | `retman config init` checks hard links before writing the configuration file, `retman doctor check` — in every store folder, the Kartograf store and the two Obserwator roots ([ARCHITECTURE](ARCHITECTURE.md) sections 7.2, 9.1; [ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)) |
 | MCP client without the ability to confirm or with a model in the cloud (from 0.3) | execution without a human or leakage of command content | fail-safe closure: without confirmation the client gets only the plan; command content and paths are hidden by default ([ADR-018](DECISIONS.md#adr-018-mcp-tools-via-the-python-api-retman-server-in-v03), [ARCHITECTURE section 7.5.1](ARCHITECTURE.md#751-mcp-server-v03-w-16)) |
 | GUI part missing | integration with GUI postponed | plan as data from v0.1, decision on integration later |
