@@ -6,7 +6,7 @@
 
 Retman is not for exact calls of a tool with known options (use Kartograf, Obserwator or Hydrolog directly), for commands in other languages, or for hydrological computation beyond the listed Hydrolog operations. A language model on a separate OpenAI-compatible server only chooses between listed options; code reads numbers, dates, coordinates and identifiers.
 
-Interfaces: Python (<!-- retman:python_example -->) and the CLI (`retman <group> <verb> --option value --json`); no MCP server, no REST API. Install with `pip install "retman @ git+https://github.com/Daldek/Retman.git@f3778fdc764dd2b4410e282d9d8201cb61c93400"`; the tools are separate installs and the model server is set in `nogat.toml` (`retman config init`, `retman doctor check`).
+Interfaces: Python (<!-- retman:python_example -->) and the CLI (`retman <group> <verb> --option value --json`); no MCP server, no REST API. Install with `pip install "retman @ git+https://github.com/Daldek/Retman.git@ee3937cb35eb5741cf52cd897b0129c9447804bb"`; the tools are separate installs and the model server is set in `nogat.toml` (`retman config init`, `retman doctor check`).
 
 Work in four steps: discover (`retman commands list`, `retman commands schema --command NAME`), check (`--check` plans without effects), run (`--yes` after the user approved the plan), read (`result`, `items`, `notices`). A result is a `retman-result/1` envelope; an error is a `retman-error/1` document whose `code` is one of: <!-- retman:error_codes -->.
 

@@ -50,7 +50,7 @@ release-set members: Retman supports Kartograf `>=0.8.0.dev0,<0.9`,
 Obserwator `>=3.0.0.dev0,<3.1` and Hydrolog `>=0.8.0.dev0,<0.9`.
 
 ```bash
-uv tool install "git+https://github.com/Daldek/Retman@f3778fdc764dd2b4410e282d9d8201cb61c93400" \
+uv tool install "git+https://github.com/Daldek/Retman@ee3937cb35eb5741cf52cd897b0129c9447804bb" \
     --with "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1" \
     --with "obserwator[store] @ git+https://github.com/Daldek/Obserwator@3816b3c6a4d769a62335c63f2c6d02ae5af60b8b" \
     --with "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c"
