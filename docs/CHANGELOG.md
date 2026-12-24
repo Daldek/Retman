@@ -22,6 +22,9 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Fixed
 
+- A Kartograf store folder in Obserwator's data root (`obserwator-data.json`) or in a store of
+  Koga (`koga-store.json`) is refused, like one in Obserwator's raw root (Nogat DEV-19.12,
+  [ADR-025](decisions/0025-kartograf-data-output.md) erratum 9).
 - Obserwator 3.1 and later are refused (`>=3.0.0.dev0,<3.1`, was `<4`): Retman accepted
   3.12.0, whose provider names it does not know, so that searches and data sets of ČHMÚ failed
   ([ADR-035](decisions/0035-paused-without-pmaxtp.md)).

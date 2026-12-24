@@ -93,9 +93,9 @@ Option A.
 - The same pin emits the providers' attribution of Nogat DEV §20, so the decision of [ADR-033](0033-provider-attribution-passed-on.md) takes
   effect for Obserwator.
 - Kartograf `c9afdd3f` does not yet treat `obserwator-data.json` as the marker of a store (its
-  `STORE_MARKERS`), so neither does Retman's nested-store check, which follows Kartograf's rule
-  ([ADR-025](0025-kartograf-data-output.md) erratum 8); the settings check (`paths_overlap`) still keeps the three store folders
-  apart. The need is a `request` issue in Kartograf, not filed yet.
+  `STORE_MARKERS`); Retman's nested-store check does since 2026-12-24
+  ([ADR-025](0025-kartograf-data-output.md) erratum 9), and the settings check (`paths_overlap`) keeps the three store folders
+  apart.
 - [ARCHITECTURE 3.1](../ARCHITECTURE.md#31-modules), 3.2.4, 3.2.11, 4.3, 6.1, 7.2, 9.1, 9.3, 9.4 and 10; [USAGE 1.1](../USAGE.md#11-installation), 1.3, 7.2, 9.2
   and 11; README; `.env.example`; [PRD 10](../PRD.md#10-assumptions-and-risks); [ADR-015](../DECISIONS.md#adr-015-tool-stores-outside-results-folders), [ADR-021](0021-user-environment.md) and [ADR-024](0024-imgwtools-data-output.md) carry the amendment on
   their status lines.

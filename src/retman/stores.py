@@ -47,11 +47,15 @@ OBSERWATOR_REFERENCE_FILE = "hydro_stations_locations.csv"
 # Kartograf marks a folder as its store with this file (schema ``kartograf-store/1``)
 KARTOGRAF_MARKER = "kartograf-store.json"
 KARTOGRAF_SCHEMA = "kartograf-store/1"
-# The marker files by which Kartograf knows the stores of the Nogat tools (its
-# ``marker.STORE_MARKERS``): a store never lies in, holds or is another one (DEV 19).
-# Kartograf c9afdd3f does not know Obserwator's data root marker yet, so the states
-# of a Kartograf store, judged by Kartograf's rules, do not either
-STORE_MARKERS = (KARTOGRAF_MARKER, OBSERWATOR_MARKER)
+# The marker files of the stores of the Nogat tools (DEV-19.12): a store never lies in,
+# holds or is another one. The pinned Kartograf (its ``marker.STORE_MARKERS``) knows
+# only the first two, so Retman refuses here what that Kartograf would accept
+STORE_MARKERS = (
+    KARTOGRAF_MARKER,
+    OBSERWATOR_MARKER,
+    OBSERWATOR_DATA_MARKER,
+    "koga-store.json",
+)
 # The top folders Kartograf writes into a store, one per product and ``hsg`` (the
 # tool's ``managed_trees()``, which a test holds this set against): files in them are
 # the layout of a store, marked or not
