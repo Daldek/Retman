@@ -206,3 +206,8 @@ cleanup is still removing and removes dead code; Retman's Kartograf operations a
 `STORE_MARKERS` do not name `obserwator-data.json`, the marker of the data root of Obserwator
 ([ADR-034](0034-obserwator-raw-and-data-roots.md)), so Retman's `STORE_MARKERS`, which follow Kartograf's rule of a nested store, do not
 name it either.
+
+**Erratum 9 (2026-12-24, Nogat DEV-19.12):** Retman's `STORE_MARKERS` name all four markers of
+the standard, `obserwator-data.json` and `koga-store.json` too, although the pinned Kartograf
+does not know these two. Retman therefore refuses a Kartograf store folder in Obserwator's data
+root or in a store of Koga (state `nested`) before Kartograf is called.

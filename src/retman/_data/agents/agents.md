@@ -1,5 +1,7 @@
 # Retman - guide for agents
 
+> **Paused since 2026-12.** Retman works only with the versions of Kartograf, Obserwator and Hydrolog of November 2026 that its installation names, and those lack later corrections of data and formulas. Do not use its results for a design. Use the tools directly; Retman returns when the names of their commands and results have settled.
+>
 > Generated from the command catalog: `retman commands guide --format agents`. Do not edit it by hand.
 
 ## Purpose and scope
@@ -13,7 +15,7 @@ Use it when a person states a download or export in Polish and wants to see a ch
 
 ## Install
 
-Python 3.12 or newer: `pip install "retman @ git+https://github.com/Daldek/Retman.git"`. The tools are installed separately (Kartograf, Obserwator, Hydrolog); the model server is configured in `[retman.decision]` of `nogat.toml` (`retman config init`, `retman doctor check`). No MCP server and no REST API.
+Python 3.12 or newer: `pip install "retman @ git+https://github.com/Daldek/Retman.git@ee3937cb35eb5741cf52cd897b0129c9447804bb"`. The tools are installed separately (Kartograf, Obserwator, Hydrolog); the model server is configured in `[retman.decision]` of `nogat.toml` (`retman config init`, `retman doctor check`). No MCP server and no REST API.
 
 ## Interfaces
 

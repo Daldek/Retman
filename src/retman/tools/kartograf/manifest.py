@@ -45,7 +45,7 @@ _BDOO_YEARS = ["2026", "2025", "2024", "2023", "2022", "2021", "2015"]
 MANIFEST: ManifestSpec = {
     "tool": "kartograf",
     "distribution": "kartograf",
-    "source": "git+https://github.com/Daldek/Kartograf",
+    "source": "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1",
     "supported_versions": ">=0.8.0.dev0,<0.9",
     "translations": {"pl": "pl.toml", "en": "en.toml"},
     "client": "retman.tools.kartograf.client:create",

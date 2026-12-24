@@ -30,7 +30,6 @@ from retman.adapters.catalog import (
 from retman.attribution import Attribution
 from retman.exceptions import RetmanError
 from retman.extractors.dates import period_dates
-from retman.extractors.probability import probability_percent
 from retman.registry.manifest import HandlerOutput, HandlerWarning
 from retman.registry.operation import Operation
 
@@ -115,15 +114,6 @@ HYDRO_STATE_COLUMNS: Final = (
     "latitude",
     "longitude",
     "water_state",
-)
-PMAXTP_COLUMNS: Final = (
-    "duration_min",
-    "probability_percent",
-    "ks_mm",
-    "sg_mm",
-    "rb_mm",
-    "attribution_source",
-    "attribution_processed",
 )
 # A measurement column of a series file: ``P [mm]``, ``H [cm]``
 _MEASUREMENT: Final = re.compile(r"^\S+ \[[^\]]+\]$")
@@ -256,16 +246,6 @@ def provider_licenses(runs: Runs, provider_ids: Iterable[str]) -> list[str]:
         for item in items_of(run_of(runs, "datasets providers"))
         if item.get("id") in wanted
     ]
-
-
-def provider_attribution(runs: Runs, provider_id: str) -> tuple[str, str]:
-    """Source and processing attribution of a provider (for CSV columns)."""
-    for item in items_of(run_of(runs, "datasets providers")):
-        if item.get("id") == provider_id:
-            license_ = item.get("license")
-            source = license_.get("attribution") if isinstance(license_, dict) else ""
-            return str(source or ""), str(item.get("processed_attribution") or "")
-    return "", ""
 
 
 def _total(run: ToolRun) -> int:
@@ -533,187 +513,6 @@ def describe_fetch_hydro_states(
     )
     _no_rows(output, len(items))
     return output
-
-
-def _number(text: str) -> int | float:
-    """Read a key of the PMAXTP table (``"15"``, ``"0.5"``) as a number."""
-    value = float(text)
-    return int(value) if value.is_integer() else value
-
-
-def pmaxtp_rows(data: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """Return the rows of a PMAXTP table: duration × probability, with ks, sg and rb.
-
-    ``data`` is the ``data`` part of the tool's result: ``ks``, ``sg`` and ``rb``
-    are ``{duration: {probability: value}}`` with plain numbers as text keys.
-    """
-    tables = {key: data.get(key) or {} for key in ("ks", "sg", "rb")}
-    durations = sorted({d for table in tables.values() for d in table}, key=float)
-    rows: list[dict[str, Any]] = []
-    for duration in durations:
-        probabilities = sorted(
-            {p for table in tables.values() for p in table.get(duration, {})},
-            key=float,
-        )
-        for probability in probabilities:
-            rows.append(
-                {
-                    "duration_min": _number(duration),
-                    "probability_percent": _number(probability),
-                    **{
-                        f"{key}_mm": tables[key].get(duration, {}).get(probability)
-                        for key in ("ks", "sg", "rb")
-                    },
-                }
-            )
-    return rows
-
-
-def _selection(
-    rows: list[dict[str, Any]], params: dict[str, Any]
-) -> tuple[list[dict[str, Any]], list[float], list[int]]:
-    """Rows that match the plan's probability and duration, and what was missing.
-
-    Probabilities are fractions in the plan (0.01 = 1 %) and percent in the table.
-    """
-    percents = [probability_percent(value) for value in params.get("probability", [])]
-    minutes = [int(value) for value in params.get("duration", [])]
-    selected = [
-        row
-        for row in rows
-        if (not percents or float(row["probability_percent"]) in percents)
-        and (not minutes or int(row["duration_min"]) in minutes)
-    ]
-    have_percents = {float(row["probability_percent"]) for row in rows}
-    have_minutes = {int(row["duration_min"]) for row in rows}
-    return (
-        selected,
-        [value for value in percents if value not in have_percents],
-        [value for value in minutes if value not in have_minutes],
-    )
-
-
-def _listed(values: Iterable[float | int]) -> str:
-    return ", ".join(f"{value:g}" for value in sorted(set(values)))
-
-
-def _describe_pmaxtp(
-    operation: Operation,
-    params: dict[str, Any],
-    runs: Runs,
-    ctx: ToolContext,
-    command: str,
-) -> HandlerOutput:
-    """Render the PMAXTP table of ``command`` as CSV, by probability and duration."""
-    result = result_of(run_of(runs, command))
-    stored = command == "pmaxtp sync"
-    data = result["result"] if stored else result
-    rows = pmaxtp_rows(data["data"])
-    selected, missing_percents, missing_minutes = _selection(rows, params)
-    output = base_output(
-        operation, params, runs, ctx, licenses=provider_licenses(runs, ["IMGW-PIB"])
-    )
-    filtered = bool(params.get("probability") or params.get("duration"))
-    if missing_percents:
-        add_warnings(
-            output,
-            [
-                {
-                    "key": "pmaxtp_probability_missing",
-                    "args": {
-                        "requested": _listed(missing_percents),
-                        "available": _listed(r["probability_percent"] for r in rows),
-                    },
-                }
-            ],
-        )
-    if missing_minutes:
-        add_warnings(
-            output,
-            [
-                {
-                    "key": "pmaxtp_duration_missing",
-                    "args": {
-                        "requested": _listed(missing_minutes),
-                        "available": _listed(r["duration_min"] for r in rows),
-                    },
-                }
-            ],
-        )
-    if filtered and not selected:
-        # Nothing asked for exists: the whole table is better than an empty file
-        add_warnings(output, [{"key": "pmaxtp_nothing_selected", "args": {}}])
-        selected = rows
-    # The source and processed lines of PMAXTP (PS, PP of Nogat DEV §20) when the
-    # tool gives them, the registry's IMGW-PIB lines from an Obserwator without them
-    lines = runs_attribution(runs).lines
-    source, processed = (
-        (*lines, "", "")[:2] if lines else provider_attribution(runs, "IMGW-PIB")
-    )
-    body = [
-        [
-            row["duration_min"],
-            row["probability_percent"],
-            row["ks_mm"],
-            row["sg_mm"],
-            row["rb_mm"],
-            source if index == 0 else "",
-            processed if index == 0 else "",
-        ]
-        for index, row in enumerate(selected)
-    ]
-    # The cell: given by the user (reading), named by the tool (stored), or none
-    cell: dict[str, Any] | None = None
-    if "cell" in params:
-        cell = {"ind_x": params["cell"]["ind_x"], "ind_y": params["cell"]["ind_y"]}
-    elif stored:
-        cell = {"ind_x": result["ind_x"], "ind_y": result["ind_y"]}
-    if cell is not None:
-        label = f"{cell['ind_x']}_{cell['ind_y']}"
-    else:
-        label = "_".join(
-            f"{data[key]:.4f}".rstrip("0").rstrip(".")
-            for key in ("latitude", "longitude")
-        )
-    path = csv_write(
-        output_dir(ctx) / f"pmaxtp_{str(data['method']).lower()}_{label}.csv",
-        PMAXTP_COLUMNS,
-        body,
-        runs_attribution(runs),
-    )
-    set_files(output, {"pmaxtp_table": [path]})
-    output["values"].update(
-        method=data["method"],
-        latitude=data["latitude"],
-        longitude=data["longitude"],
-        durations_min=sorted({row["duration_min"] for row in rows}),
-        probabilities_percent=sorted({row["probability_percent"] for row in rows}),
-        rows=len(body),
-    )
-    if filtered:
-        output["values"]["selected"] = [
-            {key: row[key] for key in PMAXTP_COLUMNS[:5]} for row in selected
-        ]
-    if cell is not None:
-        output["values"]["cell"] = cell
-    if stored:
-        output["values"]["version"] = result["version"]
-    return output
-
-
-def describe_get_pmaxtp(
-    operation: Operation, params: dict[str, Any], runs: Runs, ctx: ToolContext
-) -> HandlerOutput:
-    """Operation 7: the table of ``pmaxtp fetch`` or ``pmaxtp sync``."""
-    command = "pmaxtp sync" if params["storage"] == "store" else "pmaxtp fetch"
-    return _describe_pmaxtp(operation, params, runs, ctx, command)
-
-
-def describe_read_stored_pmaxtp(
-    operation: Operation, params: dict[str, Any], runs: Runs, ctx: ToolContext
-) -> HandlerOutput:
-    """Operation 8: the table of the stored cell."""
-    return _describe_pmaxtp(operation, params, runs, ctx, "pmaxtp read")
 
 
 def series_stats(path: Path) -> dict[str, Any]:

@@ -327,7 +327,7 @@ def init_obserwator_store(
 
 # The kinds of entries of ``store scan`` that the raw root holds; the others (series,
 # catalogs, analyses) are in the data root, and problems are listed for both roots
-RAW_ENTRIES = frozenset({"archive", "pmaxtp", "observation"})
+RAW_ENTRIES = frozenset({"archive", "observation"})
 
 
 def inspected_roots(

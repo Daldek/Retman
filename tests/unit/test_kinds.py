@@ -36,13 +36,6 @@ CSV_FILES: dict[str, tuple[list[str], list[str]]] = {
         ["2001-01-01", "2001", "", "missing", "0.0", "no_phenomenon"]
         + list(ATTRIBUTION),
     ),
-    "pmaxtp_table": (
-        [
-            *["duration_min", "probability_percent", "ks_mm", "sg_mm", "rb_mm"],
-            *["attribution_source", "attribution_processed"],
-        ],
-        ["5", "1", "12.3", "10.1", "14.8", *ATTRIBUTION],
-    ),
     "current_hydro": (
         [
             *["station_code", "station_name", "river", "water_level_cm"],
@@ -213,7 +206,7 @@ def test_csv_kinds_reject_empty_files_and_text_in_another_encoding(
 
 @pytest.mark.parametrize("kind", CSV_KINDS)
 def test_csv_kinds_reject_a_file_of_another_kind(tmp_path: Path, kind: str) -> None:
-    other = "station_list" if kind != "station_list" else "pmaxtp_table"
+    other = "station_list" if kind != "station_list" else "current_hydro"
 
     assert _reason(kind, _write(tmp_path, "other.csv", _good_csv(other))) == (
         "invalid_columns"

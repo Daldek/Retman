@@ -82,15 +82,6 @@ _STATION_LIST_COLUMNS = (
     "latitude",
     "longitude",
 )
-_PMAXTP_COLUMNS = (
-    "duration_min",
-    "probability_percent",
-    "ks_mm",
-    "sg_mm",
-    "rb_mm",
-    "attribution_source",
-    "attribution_processed",
-)
 _ARCHIVE_RECORD_FIELDS = ("station_code", "dataset", "date")
 
 
@@ -345,11 +336,10 @@ KINDS: dict[str, Kind] = _kinds(
     Kind("topographic_archive", (".zip",), _check_signature),
     # A user's file with the area geometry, checked like topographic_vector
     Kind("area_geometry", (".gpkg", ".shp"), _check_signature),
-    # Obserwator: station lists, series, PMAXTP, live data, archives and reports
+    # Obserwator: station lists, series, live data, archives and reports
     Kind("station_list", (".csv",), _csv_check(_STATION_LIST_COLUMNS)),
     Kind("hydro_series", (".csv",), _series_check(hydrological=True)),
     Kind("meteo_series", (".csv",), _series_check(hydrological=False)),
-    Kind("pmaxtp_table", (".csv",), _csv_check(_PMAXTP_COLUMNS)),
     Kind(
         "current_hydro",
         (".csv",),

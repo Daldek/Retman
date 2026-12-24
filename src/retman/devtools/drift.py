@@ -499,9 +499,9 @@ class _Engine:
         An option follows a parameter by name or through ``CatalogCall.params``.
         What the manifest *offers* the tool for it is what the grid sent plus the
         tool values of the parameters' own options (``tool_values``, identity
-        where absent): a value that only a gated call carries (the PMAXTP method
-        goes to ``pmaxtp sync`` only with the store) may be missing from a grid
-        that does not combine everything, but the manifest offers it all the same.
+        where absent): a value that only a gated call carries (sent to a command
+        that runs only with the store) may be missing from a grid that does not
+        combine everything, but the manifest offers it all the same.
         """
         by_name = {param["name"]: param for param in spec["params"]}
         bound: dict[tuple[str, str], _Binding] = {}

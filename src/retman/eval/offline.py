@@ -50,9 +50,9 @@ class OfflineObserwatorClient:
 
     The store is "initialised and complete": ``store info`` says that each root is
     ready (the raw root ``raw_root``, any other folder the data root), ``series
-    summary`` covers every requested station for the whole dataset, a PMAXTP
-    cell is "stored" and the station catalog is the synthetic one. Pure catalog
-    commands (``datasets files``…) go to the real tool.
+    summary`` covers every requested station for the whole dataset and the station
+    catalog is the synthetic one. Pure catalog commands (``datasets files``…) go to
+    the real tool.
     """
 
     def __init__(self, real: RunClient, *, raw_root: str | None = None) -> None:
@@ -81,17 +81,6 @@ class OfflineObserwatorClient:
             )
         if call.command == "series summary":
             return self._summary(call)
-        if call.command == "pmaxtp read":
-            data = {"ks": {"15": {"1": 1.0}}, "sg": {}, "rb": {}}
-            return _document(
-                "pmaxtp read",
-                {
-                    "method": options.get("method", "POT"),
-                    "latitude": 52.25,
-                    "longitude": 21.0,
-                    "data": data,
-                },
-            )
         return self._real.lookup(call)
 
     @staticmethod

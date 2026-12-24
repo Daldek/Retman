@@ -57,6 +57,7 @@ from retman.extractors import (
     validate_value,
 )
 from retman.extractors.base import ExtractionContext, Match, Reading
+from retman.extractors.pmaxtp import asks_for_pmaxtp
 from retman.i18n.loader import load_core_texts
 from retman.kinds import validate_file
 from retman.registry.loader import load_operations
@@ -69,6 +70,12 @@ from retman.registry.operation import (
 )
 
 logger = logging.getLogger(__name__)
+
+_PMAXTP_HINT = (
+    "Install Obserwator newer than 3.12.0 on its own and call it directly: "
+    "`obserwator pmaxtp fetch --latitude <latitude> --longitude <longitude>`. The "
+    "Obserwator Retman works with reads the superseded atlas of 1986-2015."
+)
 
 
 def _invalid_known(name: str | None, text: str) -> RetmanError:
@@ -263,9 +270,12 @@ class Retman:
     # --- recognition --------------------------------------------------------
 
     def _out_of_scope(
-        self, command: str, decisions: list[dict[str, Any]]
+        self, command: str, decisions: list[dict[str, Any]], *, pmaxtp: bool = False
     ) -> OutOfScopeError:
-        """Record that nothing fits (W-03) and build the error to raise."""
+        """Record that nothing fits (W-03) and build the error to raise.
+
+        With ``pmaxtp`` the error names Obserwator's own command (ADR-035).
+        """
         compact = self._compact(decisions)
         self.journal.append("out_of_scope", decisions=compact)
         self._collect(
@@ -278,6 +288,9 @@ class Retman:
             labels = [category_text(ops, key, "label") for key, ops in groups.items()]
         else:
             labels = [operation.text("label") for operation in members]
+        if pmaxtp:
+            text = self.texts.get("dialog.pmaxtp_message")
+            return OutOfScopeError(labels, text, compact, hint=_PMAXTP_HINT)
         return OutOfScopeError(
             labels,
             self.texts.get("dialog.out_of_scope_message", operations=", ".join(labels)),
@@ -301,6 +314,8 @@ class Retman:
             )
         self._memo = {}
         self.journal.append("command", command=command)
+        if asks_for_pmaxtp(command):
+            raise self._out_of_scope(command, [], pmaxtp=True)
         plan = Plan(
             command,
             None,

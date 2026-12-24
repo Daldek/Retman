@@ -496,6 +496,20 @@ def test_journal_keeps_what_the_model_chose_for_plans_never_executed(create_app)
     )
 
 
+def test_a_command_for_pmaxtp_is_refused_with_the_tools_own_command(create_app):
+    app = create_app({"make_dem": "make_dem"})
+
+    with pytest.raises(OutOfScopeError) as error:
+        app.plan("Opady maksymalne PMAXTP dla punktu 52.23, 21.01 metodą POT")
+
+    # Code refuses it: the model, which would take the nearest operation, is not asked
+    assert app.backend.calls == []
+    assert "Retman nie podaje opadów maksymalnych PMAXTP" in str(error.value.text)
+    assert "obserwator pmaxtp fetch --latitude" in str(error.value.text)
+    assert "obserwator pmaxtp fetch --latitude" in str(error.value.hint)
+    assert (error.value.code, error.value.exit_code) == ("unsupported", 15)
+
+
 def test_journal_records_out_of_scope_decision(create_app):
     app = create_app({"out_of_scope": "out_of_scope"})
 

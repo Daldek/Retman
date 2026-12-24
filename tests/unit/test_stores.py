@@ -425,6 +425,23 @@ def test_kartograf_store_state_tells_what_the_folder_holds(
     assert (found.state, found.detail) == (state, other)
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "kartograf-store.json",
+        "obserwator-store.json",
+        "obserwator-data.json",
+        "koga-store.json",
+    ],
+)
+def test_a_kartograf_store_never_lies_in_a_store_of_any_tool(tmp_path: Path, name: str):
+    (tmp_path / name).write_text("{}", encoding="utf-8")
+
+    found = kartograf_store_state(tmp_path / "inner" / "store")
+
+    assert found == KartografStore("nested", str(tmp_path))
+
+
 @pytest.mark.parametrize("tree", KARTOGRAF_PRODUCT_TREES)
 def test_kartograf_store_state_sees_the_layout_in_every_product_tree(
     tmp_path: Path, tree: str
@@ -456,7 +473,8 @@ def test_kartograf_store_names_are_the_ones_of_the_tool():
 
     assert marker.MARKER == KARTOGRAF_MARKER
     assert marker.MARKER_SCHEMA == KARTOGRAF_SCHEMA
-    assert marker.STORE_MARKERS == STORE_MARKERS
+    # The pinned Kartograf may know fewer stores than DEV-19.12 names, never others
+    assert set(marker.STORE_MARKERS) <= set(STORE_MARKERS)
     assert marker.INCOMING == KARTOGRAF_STAGING
     # A product the tool adds must show up here: files in its tree are a layout
     assert marker.managed_trees() == KARTOGRAF_TREES

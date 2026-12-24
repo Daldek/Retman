@@ -1,5 +1,10 @@
 # Retman: Polish natural-language commands for the Nogat hydrology tools
 
+> **Paused since 2026-12.** Retman works only with the versions of Kartograf, Obserwator and
+> Hydrolog of November 2026 that its installation names, and those lack later corrections of
+> data and formulas. Do not use its results for a design. Use the tools directly; Retman
+> returns when the names of their commands and results have settled.
+
 ## What it is
 
 Retman turns a request written in Polish into a checked plan for Kartograf (spatial data),
@@ -14,7 +19,7 @@ Prerequisites: Git, [uv](https://docs.astral.sh/uv/) and an OpenAI-compatible mo
 such as [LM Studio](https://lmstudio.ai/).
 
 ```sh
-uv tool install "git+https://github.com/Daldek/Retman@develop" \
+uv tool install "git+https://github.com/Daldek/Retman@ee3937cb35eb5741cf52cd897b0129c9447804bb" \
     --with "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1" \
     --with "obserwator[store] @ git+https://github.com/Daldek/Obserwator@3816b3c6a4d769a62335c63f2c6d02ae5af60b8b" \
     --with "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c"

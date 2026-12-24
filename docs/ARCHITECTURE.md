@@ -153,6 +153,7 @@ src/retman/
 │   ├── base.py              # Match, Reading, Hint and ExtractionContext: offline facts for context-aware extractors (section 4.3)
 │   ├── text.py              # folding, word spans and typo tolerance shared by the extractors
 │   ├── coordinates.py       # points (WGS84, PL-1992 converted in pure Python) and PMAXTP grid cells
+│   ├── pmaxtp.py            # a command that asks for PMAXTP, which Retman does not offer (ADR-035)
 │   ├── areas.py             # areas: map sheet codes (godło), bounding boxes, TERYT codes, geometry files (ADR-001, ADR-016)
 │   ├── crs.py               # coordinate systems and their role: input rectangle vs result (ADR-009)
 │   ├── numbers.py           # Polish numerals and durations (15 min, 2 godziny)
@@ -555,7 +556,6 @@ beginning of the file (header and the first few rows):
 | `station_list` | station list (CSV) | columns `provider`, `kind`, `station_code`, `name`, `river`, `latitude`, `longitude` |
 | `hydro_series` | time series of a hydrological station (CSV) | header `date,year,<variable> [<unit>],<variable>_flag,…,attribution_source,attribution_processed`, which the trailing columns `attribution` and `terms_notice` of Nogat DEV-20.5 may follow; variables H, Q, T (also `_min`, `_mean`, `_max`); ČHMÚ adds `_quality` and `_source_flag` columns |
 | `meteo_series` | time series of a meteorological station (CSV) | as `hydro_series`, without hydrological variables |
-| `pmaxtp_table` | PMAXTP maximum precipitation (CSV) | columns `duration_min`, `probability_percent`, `ks_mm`, `sg_mm`, `rb_mm`, `attribution_source`, `attribution_processed` |
 | `current_hydro` | current hydrological data (CSV) | columns `station_code`, `station_name`, `water_level_cm`, `flow_m3s` |
 | `current_meteo` | current meteorological data (CSV) | columns `station_code`, `station_name`, `air_temp_c`, `wind_speed_ms` |
 | `current_synop` | current synoptic data (CSV) | columns `station_code`, `station_name`, `measurement_date`, `temperature_c` |
@@ -568,8 +568,8 @@ beginning of the file (header and the first few rows):
 | `provider_attribution` | the providers' attribution lines a tool writes beside the files of a plain download (`ATTRIBUTION.txt`, Nogat DEV-20.5; [ADR-033](decisions/0033-provider-attribution-passed-on.md)) | UTF-8 text, not empty, no NUL byte |
 
 The CSV tables that Retman writes itself from Obserwator's results (`station_list`,
-`current_hydro`, `current_meteo`, `current_synop`, `imgw_warnings`, `hydro_states`,
-`pmaxtp_table`) end with the columns `attribution` and `terms_notice` of Nogat DEV-20.5 when the
+`current_hydro`, `current_meteo`, `current_synop`, `imgw_warnings`,
+`hydro_states`) end with the columns `attribution` and `terms_notice` of Nogat DEV-20.5 when the
 tool's documents carry these lines ([ADR-033](decisions/0033-provider-attribution-passed-on.md), section 3.2.4); the validators require only the
 columns listed above.
 
@@ -592,13 +592,13 @@ Guarding conformance is Retman's job, not the tools'. Tools evolve independently
 and Retman adapts to them:
 
 - Each tool has a **supported version range** in its manifest: Kartograf `>=0.8.0.dev0,<0.9`
-  (0.x releases may break compatibility), Obserwator `>=3.0.0.dev0,<4` (semantic versioning and
-  `/1` document contracts; [ADR-012](DECISIONS.md#adr-012-kartograf-080-and-imgwtools-300)), Hydrolog `>=0.8.0.dev0,<0.9`. The range corresponds to release
+  (0.x releases may break compatibility), Obserwator `>=3.0.0.dev0,<3.1` (what
+  the pin gives; later 3.x versions renamed the providers, [ADR-035](decisions/0035-paused-without-pmaxtp.md)), Hydrolog `>=0.8.0.dev0,<0.9`. The range corresponds to release
   tags in the tool's repository on GitHub; until the `v0.8.0` (Kartograf and Hydrolog) and `v3.0.0` tags are
   pushed, the `tools` dependency group pins commits (section 9.3) and the range starts at the
   development version of the pending release (`.dev0`, REL-5.6), because PEP 440 puts `0.8.0.dev0`
   below `0.8.0`; the release change that replaces the commits by tags narrows the ranges to
-  `>=0.8.0,<0.9`, `>=3.0.0,<4` and `>=0.8.0,<0.9`. Every check of a version (the loader,
+  `>=0.8.0,<0.9`, `>=3.0.0,<3.1` and `>=0.8.0,<0.9`. Every check of a version (the loader,
   `retman doctor check`, `retman scaffold check`, the conformance tests) reads that one range, as a
   PEP 440 specifier set with development versions admitted
   (`retman.registry.loader.version_matches`). Retman checks the installed tool's version at
@@ -627,7 +627,7 @@ All tool-related tests live in the Retman repo:
 | Tool | Operation scope | Depends on | Status |
 | --- | --- | --- | --- |
 | Kartograf | downloading spatial data (DEM (NMT), DSM (NMPT), orthophoto, BDOT10k, CORINE Land Cover and BDOO land cover) and SoilGrids soil data (a property layer, hydrologic soil groups); creating and inspecting its store | — | v0.1, version 0.8.0 |
-| Obserwator (formerly IMGWTools) | IMGW-PIB and ČHMÚ measurement data: stations, current data, PMAXTP, time series, archives and store | — | v0.1, version 3.0.0 |
+| Obserwator (formerly IMGWTools) | IMGW-PIB and ČHMÚ measurement data: stations, current data, time series, archives and store | — | v0.1, version 3.0.0 |
 | Hydrolog | hydrological calculations: design rainfall, SCS-CN, time of concentration, hydrographs, routing through a river network, flood frequency, morphometry, hydrologic soil groups of texture rasters | — | v0.1, version 1.0 (9 operations, section 3.2.12); the rest planned (v0.2) |
 | BasicHydraulics | simple hydraulic calculations | — | planned (v0.2) |
 | Hydrograf | catchment delineation, composite procedures | Hydrolog (and others) | planned (v0.2) |
@@ -762,13 +762,13 @@ plainly.
 
 #### 3.2.11. Obserwator 3.0.0 operations
 
-All of Obserwator in v0.1 ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)): 20 operations in five categories, on IMGW-PIB and ČHMÚ data.
+Obserwator in v0.1 ([ADR-017](DECISIONS.md#adr-017-all-of-imgwtools-in-v01-and-two-stage-recognition)), without PMAXTP ([ADR-035](decisions/0035-paused-without-pmaxtp.md)): 18 operations in four categories, on IMGW-PIB and ČHMÚ data.
 Obserwator keeps two roots ([ADR-034](decisions/0034-obserwator-raw-and-data-roots.md), Obserwator ADR-017): the **raw root** holds what the providers
-publish (archives, the station sources of the catalogs, PMAXTP cells) and the **data root** what
+publish (archives, the station sources of the catalogs) and the **data root** what
 the tool builds from it (series, station catalogs, analyses); "the store" below is either root.
 Together with the categories of Kartograf (`spatial_data`, `soil_data`) and Hydrolog
-(`rainfall_runoff`, `hydrology_analysis`; `soil_data` is shared) there are nine of them, the most
-the loader allows, none with more than 9 operations, so recognition is two-stage (section 3.4).
+(`rainfall_runoff`, `hydrology_analysis`; `soil_data` is shared) there are eight of them (the
+loader allows nine), none with more than 9 operations, so recognition is two-stage (section 3.4).
 All operations go through the command layer; those that connect to a server do so only after the
 plan is confirmed. Operations marked `check` offer an availability check (section 6.5).
 
@@ -780,8 +780,6 @@ plan is confirmed. Operations marked `check` offer an availability check (sectio
 | `obserwator_current` — current data and warnings | `fetch_current_observations` — current measurements of a hydrological, meteorological or synoptic station | `current_hydro`, `current_meteo`, `current_synop` | network |
 | | `fetch_imgw_warnings` — hydrological and meteorological warnings | `imgw_warnings` | network |
 | | `fetch_hydro_states` — water levels at stations (alarm and warning levels) | `hydro_states` | network |
-| `obserwator_pmaxtp` — PMAXTP maximum precipitation | `get_pmaxtp` — table of maximum precipitation for a point (POT or AMP method; filters: probability and duration; cell saved in the raw root or not) | `pmaxtp_table` | network; with saving also the raw root |
-| | `read_stored_pmaxtp` — read a saved grid cell of the raw root | `pmaxtp_table` | no network |
 | `obserwator_series` — station time series | `export_station_series` — station series (dataset, period, year type, variables) to CSV; `check` | `hydro_series`, `meteo_series` | from the data root without network; from the server download of archives to the raw root and a series build in the data root (network, writes) |
 | | `show_station_coverage` — data coverage of a station in the data root (years, gaps) | `obserwator_report` | no network |
 | | `build_obserwator_series` — build dataset series in the data root from archives in the raw root | — | writes the data root |
@@ -791,7 +789,7 @@ plan is confirmed. Operations marked `check` offer an availability check (sectio
 | | `sync_obserwator_store_by_plan` — download per a plan from the result of `check_obserwator_archives` (input `obserwator_plan`, e.g. "#5") into the raw root | — | network; writes the raw root |
 | | `export_obserwator_archive` — export archives saved in the raw root to CSV or JSON Lines | `archive_records` | no network |
 | | `init_obserwator_store` — create both roots (`store init` of the raw root, then of the data root) | — | writes (root markers) |
-| | `inspect_obserwator_store` — description of the data root, or of the raw root for the kinds archive, PMAXTP and observation (entries, versions, problems; also the analyses) | `obserwator_report` | no network |
+| | `inspect_obserwator_store` — description of the data root, or of the raw root for the kinds archive and observation (entries, versions, problems; also the analyses) | `obserwator_report` | no network |
 
 Operations that write only to the store (no result kind) leave
 `result.json` and the tool's documents in the results folder; the others write CSV files and reports in the
@@ -873,23 +871,18 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   Dataset metadata (provider, kind, variables, year numbering, archive scope) is carried by
   `option_meta`; it is used by the contextual extractors (e.g. variables available in the dataset,
   stations of the right provider and kind).
-- **PMAXTP:** the request to the tool accepts only a point and a method, and the result is a table
-  (duration × probability; columns `ks_mm`, `sg_mm`, `rb_mm`). `probability` and `duration` from the
-  command are therefore **output filters** (section 4.4): a value outside the table is not lost silently
-  but produces a warning, and when none occurs, the whole table is saved. Retman converts a point in
-  PL-1992 itself, without geospatial libraries; a point outside the PMAXTP frame (49–55° N, 14–24.5° E)
-  is rejected with a reason.
+- **PMAXTP** is not offered ([ADR-035](decisions/0035-paused-without-pmaxtp.md)): code (`extractors/pmaxtp.py`) recognises a command that
+  asks for it before any question to the model, which could otherwise take the nearest operation,
+  and the error `unsupported` names Obserwator's own `pmaxtp fetch`.
 - **Licence and attribution** ([ADR-033](decisions/0033-provider-attribution-passed-on.md)): the tool's `license_terms` notices are shown verbatim in
   the result warnings; the lines of Nogat DEV §20 (`attribution`, `terms_notice`) of its documents
   follow them, one warning per line, are kept in the result and end every CSV table Retman writes
   (sections 3.2.4, 3.2.6). A `license_terms` notice that restates these lines keeps only what it
   says beyond them (ČHMÚ's note on CC BY 4.0), so no line is shown twice and the lines stay in
   the order of DEV-20.4. The `ATTRIBUTION.txt` that a plain download writes beside the archives is
-  a file of the kind `provider_attribution`, not counted as an archive. The PMAXTP table keeps its
-  columns `attribution_source` and `attribution_processed`, which take PMAXTP's own lines when the
-  tool gives them. An Obserwator of the supported range that gives no such lines gets instead the
-  licence text the mappers build from its provider registry (`datasets providers`), and the PMAXTP
-  columns the attribution of IMGW-PIB from that registry.
+  a file of the kind `provider_attribution`, not counted as an archive. An Obserwator of the
+  supported range that gives no such lines gets instead the licence text the mappers build from
+  its provider registry (`datasets providers`).
 - **Preview** (offline) adds to the plan, among other things, the state of the roots and the number of
   stations matching the name, the range of data in the data root (years, gaps) and the number of archive
   files to check, and rejects a plan the roots cannot serve (e.g. no series for the dataset or no station
@@ -907,11 +900,10 @@ a document without a file (lists, tables) save it as CSV (tables) or JSON.
   and the same four of ČHMÚ, `cz.chmi.*`), so `build_obserwator_station_catalog` first synchronises
   the four of the chosen provider. `pl.imgw.hydro_details` (station pages of hydro.imgw.pl, an
   optional input of the catalog) is not synchronised: it takes about 910 requests ([ADR-034](decisions/0034-obserwator-raw-and-data-roots.md)).
-- **Excluded catalog commands** (11 of 35, `tools/obserwator/coverage.py`, each reachable through
+- **Excluded catalog commands** (14 of 35, `tools/obserwator/coverage.py`, each reachable through
   the Obserwator CLI and API; a test holds them and the commands of the operations against
-  `obserwator.data_commands()`): `pmaxtp url` builds a URL and returns no data (the source of a
-  PMAXTP table is in the audit document of `get_pmaxtp`); `pmaxtp check` only answers
-  `unverifiable` for a cell not downloaded yet; `series read` yields the records of the series
+  `obserwator.data_commands()`): the five commands of `pmaxtp` read a superseded atlas
+  ([ADR-035](decisions/0035-paused-without-pmaxtp.md)); `series read` yields the records of the series
   export as paged JSON (the file comes from `export_station_series`); `commands list`,
   `commands schema` and `commands guide` describe the catalog itself (Retman reads schemas only in
   `retman scaffold`); `stations export` writes the whole catalog as GeoJSON or CSV
@@ -1127,7 +1119,8 @@ import tools. A manifest draft can be generated from the tool's command catalog
 (`outputs`) — the workspace (chapter 5) works on this basis, and in v0.2 so do chains (section 4.5).
 
 Tool keys: `tool`, `distribution` (package name used to check the version), `source`
-(requirement for `--with` in `retman doctor check` hints, section 9.4), `supported_versions`,
+(requirement for `--with` in `retman doctor check` hints, section 9.4; the one of the
+`tools` group of `pyproject.toml`), `supported_versions`,
 `translations`, `operations` and `client` — the tool client factory (`"moduł:funkcja"`,
 section 3.2.4), required when any operation declares `calls`.
 
@@ -1136,7 +1129,7 @@ section 3.2.4), required when any operation declares `calls`.
 MANIFEST = {
     "tool": "hydrolog",
     "distribution": "hydrolog",              # package name for the installed-version check
-    "source": "git+https://github.com/Daldek/Hydrolog",  # for `--with` in retman doctor check hints (section 9.4)
+    "source": "hydrolog @ git+https://github.com/Daldek/Hydrolog@e5df06d85f7ca7a0fde2547393748bc17ea3669c",  # for `--with` in retman doctor check hints (section 9.4)
     "supported_versions": ">=0.8.0.dev0,<0.9",  # checked at startup and in CI (section 3.2.7)
     "translations": {"pl": "pl.toml", "en": "en.toml"},  # relative to this package
     "client": "retman.tools.hydrolog.client:create",    # factory(settings) -> RunClient (section 3.2.4)
@@ -1185,7 +1178,7 @@ dependent parameter:
 MANIFEST = {
     "tool": "kartograf",
     "distribution": "kartograf",
-    "source": "git+https://github.com/Daldek/Kartograf",
+    "source": "kartograf @ git+https://github.com/Daldek/Kartograf@c9afdd3f85b164b21e3ab2ce1b8cc02c050712f1",
     "supported_versions": ">=0.8.0.dev0,<0.9",
     "translations": {"pl": "pl.toml", "en": "en.toml"},
     "client": "retman.tools.kartograf.client:create",    # factory(settings) -> RunClient (section 3.2.4)
@@ -1393,7 +1386,7 @@ and variables in the manifest) and `lookup` — an offline search in the tool's 
 | `area` | map sheet code (godło; also the 8-part PL-1992 sheet code), a rectangle in PL-1992 or WGS84, a county TERYT code, a geometry file (SHP, GPKG) | `{type: sheet\|bbox\|teryt\|geometry, …}`; geometry: `{type: geometry, path, layer}` (section 6.1) |
 | `crs` | coordinate reference system of the result (not of the input rectangle) | `EPSG:<code>` via `option_values` |
 | `point` | a WGS84 or PL-1992 point; axis order is never guessed | `{type: point, latitude, longitude, input_crs}` (PL-1992: also `easting`, `northing`) |
-| `grid_cell` | a PMAXTP grid cell ("751/317") | `{type: grid_cell, ind_x, ind_y}` |
+| `grid_cell` | a PMAXTP grid cell ("751/317"); like `point`, read by no operation since [ADR-035](decisions/0035-paused-without-pmaxtp.md) | `{type: grid_cell, ind_x, ind_y}` |
 | `probability` | exceedance probability and return period (section 4.4) | fraction `p` (a list with `multiple`) |
 | `duration` | rainfall duration ("15 min", "2 godziny" (2 hours), "półgodzinny" (half-hour)) | number of minutes (a list with `multiple`) |
 | `station` | an IMGW-PIB or ČHMÚ station by code (9 digits, WIGOS) or by name, offline from the catalog in the store; narrowed by `scope` (provider, kind) | `{type: station, provider, kind, code, name, river, in_catalog}` |
@@ -1413,10 +1406,7 @@ and variables in the manifest) and `lookup` — an offline search in the tool's 
 ### 4.4. Probability and return period [W-08]
 
 Probability is a **number**, because the calculations can be done for any value.
-The `probability` extractor pulls it out in code, without the model. In PMAXTP operations (Obserwator)
-it serves as an **output filter**: the request to the tool does not accept a probability, and the
-result table contains many of them, so the value from the command is not silently lost (the same
-applies to rainfall duration, extractor `duration`).
+The `probability` extractor pulls it out in code, without the model.
 
 **Storage:** always as a fraction `p` (e.g. `0.01`). In the plan shown as a percentage
 and a return period: "1% (T = 100 lat)", where T = 1/p.
@@ -2130,7 +2120,7 @@ Model decyzyjny
 Narzędzia
   ✓ hydrolog 0.8.0, obsługiwane >=0.8.0.dev0,<0.9, 9 operacji
   ✓ kartograf 0.8.0, obsługiwane >=0.8.0.dev0,<0.9, 10 operacji
-  ✓ obserwator 3.0.0, obsługiwane >=3.0.0.dev0,<4, 20 operacji
+  ✓ obserwator 3.0.0, obsługiwane >=3.0.0.dev0,<3.1, 18 operacji
 
 Magazyny danych narzędzi
   ✓ kartograf: magazyn /dane/retman/stores/kartograf (znacznik kartograf-store.json, schemat kartograf-store/1, dowiązania twarde działają)
@@ -2587,7 +2577,7 @@ a GPU. The results go into the documentation as guidance for model selection ([P
 - **basal (basal-serve) is not a dependency of Retman** — neither core nor optional. The `basal`
   backend is a plain HTTP request, without the client from the `basal` package (section 3.3.2).
 - **Distribution via GitHub for now.** Retman is installed from the repository, e.g.
-  `uv tool install git+https://github.com/Daldek/Retman` (details: section 9.4). Publication on PyPI as
+  `uv tool install git+https://github.com/Daldek/Retman@<commit>` (details: section 9.4). Publication on PyPI as
   `nogat-retman` is phase 6 of the Nogat adoption plan.
 - Tool descriptions are built into Retman (`src/retman/tools/`). **Retman never installs anything
   on its own.** The user installs the tools together with Retman, in the same environment

@@ -10,15 +10,17 @@ tool's own CLI and API.
 
 from typing import Final
 
+_PMAXTP: Final = (
+    "the supported Obserwator reads the superseded PMAXTP atlas of 1986-2015, so a "
+    "command that asks for PMAXTP is refused with the tool's own command (ADR-035)"
+)
+
 EXCLUDED_COMMANDS: Final[dict[str, str]] = {
-    "pmaxtp url": (
-        "builds one URL and returns no data; the source of a PMAXTP table is "
-        "recorded in the audit document of get_pmaxtp"
-    ),
-    "pmaxtp check": (
-        "answers only 'unverifiable' for a cell not downloaded yet; the check of "
-        "pmaxtp sync is the tool's own and is not offered for point operations"
-    ),
+    "pmaxtp url": _PMAXTP,
+    "pmaxtp check": _PMAXTP,
+    "pmaxtp fetch": _PMAXTP,
+    "pmaxtp sync": _PMAXTP,
+    "pmaxtp read": _PMAXTP,
     "series read": (
         "the records of series export as paged JSON for interactive clients; the "
         "file-producing path is export_station_series"

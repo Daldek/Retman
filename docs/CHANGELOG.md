@@ -10,8 +10,24 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** Retman gives no PMAXTP maximum precipitation any more: the operations
+  `get_pmaxtp` and `read_stored_pmaxtp`, their category, the result kind `pmaxtp_table` and the
+  kind `pmaxtp` of `inspect_obserwator_store` are gone. The Obserwator Retman works with reads
+  the atlas of 1986–2015, which IMGW-PIB replaced in November 2026. A command that asks for it
+  is refused before the model is asked, with the error `unsupported` and the command to use
+  instead: `obserwator pmaxtp fetch` of an Obserwator newer than 3.12.0, installed on its own
+  ([ADR-035](decisions/0035-paused-without-pmaxtp.md)).
+
 ### Fixed
 
+- A Kartograf store folder in Obserwator's data root (`obserwator-data.json`) or in a store of
+  Koga (`koga-store.json`) is refused, like one in Obserwator's raw root (Nogat DEV-19.12,
+  [ADR-025](decisions/0025-kartograf-data-output.md) erratum 9).
+- Obserwator 3.1 and later are refused (`>=3.0.0.dev0,<3.1`, was `<4`): Retman accepted
+  3.12.0, whose provider names it does not know, so that searches and data sets of ČHMÚ failed
+  ([ADR-035](decisions/0035-paused-without-pmaxtp.md)).
 - `retman config init` now selects the implemented `openai_compatible` decision backend
   with LM Studio's local URL (`http://127.0.0.1:1234/v1`), a model name to fill in
   and numeric confidence thresholds to tune. `basal` remains accepted and still reports
@@ -19,8 +35,15 @@ tagged yet, and `develop` carries `0.1.0.dev0`.
 
 ### Changed
 
+- **Retman is paused**, and its README, `AGENTS.md` and `llms.txt` say so first: it works only
+  with the versions of its tools of November 2026, which lack later corrections, and its
+  results are not for a design ([ADR-035](decisions/0035-paused-without-pmaxtp.md)).
 - The working documents (progress note, plans, specifications, research) are kept outside
   the repository and the documentation is neutral (Nogat ECO-116, DOC-1.9).
+- Install commands are exact (Nogat REL-5.1): the README, [USAGE](USAGE.md), `AGENTS.md` and
+  `llms.txt` name a commit of Retman instead of a branch, and the hints of
+  `retman doctor check` for a missing or unsupported tool name the tool's commit of the
+  `tools` group. `tests/contract/test_install_commands.py` reads every install command.
 - The copies of Nogat follow its `develop` at `920603b`: `schemas/nogat/commands-1.schema.json`
   and `schemas/nogat/error_registry.json` (standard 1.4; the meanings of `not_found`,
   `conflict` and `forbidden` name their job and credential reasons, and `src/retman/_errors.py`
